@@ -1,6 +1,6 @@
 <script lang="ts">
 	const links = [
-		{ label: 'Email', val: 'hello@alao.dev', href: 'mailto:seyin231@proton.me' },
+		{ label: 'Email', val: 'seyin231@proton.me', href: 'mailto:seyin231@proton.me' },
 		{ label: 'Twitter/X', val: '@alao_seyin', href: 'https://x.com/seyinalao' },
 		{ label: 'GitHub', val: 'github.com', href: 'https://github.com/SeyinAlao' },
 		{ label: 'LinkedIn', val: 'linkedin.com', href: 'https://www.linkedin.com/in/seyinalao' }

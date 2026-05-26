@@ -2,9 +2,9 @@
 	import { onMount } from 'svelte';
 	import { cursorState } from '$lib/stores/cursor';
 
-	let mx = $state(0);
+	let mx = $state(0); // mouse x position
 	let my = $state(0);
-	let cx = $state(0);
+	let cx = $state(0); // cursor x position
 	let cy = $state(0);
 
 	onMount(() => {
@@ -14,9 +14,9 @@
 		};
 
 		const tick = () => {
-			cx += (mx - cx) * 0.15;
+			cx += (mx - cx) * 0.15; // Only moves the cursor 15% of the distance towards the mouse position each frame, creating a smooth trailing effect.
 			cy += (my - cy) * 0.15;
-			requestAnimationFrame(tick);
+			requestAnimationFrame(tick); // Continuously updates the cursor position on each animation frame, ensuring smooth movement
 		};
 
 		window.addEventListener('mousemove', moveCursor);
