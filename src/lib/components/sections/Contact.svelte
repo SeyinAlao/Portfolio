@@ -1,6 +1,6 @@
 <script lang="ts">
 	const links = [
-		{ label: 'Email', val: 'seyin231@proton', href: 'mailto:seyin231@proton.me' },
+		{ label: 'Email', val: 'seyin231@proton.me', href: 'mailto:seyin231@proton.me' },
 		{ label: 'Twitter/X', val: '@alao_seyin', href: 'https://x.com/seyinalao' },
 		{ label: 'GitHub', val: 'github.com', href: 'https://github.com/SeyinAlao' },
 		{ label: 'LinkedIn', val: 'linkedin.com', href: 'https://www.linkedin.com/in/seyinalao' }
@@ -12,7 +12,7 @@
 
 <section
 	id="contact"
-	class="text-ink relative z-30 border-t border-[var(--line)] bg-[var(--bg)] py-32 transition-colors duration-500"
+	class="relative z-30 border-t border-[var(--line)] bg-[var(--bg)] py-32 text-ink transition-colors duration-500"
 >
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
 		<div
@@ -26,7 +26,7 @@
 			<div class="space-y-12 lg:col-span-7">
 				<div class="space-y-4">
 					<h2 class="font-space text-4xl font-bold tracking-tight uppercase md:text-5xl">
-						Let's build something <br /><span class="text-green font-normal italic"
+						Let's build something <br /><span class="font-normal text-green italic"
 							>exceptional.</span
 						>
 					</h2>
@@ -50,7 +50,7 @@
 							type="email"
 							bind:value={email}
 							placeholder="email@example.com"
-							class="bg-ink/[0.05] border-ink/30 focus:border-green text-ink font-space placeholder:text-ink/30 w-full rounded-t-md border-b-2 px-4 py-4 text-sm transition-all outline-none dark:bg-white/[0.05]"
+							class="w-full rounded-t-md border-b-2 border-ink/30 bg-ink/[0.05] px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/[0.05]"
 							required
 						/>
 					</div>
@@ -66,14 +66,14 @@
 							bind:value={message}
 							placeholder="Tell me about what you are engineering..."
 							rows="4"
-							class="bg-ink/[0.05] border-ink/30 focus:border-green text-ink font-space placeholder:text-ink/30 w-full resize-none rounded-t-md border-b-2 px-4 py-4 text-sm transition-all outline-none dark:bg-white/[0.05]"
+							class="w-full resize-none rounded-t-md border-b-2 border-ink/30 bg-ink/[0.05] px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/[0.05]"
 							required
 						></textarea>
 					</div>
 
 					<button
 						type="submit"
-						class="group bg-ink hover:bg-green relative w-max cursor-pointer overflow-hidden px-10 py-5 font-mono text-[11px] font-bold tracking-widest text-[var(--bg)] uppercase transition-colors duration-300"
+						class="group relative w-max cursor-pointer overflow-hidden bg-ink px-10 py-5 font-mono text-[11px] font-bold tracking-widest text-[var(--bg)] uppercase transition-colors duration-300 hover:bg-green"
 					>
 						<span class="relative z-10">Send Inquiry ↗</span>
 					</button>
@@ -86,15 +86,9 @@
 				<div class="space-y-8">
 					<div>
 						<span class="text-soft mb-1 block font-mono text-[9px] tracking-widest uppercase"
-							>Local Time</span
-						>
-						<span class="font-space text-ink-muted text-sm uppercase">Lagos, NG // WAT</span>
-					</div>
-					<div>
-						<span class="text-soft mb-1 block font-mono text-[9px] tracking-widest uppercase"
 							>Status</span
 						>
-						<span class="font-space text-ink-muted text-sm"
+						<span class="text-ink-muted font-space text-sm"
 							>Digital Nomad / Student / Shipping Code</span
 						>
 					</div>
@@ -110,7 +104,7 @@
 								href={link.href}
 								target={link.href.startsWith('mailto:') ? '_self' : '_blank'}
 								rel="external noopener noreferrer"
-								class="font-space text-ink hover:text-green relative z-40 cursor-pointer text-sm font-medium break-words transition-colors md:text-base"
+								class="relative z-40 cursor-pointer font-space text-sm font-medium break-words text-ink transition-colors hover:text-green md:text-base"
 							>
 								{link.val}
 							</a>

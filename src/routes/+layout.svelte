@@ -1,7 +1,6 @@
 <script lang="ts">
 	import '../app.css';
 	import type { Snippet } from 'svelte';
-	import Cursor from '$lib/components/layout/Cursor.svelte';
 	import Grain from '$lib/components/layout/Grain.svelte';
 	import Nav from '$lib/components/layout/Nav.svelte';
 
@@ -10,7 +9,6 @@
 
 <div class="app">
 	<Grain />
-	<Cursor />
 	<Nav />
 
 	<main>
@@ -26,7 +24,7 @@
 	.app {
 		display: flex;
 		flex-direction: column;
-		min-height: 100vh;
+		min-height: 100dvh;
 		background-color: var(--bg);
 	}
 	main {

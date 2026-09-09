@@ -1,4 +1,4 @@
-<div class="grain-container"></div>
+<div class="grain-container" aria-hidden="true"></div>
 
 <style>
 	.grain-container {

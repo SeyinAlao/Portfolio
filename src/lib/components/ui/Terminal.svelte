@@ -1,6 +1,6 @@
 <script lang="ts">
 	let input = $state('');
-	let history = $state([{ type: 'system', content: 'Alao OS v1.0.4 - Type "help" for commands' }]);
+	let history = $state([{ type: 'system', content: 'Alao Terminal - Type "help" for commands' }]);
 	let terminalElement: HTMLElement;
 
 	const commands: Record<string, string> = {
@@ -52,13 +52,13 @@
 			<div class="h-2.5 w-2.5 rounded-full bg-green-500/50"></div>
 		</div>
 		<span class="ml-2 text-[10px] tracking-widest text-white/30 uppercase"
-			>alao_terminal — bash</span
+			>alao_terminal - bash</span
 		>
 	</div>
 
 	<div
 		bind:this={terminalElement}
-		class="scrollbar-hide text-green/90 flex h-[300px] flex-col gap-2 overflow-y-auto p-6"
+		class="scrollbar-hide flex h-[300px] flex-col gap-2 overflow-y-auto p-6 text-green/90"
 	>
 		{#each history as line, i (i)}
 			<div class="flex gap-2">
@@ -77,7 +77,9 @@
 				type="text"
 				bind:value={input}
 				onkeydown={handleCommand}
-				class="caret-green w-full border-none bg-transparent text-white outline-none"
+				aria-label="Terminal command input"
+				autocomplete="off"
+				class="w-full border-none bg-transparent text-white caret-green outline-none"
 			/>
 		</div>
 	</div>

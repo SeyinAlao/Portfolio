@@ -8,7 +8,7 @@
 		'https://docs.google.com/document/d/1Wx4pL1BmkBh4T5yv5XG-knpt7VMBtL93Ouml9IPHRB8/edit?usp=sharing';
 </script>
 
-<section class="hero relative flex min-h-[90vh] flex-col justify-center px-6 pt-20 md:px-[52px]">
+<section class="hero relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
 	{#if mounted}
 		<div class="flex flex-col gap-12">
 			<div
@@ -25,23 +25,23 @@
 					<a
 						href="https://github.com/SeyinAlao"
 						target="_blank"
-						class="hover:text-green font-mono text-[9px] uppercase transition-colors">GitHub</a
+						class="font-mono text-[9px] uppercase transition-colors hover:text-green">GitHub</a
 					>
 					<a
 						href="https://www.linkedin.com/in/seyinalao"
 						target="_blank"
-						class="hover:text-green font-mono text-[9px] uppercase transition-colors">LinkedIn</a
+						class="font-mono text-[9px] uppercase transition-colors hover:text-green">LinkedIn</a
 					>
 				</div>
 			</div>
 
 			<div class="py-10">
 				<h1
-					class="font-space text-ink animate-up text-[clamp(48px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] uppercase opacity-0"
+					class="animate-up font-space text-[clamp(48px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase opacity-0"
 					style="animation-delay: 0.1s"
 				>
 					Alao<br />
-					<span class="text-green font-normal italic">Oluwaseyin.</span>
+					<span class="font-normal text-green italic">Oluwaseyin.</span>
 				</h1>
 				<div class="animate-up mt-8 flex flex-col gap-3 opacity-0" style="animation-delay: 0.3s">
 					<span class="text-soft font-mono text-[9px] tracking-[0.3em] uppercase">
@@ -57,7 +57,7 @@
 				<a
 					href={resumeLink}
 					target="_blank"
-					class="group bg-ink hover:bg-green flex items-center gap-4 px-8 py-4 font-mono text-[10px] tracking-widest text-[var(--bg)] uppercase transition-all duration-500"
+					class="group flex items-center gap-4 bg-ink px-8 py-4 font-mono text-[10px] tracking-widest text-[var(--bg)] uppercase transition-all duration-500 hover:bg-green"
 				>
 					Download CV
 					<span class="transition-transform group-hover:translate-x-1">→</span>

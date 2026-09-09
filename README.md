@@ -3,18 +3,20 @@
 An immersive, high-performance developer portfolio built with **SvelteKit**. This project moves beyond a static "About Me" page — it's an engineered experience that showcases frontend mastery through cinematic transitions, interactive components, and optimized delivery.
 
 **Live Demo:** https://portfolio-three-mocha-sh0pemwljn.vercel.app/  
-**Tech Stack:** SvelteKit, Tailwind CSS, Motion One, GSAP, Lucide Svelte
+**Tech Stack:** SvelteKit, Tailwind CSS, GSAP
 
 ---
 
 ## 🚀 Setup & Local Development
 
 1. **Clone & Install:**
+
    ```bash
    npm install
    ```
 
 2. **Run Dev Server:**
+
    ```bash
    npm run dev
    ```

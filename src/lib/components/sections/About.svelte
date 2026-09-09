@@ -19,25 +19,24 @@
 
 		<div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="flex flex-col gap-16 pt-2 lg:col-span-4">
-				<div class="border-green border-l-[3px] pl-5">
+				<div class="border-l-[3px] border-green pl-5">
 					<span class="text-soft mb-2 block font-mono text-[9px] tracking-[0.3em] uppercase"
 						>Operating From</span
 					>
-					<span class="font-space text-ink text-2xl font-medium tracking-tight uppercase"
+					<span class="font-space text-2xl font-medium tracking-tight text-ink uppercase"
 						>Lagos, NG</span
 					>
-					<span class="text-ink-muted mt-2 block font-mono text-[10px]">WAT // UTC+1</span>
 				</div>
 
 				<div class="space-y-6">
-					<h4 class="text-ink font-mono text-[10px] font-bold tracking-widest uppercase">
+					<h4 class="font-mono text-[10px] font-bold tracking-widest text-ink uppercase">
 						Current Rotation
 					</h4>
 					<div class="space-y-4">
 						{#each shelf as item (item.key)}
 							<div class="flex flex-col gap-1">
 								<span class="text-soft font-mono text-[9px] uppercase">{item.key}</span>
-								<span class="text-ink/90 text-sm font-medium italic">{item.val}</span>
+								<span class="text-sm font-medium text-ink/90 italic">{item.val}</span>
 							</div>
 						{/each}
 					</div>
@@ -47,10 +46,10 @@
 			<div class="space-y-12 lg:col-span-8">
 				<div class="max-w-2xl">
 					<h2
-						class="font-space mb-8 text-3xl leading-tight font-bold tracking-tighter uppercase md:text-5xl"
+						class="mb-8 font-space text-3xl leading-tight font-bold tracking-tighter uppercase md:text-5xl"
 					>
 						Engineering products <br />
-						<span class="text-green font-normal italic">people actually want</span> <br />
+						<span class="font-normal text-green italic">people actually want</span> <br />
 						to use.
 					</h2>
 
@@ -59,7 +58,7 @@
 							I’m a software engineering student who bridges the gap between <b>rigorous logic</b>
 							and <b>creative inspiration</b>. I spend my time building frontend experiences with
 							React, experimenting with AI-powered interfaces, and creating systems that solve real
-							problems—from attendance monitors to chatbot architectures.
+							problems, from attendance monitors to chatbot architectures.
 						</p>
 						<p>
 							What makes me different is my "creative-engineer" hybrid lens. I’m just as likely to
@@ -74,9 +73,8 @@
 
 				<div class="border-t border-[var(--line)] pt-8">
 					<div class="mb-6 flex items-center gap-3">
-						<div class="bg-green h-1.5 w-1.5 animate-pulse rounded-full"></div>
 						<span class="text-soft font-mono text-[9px] tracking-widest uppercase"
-							>Interactive Console // v1.0.4</span
+							>Interactive Console</span
 						>
 					</div>
 					<Terminal />
