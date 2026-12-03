@@ -4,6 +4,7 @@
 	import { whenIntroRevealed } from '$lib/intro/intro';
 	import { scrollToProject } from '$lib/motion/project-navigation';
 	import { DEVELOP, seconds } from '$lib/motion/tokens';
+	import { sound } from '$lib/sound/sound.svelte';
 	import { canRenderHeroScene } from '$lib/utils/browser';
 	import type PolaroidScene from './scene/PolaroidScene.svelte';
 	import StackFallback from './StackFallback.svelte';
@@ -63,6 +64,7 @@
 	});
 
 	function selectProject(slug: string) {
+		sound.shutter();
 		scrollToProject(slug);
 	}
 </script>

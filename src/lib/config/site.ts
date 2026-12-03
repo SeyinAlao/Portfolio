@@ -17,3 +17,5 @@ export const site = {
 export function absoluteUrl(path: string): string {
 	return new URL(path, SITE_URL).href;
 }
+
+export const AMBIENT_TRACK_PATH = '/audio/ambient.mp3';

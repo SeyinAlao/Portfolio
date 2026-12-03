@@ -8,9 +8,10 @@
 	import Grain from '$lib/components/layout/Grain.svelte';
 	import Intro from '$lib/components/layout/Intro.svelte';
 	import Nav from '$lib/components/layout/Nav.svelte';
+	import NowPlaying from '$lib/components/layout/NowPlaying.svelte';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 
 	const preloadedFonts = [spaceMono700, spaceMono400Italic, jetBrainsMono400, openSans400];
 </script>
@@ -31,6 +32,9 @@
 		{@render children()}
 	</main>
 
+	{#if data.ambientTrack}
+		<NowPlaying source={data.ambientTrack} />
+	{/if}
 	<Intro />
 </div>
 
