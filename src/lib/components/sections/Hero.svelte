@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { profile } from '$lib/data/profile';
+	import { featuredProjects } from '$lib/data/projects';
+	import PolaroidStack from '$lib/components/hero/PolaroidStack.svelte';
 </script>
 
 <section class="relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
@@ -25,20 +27,27 @@
 			</ul>
 		</div>
 
-		<div class="py-10">
-			<h1
-				class="animate-up font-space text-[clamp(48px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase"
-				style="animation-delay: 0.1s"
-			>
-				{profile.name.first}<br />
-				<span class="font-normal text-green italic">{profile.name.last}.</span>
-			</h1>
-			<p
-				class="animate-up mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
-				style="animation-delay: 0.3s"
-			>
-				{profile.tagline}
-			</p>
+		<div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+			<div class="py-6 md:py-10">
+				<h1
+					class="animate-rise font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
+					style="animation-delay: 0.1s"
+				>
+					{profile.name.first}<br />
+					<span class="font-normal text-green italic">{profile.name.last}.</span>
+				</h1>
+				<p
+					class="animate-up mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
+					style="animation-delay: 0.3s"
+				>
+					{profile.tagline}
+				</p>
+			</div>
+
+			<PolaroidStack
+				projects={featuredProjects}
+				class="animate-up aspect-[4/3] w-full md:aspect-[5/4]"
+			/>
 		</div>
 
 		<div

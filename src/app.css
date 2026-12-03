@@ -79,12 +79,26 @@ html {
 	}
 }
 
+@keyframes rise {
+	from {
+		transform: translate3d(0, 30px, 0);
+	}
+	to {
+		transform: translate3d(0, 0, 0);
+	}
+}
+
 .animate-up {
 	animation: up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.animate-rise {
+	animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.animate-up {
+	.animate-up,
+	.animate-rise {
 		animation: none;
 	}
 
