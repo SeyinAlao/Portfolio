@@ -8,6 +8,10 @@ function monthName({ year, month }: YearMonth): string {
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
+export function formatMonth(date: YearMonth): string {
+	return `${monthName(date)} ${date.year}`;
+}
+
 export function isoMonth({ year, month }: YearMonth): string {
 	return `${year}-${pad(month)}`;
 }

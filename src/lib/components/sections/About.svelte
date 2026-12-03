@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
+	import CurrentlyPlacard from '$lib/components/about/CurrentlyPlacard.svelte';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import Terminal from '$lib/components/ui/Terminal.svelte';
 </script>
@@ -23,19 +24,7 @@
 					</span>
 				</div>
 
-				<div class="space-y-6">
-					<h3 class="font-mono text-[10px] font-bold tracking-widest text-ink uppercase">
-						Current Rotation
-					</h3>
-					<dl class="space-y-4">
-						{#each about.shelf as item (item.label)}
-							<div class="flex flex-col gap-1">
-								<dt class="font-mono text-[9px] text-soft uppercase">{item.label}</dt>
-								<dd class="text-sm font-medium text-ink/90 italic">{item.value}</dd>
-							</div>
-						{/each}
-					</dl>
-				</div>
+				<CurrentlyPlacard />
 			</div>
 
 			<div class="space-y-12 lg:col-span-8">
