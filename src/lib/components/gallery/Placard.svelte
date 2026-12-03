@@ -149,7 +149,7 @@
 		text-decoration: underline;
 		text-decoration-color: var(--line);
 		text-underline-offset: 0.3em;
-		transition: color 0.3s ease;
+		transition: color var(--duration-fast) var(--ease-out);
 	}
 
 	.links a:hover {

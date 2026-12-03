@@ -80,18 +80,20 @@
 		position: absolute;
 		display: block;
 		width: var(--unit);
-		transition: translate 0.3s ease;
+		transition: translate var(--duration-fast) var(--ease-out);
 	}
 
-	.card:hover {
-		translate: 0 -2%;
+	@media (hover: hover) and (pointer: fine) {
+		.card:hover {
+			translate: 0 -2%;
+		}
 	}
 
 	.stack-film {
 		position: absolute;
 		inset: 0;
 		transition-property: opacity;
-		transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+		transition-timing-function: var(--ease-soft);
 	}
 
 	.film {

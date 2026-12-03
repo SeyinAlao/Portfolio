@@ -149,7 +149,7 @@
 				transparent 100%
 			);
 			opacity: 0;
-			transition: opacity 0.9s ease;
+			transition: opacity var(--duration-slow) var(--ease-out);
 			pointer-events: none;
 		}
 

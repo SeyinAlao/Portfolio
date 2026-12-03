@@ -64,7 +64,7 @@
 			<a
 				href={asset(profile.cv.file)}
 				download
-				class="group flex items-center gap-4 bg-ink px-8 py-4 font-mono text-[10px] tracking-widest text-(--bg) uppercase transition-all duration-500 hover:bg-green"
+				class="group flex items-center gap-4 bg-ink px-8 py-4 font-mono text-[10px] tracking-widest text-(--bg) uppercase transition-[background-color,scale] duration-200 ease-out hover:bg-green active:scale-[0.97]"
 			>
 				{profile.cv.label}
 				<span class="transition-transform group-hover:translate-y-0.5" aria-hidden="true">↓</span>

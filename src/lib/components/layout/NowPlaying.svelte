@@ -40,7 +40,13 @@
 		text-align: left;
 		cursor: pointer;
 		box-shadow: 0 8px 20px -14px rgb(40 30 20 / 0.5);
-		transition: border-color 0.3s ease;
+		transition:
+			border-color var(--duration-fast) var(--ease-out),
+			transform var(--duration-press) var(--ease-out);
+	}
+
+	.chip:active {
+		transform: scale(0.97);
 	}
 
 	:global(html.dark) .chip {

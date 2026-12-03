@@ -83,7 +83,7 @@
 		letter-spacing: -0.01em;
 		text-transform: uppercase;
 		color: var(--ink);
-		transition: color 0.3s ease;
+		transition: color var(--duration-fast) var(--ease-out);
 	}
 
 	.title:hover {

@@ -102,7 +102,7 @@
 	.layer {
 		position: absolute;
 		inset: 0;
-		transition: opacity var(--crossfade) ease;
+		transition: opacity var(--crossfade) var(--ease-out);
 	}
 
 	.faded {
