@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
+	import CurrentlyPlacard from '$lib/components/about/CurrentlyPlacard.svelte';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
-	import Terminal from '$lib/components/ui/Terminal.svelte';
+	import ConsoleSlot from '$lib/components/about/ConsoleSlot.svelte';
 </script>
 
 <section
 	id="about"
 	aria-labelledby="about-heading"
-	class="relative z-10 border-t border-(--line) bg-(--bg) py-32"
+	class="relative z-10 border-t border-(--line) bg-(--bg) py-32 render-when-near"
 >
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
 		<SectionHeading id="about-heading" label="About // System & Soul" />
@@ -23,19 +24,7 @@
 					</span>
 				</div>
 
-				<div class="space-y-6">
-					<h3 class="font-mono text-[10px] font-bold tracking-widest text-ink uppercase">
-						Current Rotation
-					</h3>
-					<dl class="space-y-4">
-						{#each about.shelf as item (item.label)}
-							<div class="flex flex-col gap-1">
-								<dt class="font-mono text-[9px] text-soft uppercase">{item.label}</dt>
-								<dd class="text-sm font-medium text-ink/90 italic">{item.value}</dd>
-							</div>
-						{/each}
-					</dl>
-				</div>
+				<CurrentlyPlacard />
 			</div>
 
 			<div class="space-y-12 lg:col-span-8">
@@ -59,15 +48,7 @@
 					</div>
 				</div>
 
-				<div class="border-t border-(--line) pt-8">
-					<h3 class="mb-6 font-mono text-[9px] font-normal tracking-widest text-soft uppercase">
-						Interactive Console
-					</h3>
-					<Terminal />
-					<p class="mt-4 font-mono text-[9px] text-soft italic">
-						Hint: type 'skills', 'socials' or 'whoami'.
-					</p>
-				</div>
+				<ConsoleSlot />
 			</div>
 		</div>
 	</div>

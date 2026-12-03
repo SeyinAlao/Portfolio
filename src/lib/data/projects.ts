@@ -1,9 +1,12 @@
+import type { Picture } from '@sveltejs/enhanced-img';
+
 export interface ProjectLinks {
 	live?: string;
 	source?: string;
 }
 
 export interface Screenshot {
+	picture: Picture;
 	src: string;
 	alt: string;
 }
@@ -29,14 +32,14 @@ export interface EarlierProject {
 
 type FeaturedProjectEntry = Omit<FeaturedProject, 'screenshot'> & { screenshotAlt: string };
 
-const screenshotUrls = import.meta.glob<string>('../assets/projects/*.webp', {
+const screenshots = import.meta.glob<Picture>('../assets/projects/*.webp', {
 	eager: true,
-	query: '?url',
+	query: { enhanced: true, w: '320;640;960;1200' },
 	import: 'default'
 });
 
-function findScreenshot(slug: string): string | undefined {
-	const match = Object.entries(screenshotUrls).find(([path]) => path.endsWith(`/${slug}.webp`));
+function findScreenshot(slug: string): Picture | undefined {
+	const match = Object.entries(screenshots).find(([path]) => path.endsWith(`/${slug}.webp`));
 	return match?.[1];
 }
 
@@ -116,7 +119,7 @@ const featuredEntries: readonly FeaturedProjectEntry[] = [
 			'Worked with the backend developers to connect the APIs and kept the TypeScript components clean and reusable.'
 		],
 		stack: ['React Native', 'TypeScript'],
-		links: { live: 'https://reabible.app/' },
+		links: {},
 		screenshotAlt:
 			'REA app home screen with a greeting, the verse of the day and prompts for how you are feeling'
 	}
@@ -124,8 +127,9 @@ const featuredEntries: readonly FeaturedProjectEntry[] = [
 
 export const featuredProjects: readonly FeaturedProject[] = featuredEntries.map(
 	({ screenshotAlt, ...project }) => {
-		const src = findScreenshot(project.slug);
-		return src ? { ...project, screenshot: { src, alt: screenshotAlt } } : project;
+		const picture = findScreenshot(project.slug);
+		if (!picture) return project;
+		return { ...project, screenshot: { picture, src: picture.img.src, alt: screenshotAlt } };
 	}
 );
 

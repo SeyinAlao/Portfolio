@@ -1,43 +1,26 @@
 <script lang="ts">
 	import { experience } from '$lib/data/experience';
+	import { onCapableDevice } from '$lib/motion/capable';
+	import FilmFrame from '$lib/components/experience/FilmFrame.svelte';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
+
+	const contactSheet = onCapableDevice(() =>
+		import('$lib/motion/contact-sheet').then((module) => module.contactSheet)
+	);
+	const frameNumber = (index: number) => String(experience.length - index).padStart(2, '0');
 </script>
 
-<section id="experience" aria-labelledby="experience-heading" class="relative z-10 bg-(--bg) py-28">
+<section
+	id="experience"
+	aria-labelledby="experience-heading"
+	class="relative z-10 bg-(--bg) py-32 render-when-near"
+>
 	<div class="mx-auto max-w-[1080px] px-6 md:px-[52px]">
-		<SectionHeading id="experience-heading" label="Experience" />
+		<SectionHeading id="experience-heading" label="Experience // Contact sheet" />
 
-		<ol class="flex flex-col">
-			{#each experience as role (role.organisation + role.period)}
-				<li
-					class="grid grid-cols-1 gap-6 border-t border-(--line) py-9 last:border-b md:grid-cols-[160px_1fr_auto] md:gap-12"
-				>
-					<span class="pt-1 font-mono text-[10px] tracking-widest text-soft">{role.period}</span>
-
-					<div>
-						<h3
-							class="mb-2 font-space text-lg leading-tight font-bold tracking-wider text-ink uppercase md:text-2xl"
-						>
-							{role.title}
-						</h3>
-						<p class="mb-4 text-sm text-green italic">{role.organisation}</p>
-						<ul class="max-w-xl space-y-2 text-sm leading-relaxed text-ink-muted">
-							{#each role.highlights as highlight (highlight)}
-								<li class="relative pl-4 before:absolute before:left-0 before:content-['–']">
-									{highlight}
-								</li>
-							{/each}
-						</ul>
-					</div>
-
-					<div class="hidden md:block">
-						<span
-							class="border border-(--line) px-3 py-1 font-mono text-[9px] tracking-[0.16em] text-soft uppercase"
-						>
-							{role.location}
-						</span>
-					</div>
-				</li>
+		<ol class="flex flex-col gap-5" {@attach contactSheet}>
+			{#each experience as role, index (role.organisation + role.start.year + role.start.month)}
+				<FilmFrame {role} frame={frameNumber(index)} />
 			{/each}
 		</ol>
 	</div>

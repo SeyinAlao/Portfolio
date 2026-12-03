@@ -35,9 +35,7 @@
 	}
 </script>
 
-<div
-	class="w-full max-w-3xl overflow-hidden rounded-lg border border-white/10 bg-[#0F0F0F] font-mono text-xs shadow-2xl md:text-sm"
->
+<div class="flex h-full flex-col font-mono text-xs md:text-sm">
 	<div class="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-2">
 		<div class="flex gap-1.5" aria-hidden="true">
 			<div class="h-2.5 w-2.5 rounded-full bg-red-500/50"></div>
@@ -51,7 +49,7 @@
 
 	<div
 		bind:this={terminalElement}
-		class="scrollbar-hide flex h-[300px] flex-col gap-2 overflow-y-auto p-6 text-(--terminal-accent)"
+		class="scrollbar-hide flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-6 text-(--terminal-accent)"
 	>
 		{#each history as line, i (i)}
 			<div class="flex gap-2">

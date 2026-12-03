@@ -2,26 +2,23 @@
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { ContactShadows, interactivity, type IntersectionEvent } from '@threlte/extras';
 	import { onDestroy } from 'svelte';
-	import {
-		BoxGeometry,
-		Group,
-		MeshBasicMaterial,
-		MeshStandardMaterial,
-		PlaneGeometry,
-		type Texture
-	} from 'three';
+	import { BoxGeometry, Group, MeshStandardMaterial, PlaneGeometry, type Texture } from 'three';
 	import type { FeaturedProject } from '$lib/data/projects';
+	import { DEVELOP } from '$lib/motion/tokens';
 	import { CARD, CARD_HEIGHT, PHOTO, STACK_BOUNDS, poseAt } from '../stack-layout';
+	import { createFilmMaterial, type FilmMaterial } from './film-material';
 	import { createPaperTexture, loadPhotoTexture } from './textures';
 
 	interface Props {
 		projects: readonly FeaturedProject[];
+		developed: boolean;
+		developing: boolean;
 		onselect: (slug: string) => void;
 		onhoverchange: (hovering: boolean) => void;
 		onready: () => void;
 	}
 
-	let { projects, onselect, onhoverchange, onready }: Props = $props();
+	let { projects, developed, developing, onselect, onhoverchange, onready }: Props = $props();
 
 	const FOV = 20;
 	const SMOOTHING = 9;
@@ -29,6 +26,8 @@
 	const MAX_TILT = 0.12;
 	const HOVER = { lift: 0.14, scale: 1.04, straighten: 0.6 } as const;
 	const FAN_SCROLL_DISTANCE = 0.35;
+	const MAX_FRAME_DELTA = 0.1;
+	const developTotal = $derived(DEVELOP.duration + (projects.length - 1) * DEVELOP.stagger);
 
 	interface CardState {
 		x: number;
@@ -53,7 +52,8 @@
 		metalness: 0
 	});
 
-	let photoMaterials = $state.raw<MeshBasicMaterial[]>([]);
+	let photoMaterials = $state.raw<FilmMaterial[]>([]);
+	let developElapsed = 0;
 	let shadows: { refresh: () => void } | undefined;
 	let hoveredIndex: number | null = null;
 	let scrollProgress = readScrollProgress();
@@ -86,7 +86,8 @@
 
 	const { start, stop } = useTask(
 		(delta) => {
-			const factor = 1 - Math.exp(-SMOOTHING * Math.min(delta, 0.1));
+			const frameDelta = Math.min(delta, MAX_FRAME_DELTA);
+			const factor = 1 - Math.exp(-SMOOTHING * frameDelta);
 			let settled = true;
 
 			cards.forEach((card, index) => {
@@ -118,6 +119,13 @@
 
 			shadows?.refresh();
 
+			if (developed) developElapsed = developTotal;
+			else if (developing) developElapsed = Math.min(developElapsed + frameDelta, developTotal);
+			photoMaterials.forEach((material, index) => {
+				material.uniforms.develop.value = developProgress(index);
+			});
+			if (developing && developElapsed < developTotal) settled = false;
+
 			if (!notifiedReady) {
 				notifiedReady = true;
 				onready();
@@ -127,14 +135,23 @@
 		{ autoStart: false }
 	);
 
+	function developProgress(index: number): number {
+		const t = (developElapsed - index * DEVELOP.stagger) / DEVELOP.duration;
+		return Math.min(Math.max(t, 0), 1);
+	}
+
+	$effect(() => {
+		if (developing || developed) start();
+	});
+
 	$effect(() => {
 		const anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
-		let materials: MeshBasicMaterial[] = [];
+		let materials: FilmMaterial[] = [];
 		let cancelled = false;
 
 		Promise.all(projects.map((project) => loadPhotoTexture(project, anisotropy))).then(
 			(textures: Texture[]) => {
-				materials = textures.map((map) => new MeshBasicMaterial({ map, color: '#f7f2e9' }));
+				materials = textures.map((map) => createFilmMaterial(map));
 				if (cancelled) return disposeMaterials(materials);
 				photoMaterials = materials;
 				start();
@@ -147,9 +164,9 @@
 		};
 	});
 
-	function disposeMaterials(materials: readonly MeshBasicMaterial[]) {
+	function disposeMaterials(materials: readonly FilmMaterial[]) {
 		for (const material of materials) {
-			material.map?.dispose();
+			material.uniforms.map.value.dispose();
 			material.dispose();
 		}
 	}

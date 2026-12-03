@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import type { Screenshot } from '$lib/data/projects';
 
 	interface Props {
@@ -6,8 +7,10 @@
 		screenshot?: Screenshot;
 		decorative?: boolean;
 		loading?: 'lazy' | 'eager';
+		sizes?: string;
 		class?: string;
 		style?: string;
+		children?: Snippet;
 	}
 
 	let {
@@ -15,8 +18,10 @@
 		screenshot,
 		decorative = false,
 		loading = 'lazy',
+		sizes = '(min-width: 48rem) 20rem, 40vw',
 		class: className = '',
-		style
+		style,
+		children
 	}: Props = $props();
 </script>
 
@@ -24,11 +29,10 @@
 	<div class="frame">
 		<div class="photo">
 			{#if screenshot}
-				<img
-					src={screenshot.src}
+				<enhanced:img
+					src={screenshot.picture}
 					alt={decorative ? '' : screenshot.alt}
-					width="1200"
-					height="900"
+					{sizes}
 					{loading}
 					decoding="async"
 				/>
@@ -37,6 +41,7 @@
 					<span>{title}</span>
 				</div>
 			{/if}
+			{@render children?.()}
 		</div>
 	</div>
 </figure>
@@ -66,12 +71,17 @@
 	}
 
 	.photo {
+		position: relative;
 		aspect-ratio: 4 / 3;
 		overflow: hidden;
 		background-color: #e9e3d7;
 	}
 
-	img {
+	.photo :global(picture) {
+		display: contents;
+	}
+
+	.photo :global(img) {
 		display: block;
 		width: 100%;
 		height: 100%;
