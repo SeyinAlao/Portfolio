@@ -21,29 +21,31 @@
 </script>
 
 <figure class="polaroid {className}" {style}>
-	<div class="photo">
-		{#if screenshot}
-			<img
-				src={screenshot.src}
-				alt={decorative ? '' : screenshot.alt}
-				width="1200"
-				height="900"
-				{loading}
-				decoding="async"
-			/>
-		{:else}
-			<div class="placeholder" aria-hidden="true">
-				<span>{title}</span>
-			</div>
-		{/if}
+	<div class="frame">
+		<div class="photo">
+			{#if screenshot}
+				<img
+					src={screenshot.src}
+					alt={decorative ? '' : screenshot.alt}
+					width="1200"
+					height="900"
+					{loading}
+					decoding="async"
+				/>
+			{:else}
+				<div class="placeholder" aria-hidden="true">
+					<span>{title}</span>
+				</div>
+			{/if}
+		</div>
 	</div>
 </figure>
 
 <style>
 	.polaroid {
+		container-type: inline-size;
 		position: relative;
 		margin: 0;
-		padding: 5% 5% 18%;
 		background-color: var(--paper);
 		box-shadow:
 			0 1px 1px rgb(40 30 20 / 0.08),
@@ -59,8 +61,11 @@
 		pointer-events: none;
 	}
 
+	.frame {
+		padding: 5cqi 5cqi 18cqi;
+	}
+
 	.photo {
-		container-type: inline-size;
 		aspect-ratio: 4 / 3;
 		overflow: hidden;
 		background-color: #e9e3d7;
@@ -88,7 +93,7 @@
 
 	.placeholder span {
 		font-family: var(--font-space);
-		font-size: clamp(0.75rem, 7cqi, 1.5rem);
+		font-size: clamp(0.75rem, 6cqi, 1.5rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
 		text-align: center;
