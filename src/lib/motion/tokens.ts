@@ -2,6 +2,7 @@ export const MEDIA = {
 	reducedMotion: '(prefers-reduced-motion: reduce)',
 	motionAllowed: '(prefers-reduced-motion: no-preference)',
 	wide: '(min-width: 48rem)',
+	heroTextReveal: '(min-width: 48rem) and (prefers-reduced-motion: no-preference)',
 	heroScene: '(pointer: fine) and (min-width: 768px)',
 	galleryWall: '(min-width: 64rem) and (prefers-reduced-motion: no-preference)'
 } as const;

@@ -12,7 +12,7 @@ type RevealBuilder = (
 
 function introReveal(build: RevealBuilder): Attachment<HTMLElement> {
 	return (node) => {
-		if (!isIntroCovering()) return;
+		if (!isIntroCovering() || !window.matchMedia(MEDIA.heroTextReveal).matches) return;
 
 		let disposed = false;
 		let media: gsap.MatchMedia | undefined;
@@ -20,7 +20,7 @@ function introReveal(build: RevealBuilder): Attachment<HTMLElement> {
 		Promise.all([loadSplitText(), document.fonts.ready]).then(([{ gsap, SplitText }]) => {
 			if (disposed || !isIntroCovering()) return;
 			media = gsap.matchMedia();
-			media.add(MEDIA.motionAllowed, () => {
+			media.add(MEDIA.heroTextReveal, () => {
 				const tween = build(gsap, SplitText, node, () => media?.revert());
 				whenIntroRevealed().then(() => {
 					if (!disposed) tween.play();

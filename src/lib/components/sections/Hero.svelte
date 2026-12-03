@@ -36,14 +36,14 @@
 			<div class="py-6 md:py-10">
 				<h1
 					{@attach revealCharacters}
-					class="font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
+					class="intro-rise font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
 				>
 					{profile.name.first}<br />
 					<span class="font-normal text-green italic">{profile.name.last}.</span>
 				</h1>
 				<p
 					{@attach revealLines}
-					class="mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
+					class="intro-rise mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
 				>
 					{profile.tagline}
 				</p>
