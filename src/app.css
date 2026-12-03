@@ -32,6 +32,10 @@
 	--line: rgba(0, 0, 0, 0.08);
 	--paper: #fbf8f2;
 	--terminal-accent: #a3d9b1;
+	--wall: #ece5d9;
+	--wire: rgb(26 20 14 / 0.35);
+	--spotlight: rgb(255 249 236 / 0.95);
+	--frame: #1b1714;
 	--film-text: #f1e9db;
 	--brass: #c9a24a;
 	--rec: #c8452c;
@@ -46,6 +50,10 @@ html.dark {
 	--soft: #8c8c8c;
 	--green: #a3d9b1;
 	--accent: #d4af37;
+	--wall: #100e0c;
+	--wire: rgb(245 241 233 / 0.25);
+	--spotlight: rgb(212 175 55 / 0.11);
+	--frame: #4a3b2a;
 }
 
 :focus-visible {
