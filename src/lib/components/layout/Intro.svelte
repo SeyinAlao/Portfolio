@@ -37,21 +37,9 @@
 
 {#if visible}
 	<div class="intro-overlay" style={timing}>
-		<div class="blade top" aria-hidden="true"></div>
-		<div
-			bind:this={shutter}
-			class="blade bottom"
-			aria-hidden="true"
-			onanimationstart={revealIntro}
-			onanimationend={() => (visible = false)}
-		></div>
-
-		<div class="viewfinder" aria-hidden="true">
+		<div class="blade top" aria-hidden="true">
 			<span class="corner top-left"></span>
 			<span class="corner top-right"></span>
-			<span class="corner bottom-left"></span>
-			<span class="corner bottom-right"></span>
-
 			<p class="rec"><span class="rec-dot"></span>REC</p>
 			<p class="timecode">
 				00:00{#each reels as reel (reel.name)}:<span class="reel"
@@ -64,16 +52,26 @@
 					>{/each}
 			</p>
 			<p class="name">{name}</p>
-			<p class="meta">SP ▸ 4:3</p>
 		</div>
 
-		<button type="button" class="skip" onclick={skipIntro}>Skip intro</button>
+		<div
+			bind:this={shutter}
+			class="blade bottom"
+			onanimationstart={revealIntro}
+			onanimationend={() => (visible = false)}
+		>
+			<span class="corner bottom-left" aria-hidden="true"></span>
+			<span class="corner bottom-right" aria-hidden="true"></span>
+			<p class="meta" aria-hidden="true">SP ▸ 4:3</p>
+			<button type="button" class="skip" onclick={skipIntro}>Skip intro</button>
+		</div>
 	</div>
 {/if}
 
 <style>
 	.intro-overlay {
 		--film: #14110e;
+		--frame-inset: clamp(1.25rem, 4vw, 3rem);
 
 		display: none;
 		position: fixed;
@@ -96,7 +94,7 @@
 		background-color: var(--film);
 		animation-duration: var(--shutter-duration);
 		animation-delay: var(--shutter-at);
-		animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+		animation-timing-function: var(--ease-in-out);
 		animation-fill-mode: both;
 	}
 
@@ -115,6 +113,7 @@
 	:global(html.intro-skip) .blade {
 		animation-delay: 0s;
 		animation-duration: var(--skip-duration);
+		animation-timing-function: var(--ease-out);
 	}
 
 	:global(html.intro-skip) .blade.top {
@@ -125,16 +124,6 @@
 		animation-name: skip-down;
 	}
 
-	.viewfinder {
-		position: absolute;
-		inset: clamp(1.25rem, 4vw, 3rem);
-		animation: fade-out calc(var(--shutter-duration) / 2) linear var(--shutter-at) both;
-	}
-
-	:global(html.intro-skip) .viewfinder {
-		animation: fade-out 0.01s linear both;
-	}
-
 	.corner {
 		position: absolute;
 		width: clamp(1.5rem, 4vw, 2.75rem);
@@ -143,29 +132,29 @@
 	}
 
 	.top-left {
-		top: 0;
-		left: 0;
+		top: var(--frame-inset);
+		left: var(--frame-inset);
 		border-top-width: 2px;
 		border-left-width: 2px;
 	}
 
 	.top-right {
-		top: 0;
-		right: 0;
+		top: var(--frame-inset);
+		right: var(--frame-inset);
 		border-top-width: 2px;
 		border-right-width: 2px;
 	}
 
 	.bottom-left {
-		bottom: 0;
-		left: 0;
+		bottom: var(--frame-inset);
+		left: var(--frame-inset);
 		border-bottom-width: 2px;
 		border-left-width: 2px;
 	}
 
 	.bottom-right {
-		right: 0;
-		bottom: 0;
+		right: var(--frame-inset);
+		bottom: var(--frame-inset);
 		border-right-width: 2px;
 		border-bottom-width: 2px;
 	}
@@ -180,8 +169,8 @@
 	}
 
 	.rec {
-		top: 1.5rem;
-		left: 1.75rem;
+		top: calc(var(--frame-inset) + 1.5rem);
+		left: calc(var(--frame-inset) + 1.75rem);
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
@@ -196,8 +185,8 @@
 	}
 
 	.timecode {
-		top: 1.5rem;
-		right: 1.75rem;
+		top: calc(var(--frame-inset) + 1.5rem);
+		right: calc(var(--frame-inset) + 1.75rem);
 		color: var(--brass);
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
@@ -217,20 +206,21 @@
 	}
 
 	.meta {
-		bottom: 1.5rem;
-		left: 1.75rem;
+		bottom: calc(var(--frame-inset) + 1.5rem);
+		left: calc(var(--frame-inset) + 1.75rem);
 		opacity: 0.7;
 	}
 
 	.name {
 		position: absolute;
-		top: 50%;
+		bottom: 1.25rem;
 		left: 50%;
 		margin: 0;
-		translate: -50% -50%;
+		translate: -50% 0;
 		font-family: var(--font-space);
 		font-size: clamp(1.25rem, 4.5vw, 2.75rem);
 		font-weight: 700;
+		line-height: 1;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		white-space: pre;
@@ -248,7 +238,7 @@
 
 	.skip {
 		position: absolute;
-		bottom: clamp(2.25rem, 6vw, 4rem);
+		bottom: calc(var(--frame-inset) + 1rem);
 		left: 50%;
 		translate: -50% 0;
 		padding: 0.75rem 1.25rem;
@@ -261,19 +251,23 @@
 		text-transform: uppercase;
 		cursor: pointer;
 		pointer-events: auto;
-		animation: fade-out calc(var(--shutter-duration) / 2) linear var(--shutter-at) both;
+		transition:
+			border-color var(--duration-fast) var(--ease-out),
+			transform var(--duration-press) var(--ease-out);
 	}
 
-	.skip:hover {
-		border-color: var(--film-text);
+	.skip:active {
+		transform: scale(0.97);
 	}
 
 	.skip:focus-visible {
 		outline-color: var(--brass);
 	}
 
-	:global(html.intro-skip) .skip {
-		visibility: hidden;
+	@media (hover: hover) and (pointer: fine) {
+		.skip:hover {
+			border-color: var(--film-text);
+		}
 	}
 
 	@keyframes open-up {
@@ -297,12 +291,6 @@
 	@keyframes skip-down {
 		to {
 			transform: translateY(100%);
-		}
-	}
-
-	@keyframes fade-out {
-		to {
-			opacity: 0;
 		}
 	}
 
