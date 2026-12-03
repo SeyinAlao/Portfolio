@@ -10,31 +10,39 @@
 	const primaryLink = $derived(project.links.live ?? project.links.source);
 </script>
 
+{#snippet photo()}
+	{#if project.screenshot}
+		<img
+			src={project.screenshot.src}
+			alt={project.screenshot.alt}
+			width="1200"
+			height="900"
+			loading="lazy"
+			decoding="async"
+		/>
+	{:else}
+		<span class="placeholder">{project.title}</span>
+	{/if}
+{/snippet}
+
 <article id={anchorId} tabindex="-1" aria-labelledby="{anchorId}-title" class="print">
 	<div class="spotlight" aria-hidden="true"></div>
 
 	<figure class="frame" data-parallax>
-		<a
-			href={primaryLink}
-			target="_blank"
-			rel="external noopener noreferrer"
-			tabindex="-1"
-			class="mat"
-			onclick={() => sound.shutter()}
-		>
-			{#if project.screenshot}
-				<img
-					src={project.screenshot.src}
-					alt={project.screenshot.alt}
-					width="1200"
-					height="900"
-					loading="lazy"
-					decoding="async"
-				/>
-			{:else}
-				<span class="placeholder">{project.title}</span>
-			{/if}
-		</a>
+		{#if primaryLink}
+			<a
+				href={primaryLink}
+				target="_blank"
+				rel="external noopener noreferrer"
+				tabindex="-1"
+				class="mat"
+				onclick={() => sound.shutter()}
+			>
+				{@render photo()}
+			</a>
+		{:else}
+			<div class="mat">{@render photo()}</div>
+		{/if}
 	</figure>
 
 	<Placard

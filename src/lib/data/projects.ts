@@ -116,7 +116,7 @@ const featuredEntries: readonly FeaturedProjectEntry[] = [
 			'Worked with the backend developers to connect the APIs and kept the TypeScript components clean and reusable.'
 		],
 		stack: ['React Native', 'TypeScript'],
-		links: { live: 'https://reabible.app/' },
+		links: {},
 		screenshotAlt:
 			'REA app home screen with a greeting, the verse of the day and prompts for how you are feeling'
 	}
