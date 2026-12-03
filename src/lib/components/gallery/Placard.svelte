@@ -33,18 +33,20 @@
 		</details>
 	{/if}
 
-	<div class="links">
-		{#if links.live}
-			<a href={links.live} target="_blank" rel="external noopener noreferrer">
-				Live site<span class="sr-only">: {title}</span> <span aria-hidden="true">↗</span>
-			</a>
-		{/if}
-		{#if links.source}
-			<a href={links.source} target="_blank" rel="external noopener noreferrer">
-				Source<span class="sr-only">: {title} on GitHub</span> <span aria-hidden="true">↗</span>
-			</a>
-		{/if}
-	</div>
+	{#if links.live || links.source}
+		<div class="links">
+			{#if links.live}
+				<a href={links.live} target="_blank" rel="external noopener noreferrer">
+					Live site<span class="sr-only">: {title}</span> <span aria-hidden="true">↗</span>
+				</a>
+			{/if}
+			{#if links.source}
+				<a href={links.source} target="_blank" rel="external noopener noreferrer">
+					Source<span class="sr-only">: {title} on GitHub</span> <span aria-hidden="true">↗</span>
+				</a>
+			{/if}
+		</div>
+	{/if}
 </div>
 
 <style>
