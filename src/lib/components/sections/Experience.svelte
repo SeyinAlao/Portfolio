@@ -1,59 +1,44 @@
 <script lang="ts">
-	const experiences = [
-		{
-			period: 'Present',
-			role: 'Frontend Developer Intern',
-			company: 'FirstBank - Lagos, NG',
-			description:
-				'Building and optimizing enterprise-level web applications. Translating complex workflows into intuitive, highly performant user interfaces.',
-			type: 'Corporate'
-		},
-		{
-			period: 'Jun - Aug 2025',
-			role: 'Frontend Developer Intern',
-			company: 'Babcock University APU',
-			description:
-				'Automated a class-monitoring system for 600+ daily classes. Replaced manual tracking with validated reports, significantly improving staff monitoring efficiency.',
-			type: 'Engineering'
-		}
-	];
+	import { experience } from '$lib/data/experience';
+	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 </script>
 
-<section id="experience" class="relative z-10 bg-(--bg) py-28">
+<section id="experience" aria-labelledby="experience-heading" class="relative z-10 bg-(--bg) py-28">
 	<div class="mx-auto max-w-[1080px] px-6 md:px-[52px]">
-		<div
-			class="mb-14 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] text-soft uppercase"
-		>
-			<span>Experience</span>
-			<div class="h-px flex-1 bg-[var(--line)]"></div>
-		</div>
+		<SectionHeading id="experience-heading" label="Experience" />
 
-		<div class="flex flex-col">
-			{#each experiences as exp, i (exp.role + i)}
-				<div
-					class="grid grid-cols-1 gap-6 border-t border-[var(--line)] py-9 last:border-b md:grid-cols-[160px_1fr_auto] md:gap-12"
+		<ol class="flex flex-col">
+			{#each experience as role (role.organisation + role.period)}
+				<li
+					class="grid grid-cols-1 gap-6 border-t border-(--line) py-9 last:border-b md:grid-cols-[160px_1fr_auto] md:gap-12"
 				>
-					<span class="pt-1 font-mono text-[10px] tracking-widest text-soft">{exp.period}</span>
+					<span class="pt-1 font-mono text-[10px] tracking-widest text-soft">{role.period}</span>
 
 					<div>
 						<h3
 							class="mb-2 font-space text-lg leading-tight font-bold tracking-wider text-ink uppercase md:text-2xl"
 						>
-							{exp.role}
+							{role.title}
 						</h3>
-						<p class="mb-3 text-sm text-green italic">{exp.company}</p>
-						<p class="max-w-lg text-sm leading-relaxed text-ink-muted">{exp.description}</p>
+						<p class="mb-4 text-sm text-green italic">{role.organisation}</p>
+						<ul class="max-w-xl space-y-2 text-sm leading-relaxed text-ink-muted">
+							{#each role.highlights as highlight (highlight)}
+								<li class="relative pl-4 before:absolute before:left-0 before:content-['–']">
+									{highlight}
+								</li>
+							{/each}
+						</ul>
 					</div>
 
 					<div class="hidden md:block">
 						<span
-							class="border border-[var(--line)] px-3 py-1 font-mono text-[9px] tracking-[0.16em] text-soft uppercase"
+							class="border border-(--line) px-3 py-1 font-mono text-[9px] tracking-[0.16em] text-soft uppercase"
 						>
-							{exp.type}
+							{role.location}
 						</span>
 					</div>
-				</div>
+				</li>
 			{/each}
-		</div>
+		</ol>
 	</div>
 </section>

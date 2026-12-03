@@ -1,56 +1,53 @@
 <script lang="ts">
+	import { profile } from '$lib/data/profile';
+	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
+
 	const links = [
-		{ label: 'Email', val: 'seyin231@proton.me', href: 'mailto:seyin231@proton.me' },
-		{ label: 'Twitter/X', val: '@alao_seyin', href: 'https://x.com/seyinalao' },
-		{ label: 'GitHub', val: 'github.com', href: 'https://github.com/SeyinAlao' },
-		{ label: 'LinkedIn', val: 'linkedin.com', href: 'https://www.linkedin.com/in/seyinalao' }
+		{ label: 'Email', handle: profile.email, href: `mailto:${profile.email}` },
+		...profile.socials
 	];
 
 	let email = $state('');
 	let message = $state('');
+
+	function sendInquiry(event: SubmitEvent) {
+		event.preventDefault();
+		const subject = encodeURIComponent(`Inquiry from ${email}`);
+		const body = encodeURIComponent(message);
+		window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+	}
 </script>
 
 <section
 	id="contact"
-	class="relative z-30 border-t border-[var(--line)] bg-[var(--bg)] py-32 text-ink transition-colors duration-500"
+	aria-labelledby="contact-heading"
+	class="relative z-30 border-t border-(--line) bg-(--bg) py-32 text-ink transition-colors duration-500"
 >
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
-		<div
-			class="mb-20 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] text-soft uppercase"
-		>
-			<span>Get In Touch</span>
-			<div class="h-px flex-1 bg-[var(--line)]"></div>
-		</div>
+		<SectionHeading id="contact-heading" label="Get In Touch" />
 
 		<div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="space-y-12 lg:col-span-7">
-				<div class="space-y-4">
-					<h2 class="font-space text-4xl font-bold tracking-tight uppercase md:text-5xl">
-						Let's build something <br /><span class="font-normal text-green italic"
-							>exceptional.</span
-						>
-					</h2>
-				</div>
+				<p class="font-space text-4xl font-bold tracking-tight uppercase md:text-5xl">
+					Let's build something <br /><span class="font-normal text-green italic">exceptional.</span
+					>
+				</p>
 
-				<form
-					class="flex flex-col gap-8 pt-4"
-					onsubmit={(e) => {
-						e.preventDefault();
-						window.location.href = `mailto:seyin231@proton.me?subject=Inquiry from ${email}&body=${encodeURIComponent(message)}`;
-					}}
-				>
+				<form class="flex flex-col gap-8 pt-4" onsubmit={sendInquiry}>
 					<div class="flex flex-col gap-2">
 						<label
 							for="email"
 							class="font-mono text-[10px] font-bold tracking-wider text-soft uppercase"
-							>Your Email</label
 						>
+							Your Email
+						</label>
 						<input
 							id="email"
 							type="email"
 							bind:value={email}
 							placeholder="email@example.com"
-							class="w-full rounded-t-md border-b-2 border-ink/30 bg-ink/[0.05] px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/[0.05]"
+							autocomplete="email"
+							class="w-full rounded-t-md border-b-2 border-ink/30 bg-ink/5 px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/5"
 							required
 						/>
 					</div>
@@ -59,58 +56,55 @@
 						<label
 							for="message"
 							class="font-mono text-[10px] font-bold tracking-wider text-soft uppercase"
-							>Project Brief</label
 						>
+							Project Brief
+						</label>
 						<textarea
 							id="message"
 							bind:value={message}
 							placeholder="Tell me about what you are engineering..."
 							rows="4"
-							class="w-full resize-none rounded-t-md border-b-2 border-ink/30 bg-ink/[0.05] px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/[0.05]"
+							class="w-full resize-none rounded-t-md border-b-2 border-ink/30 bg-ink/5 px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/5"
 							required
 						></textarea>
 					</div>
 
 					<button
 						type="submit"
-						class="group relative w-max cursor-pointer overflow-hidden bg-ink px-10 py-5 font-mono text-[11px] font-bold tracking-widest text-[var(--bg)] uppercase transition-colors duration-300 hover:bg-green"
+						class="w-max cursor-pointer bg-ink px-10 py-5 font-mono text-[11px] font-bold tracking-widest text-(--bg) uppercase transition-colors duration-300 hover:bg-green"
 					>
-						<span class="relative z-10">Send Inquiry ↗</span>
+						Send Inquiry ↗
 					</button>
 				</form>
 			</div>
 
 			<div
-				class="flex flex-col justify-between gap-12 border-l border-[var(--line)] lg:col-span-5 lg:pl-16"
+				class="flex flex-col justify-between gap-12 border-(--line) lg:col-span-5 lg:border-l lg:pl-16"
 			>
-				<div class="space-y-8">
-					<div>
-						<span class="mb-1 block font-mono text-[9px] tracking-widest text-soft uppercase"
-							>Status</span
-						>
-						<span class="font-space text-sm text-ink-muted"
-							>Digital Nomad / Student / Shipping Code</span
-						>
-					</div>
+				<div>
+					<h3 class="mb-1 font-mono text-[9px] font-normal tracking-widest text-soft uppercase">
+						Status
+					</h3>
+					<p class="font-space text-sm text-ink-muted">{profile.status}</p>
 				</div>
 
-				<div class="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">
+				<ul class="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">
 					{#each links as link (link.label)}
-						<div class="border-b border-[var(--line)] pb-4">
-							<span class="mb-1 block font-mono text-[9px] tracking-[0.2em] text-soft uppercase"
-								>{link.label}</span
-							>
+						<li class="border-b border-(--line) pb-4">
+							<span class="mb-1 block font-mono text-[9px] tracking-[0.2em] text-soft uppercase">
+								{link.label}
+							</span>
 							<a
 								href={link.href}
-								target={link.href.startsWith('mailto:') ? '_self' : '_blank'}
+								target={link.href.startsWith('mailto:') ? undefined : '_blank'}
 								rel="external noopener noreferrer"
-								class="relative z-40 cursor-pointer font-space text-sm font-medium break-words text-ink transition-colors hover:text-green md:text-base"
+								class="font-space text-sm font-medium break-words text-ink transition-colors hover:text-green md:text-base"
 							>
-								{link.val}
+								{link.handle}
 							</a>
-						</div>
+						</li>
 					{/each}
-				</div>
+				</ul>
 			</div>
 		</div>
 	</div>

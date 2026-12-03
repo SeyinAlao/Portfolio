@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import { terminalCommands } from '$lib/data/about';
 
 	interface Line {
 		kind: 'input' | 'output';
@@ -11,14 +12,6 @@
 		{ kind: 'output', text: 'Alao Terminal - Type "help" for commands' }
 	]);
 	let terminalElement: HTMLElement;
-
-	const commands: Record<string, string> = {
-		help: 'Available commands: about, skills, socials, clear, whoami',
-		about: 'Frontend Engineer based in Lagos. Obsessed with performance and cinematic UI.',
-		skills: 'SvelteKit, React, Next.js, TypeScript, TailwindCSS, AI Interface Design, Node.js.',
-		socials: 'Twitter: @alao_seyin | GitHub: SeyinAlao',
-		whoami: 'A software engineering student blending technical precision with creative culture.'
-	};
 
 	async function handleCommand(event: KeyboardEvent) {
 		if (event.key !== 'Enter') return;
@@ -34,7 +27,7 @@
 
 		history.push(
 			{ kind: 'input', text: command },
-			{ kind: 'output', text: commands[command] ?? `Command not found: ${command}` }
+			{ kind: 'output', text: terminalCommands.get(command) ?? `Command not found: ${command}` }
 		);
 
 		await tick();
