@@ -12,7 +12,7 @@
 <section id="projects" class="relative z-10 border-t border-[var(--line)] bg-[var(--bg)] py-32">
 	<div class="mx-auto max-w-[1200px] px-6 md:px-13">
 		<div
-			class="text-soft mb-20 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] uppercase"
+			class="mb-20 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] text-soft uppercase"
 		>
 			<span>Projects // The Proof</span>
 			<div class="h-px flex-1 bg-[var(--line)]"></div>
@@ -48,7 +48,7 @@
 					</div>
 
 					<div
-						class="text-soft pointer-events-none relative z-10 pt-2 font-mono text-[10px] tracking-widest transition-all duration-500 ease-out group-hover:translate-x-4 group-hover:opacity-0"
+						class="pointer-events-none relative z-10 pt-2 font-mono text-[10px] tracking-widest text-soft transition-all duration-500 ease-out group-hover:translate-x-4 group-hover:opacity-0"
 					>
 						{project.id}
 					</div>
@@ -61,7 +61,7 @@
 						>
 							{project.title}
 						</h3>
-						<p class="text-ink-muted mb-8 text-sm leading-relaxed md:text-base">
+						<p class="mb-8 text-sm leading-relaxed text-ink-muted md:text-base">
 							{project.description}
 						</p>
 
@@ -95,7 +95,7 @@
 								href={project.github}
 								target="_blank"
 								rel="external noopener noreferrer"
-								class="text-soft flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase transition-all duration-300 group-hover:text-white/70 hover:scale-105 hover:!text-white"
+								class="flex items-center gap-2 font-mono text-[10px] tracking-widest text-soft uppercase transition-all duration-300 group-hover:text-white/70 hover:scale-105 hover:!text-white"
 							>
 								GitHub
 							</a>

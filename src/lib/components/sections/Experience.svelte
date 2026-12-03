@@ -19,10 +19,10 @@
 	];
 </script>
 
-<section id="experience" class="relative z-10 bg-[var(--bg2)] py-28">
+<section id="experience" class="relative z-10 bg-(--bg) py-28">
 	<div class="mx-auto max-w-[1080px] px-6 md:px-[52px]">
 		<div
-			class="text-soft mb-14 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] uppercase"
+			class="mb-14 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] text-soft uppercase"
 		>
 			<span>Experience</span>
 			<div class="h-px flex-1 bg-[var(--line)]"></div>
@@ -33,7 +33,7 @@
 				<div
 					class="grid grid-cols-1 gap-6 border-t border-[var(--line)] py-9 last:border-b md:grid-cols-[160px_1fr_auto] md:gap-12"
 				>
-					<span class="text-soft pt-1 font-mono text-[10px] tracking-widest">{exp.period}</span>
+					<span class="pt-1 font-mono text-[10px] tracking-widest text-soft">{exp.period}</span>
 
 					<div>
 						<h3
@@ -42,12 +42,12 @@
 							{exp.role}
 						</h3>
 						<p class="mb-3 text-sm text-green italic">{exp.company}</p>
-						<p class="text-ink-muted max-w-lg text-sm leading-relaxed">{exp.description}</p>
+						<p class="max-w-lg text-sm leading-relaxed text-ink-muted">{exp.description}</p>
 					</div>
 
 					<div class="hidden md:block">
 						<span
-							class="text-soft border border-[var(--line)] px-3 py-1 font-mono text-[9px] tracking-[0.16em] uppercase"
+							class="border border-[var(--line)] px-3 py-1 font-mono text-[9px] tracking-[0.16em] text-soft uppercase"
 						>
 							{exp.type}
 						</span>

@@ -14,10 +14,10 @@
 	/>
 </svelte:head>
 
-<main class="min-h-screen bg-(--bg) selection:bg-green selection:text-ink">
+<div class="min-h-screen bg-(--bg) selection:bg-green selection:text-ink">
 	<Hero />
 	<Projects />
 	<About />
 	<Experience />
 	<Contact />
-</main>
+</div>

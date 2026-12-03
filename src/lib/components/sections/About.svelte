@@ -11,7 +11,7 @@
 <section id="about" class="relative z-10 border-t border-[var(--line)] bg-[var(--bg)] py-32">
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
 		<div
-			class="text-soft mb-20 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] uppercase"
+			class="mb-20 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] text-soft uppercase"
 		>
 			<span>About // System & Soul</span>
 			<div class="h-px flex-1 bg-[var(--line)]"></div>
@@ -20,7 +20,7 @@
 		<div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="flex flex-col gap-16 pt-2 lg:col-span-4">
 				<div class="border-l-[3px] border-green pl-5">
-					<span class="text-soft mb-2 block font-mono text-[9px] tracking-[0.3em] uppercase"
+					<span class="mb-2 block font-mono text-[9px] tracking-[0.3em] text-soft uppercase"
 						>Operating From</span
 					>
 					<span class="font-space text-2xl font-medium tracking-tight text-ink uppercase"
@@ -35,7 +35,7 @@
 					<div class="space-y-4">
 						{#each shelf as item (item.key)}
 							<div class="flex flex-col gap-1">
-								<span class="text-soft font-mono text-[9px] uppercase">{item.key}</span>
+								<span class="font-mono text-[9px] text-soft uppercase">{item.key}</span>
 								<span class="text-sm font-medium text-ink/90 italic">{item.val}</span>
 							</div>
 						{/each}
@@ -53,7 +53,7 @@
 						to use.
 					</h2>
 
-					<div class="text-ink-muted space-y-6 font-sans text-sm leading-[1.8] md:text-base">
+					<div class="space-y-6 font-sans text-sm leading-[1.8] text-ink-muted md:text-base">
 						<p>
 							I’m a software engineering student who bridges the gap between <b>rigorous logic</b>
 							and <b>creative inspiration</b>. I spend my time building frontend experiences with
@@ -73,12 +73,12 @@
 
 				<div class="border-t border-[var(--line)] pt-8">
 					<div class="mb-6 flex items-center gap-3">
-						<span class="text-soft font-mono text-[9px] tracking-widest uppercase"
+						<span class="font-mono text-[9px] tracking-widest text-soft uppercase"
 							>Interactive Console</span
 						>
 					</div>
 					<Terminal />
-					<p class="text-soft mt-4 font-mono text-[9px] italic">
+					<p class="mt-4 font-mono text-[9px] text-soft italic">
 						// Hint: Type 'skills', 'socials', or 'whoami' to see the tech-stack
 					</p>
 				</div>

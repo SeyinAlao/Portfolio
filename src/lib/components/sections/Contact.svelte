@@ -16,7 +16,7 @@
 >
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
 		<div
-			class="text-soft mb-20 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] uppercase"
+			class="mb-20 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] text-soft uppercase"
 		>
 			<span>Get In Touch</span>
 			<div class="h-px flex-1 bg-[var(--line)]"></div>
@@ -42,7 +42,7 @@
 					<div class="flex flex-col gap-2">
 						<label
 							for="email"
-							class="text-soft font-mono text-[10px] font-bold tracking-wider uppercase"
+							class="font-mono text-[10px] font-bold tracking-wider text-soft uppercase"
 							>Your Email</label
 						>
 						<input
@@ -58,7 +58,7 @@
 					<div class="flex flex-col gap-2">
 						<label
 							for="message"
-							class="text-soft font-mono text-[10px] font-bold tracking-wider uppercase"
+							class="font-mono text-[10px] font-bold tracking-wider text-soft uppercase"
 							>Project Brief</label
 						>
 						<textarea
@@ -85,10 +85,10 @@
 			>
 				<div class="space-y-8">
 					<div>
-						<span class="text-soft mb-1 block font-mono text-[9px] tracking-widest uppercase"
+						<span class="mb-1 block font-mono text-[9px] tracking-widest text-soft uppercase"
 							>Status</span
 						>
-						<span class="text-ink-muted font-space text-sm"
+						<span class="font-space text-sm text-ink-muted"
 							>Digital Nomad / Student / Shipping Code</span
 						>
 					</div>
@@ -97,7 +97,7 @@
 				<div class="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">
 					{#each links as link (link.label)}
 						<div class="border-b border-[var(--line)] pb-4">
-							<span class="text-soft mb-1 block font-mono text-[9px] tracking-[0.2em] uppercase"
+							<span class="mb-1 block font-mono text-[9px] tracking-[0.2em] text-soft uppercase"
 								>{link.label}</span
 							>
 							<a

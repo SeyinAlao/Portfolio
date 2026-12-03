@@ -22,7 +22,7 @@
 			></div>
 		</button>
 
-		<div class="text-soft hidden gap-8 font-mono text-[9px] tracking-widest uppercase md:flex">
+		<div class="hidden gap-8 font-mono text-[9px] tracking-widest text-soft uppercase md:flex">
 			<a href="#projects" class="transition-colors hover:text-ink">Work</a>
 			<a href="#about" class="transition-colors hover:text-ink">About</a>
 			<a href="#contact" class="transition-colors hover:text-ink">Contact</a>

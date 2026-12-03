@@ -11,13 +11,10 @@
 <section class="hero relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
 	{#if mounted}
 		<div class="flex flex-col gap-12">
-			<div
-				class="animate-up flex items-center justify-between opacity-0"
-				style="animation-delay: 0.2s"
-			>
+			<div class="animate-up flex items-center justify-between" style="animation-delay: 0.2s">
 				<div class="flex items-center gap-4">
 					<div class="h-px w-8 bg-[var(--line)]"></div>
-					<span class="text-soft font-mono text-[10px] tracking-[0.2em] uppercase"
+					<span class="font-mono text-[10px] tracking-[0.2em] text-soft uppercase"
 						>Frontend Developer</span
 					>
 				</div>
@@ -37,21 +34,21 @@
 
 			<div class="py-10">
 				<h1
-					class="animate-up font-space text-[clamp(48px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase opacity-0"
+					class="animate-up font-space text-[clamp(48px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase"
 					style="animation-delay: 0.1s"
 				>
 					Alao<br />
 					<span class="font-normal text-green italic">Oluwaseyin.</span>
 				</h1>
-				<div class="animate-up mt-8 flex flex-col gap-3 opacity-0" style="animation-delay: 0.3s">
-					<span class="text-soft font-mono text-[9px] tracking-[0.3em] uppercase">
+				<div class="animate-up mt-8 flex flex-col gap-3" style="animation-delay: 0.3s">
+					<span class="font-mono text-[9px] tracking-[0.3em] text-soft uppercase">
 						Engineering for the Avant-Garde.
 					</span>
 				</div>
 			</div>
 
 			<div
-				class="animate-up flex flex-col items-end justify-between gap-8 border-t border-[var(--line)] pt-10 opacity-0 md:flex-row"
+				class="animate-up flex flex-col items-end justify-between gap-8 border-t border-[var(--line)] pt-10 md:flex-row"
 				style="animation-delay: 0.6s"
 			>
 				<a
@@ -63,7 +60,7 @@
 					<span class="transition-transform group-hover:translate-x-1">→</span>
 				</a>
 
-				<div class="text-soft text-right font-mono text-[9px] leading-loose tracking-widest">
+				<div class="text-right font-mono text-[9px] leading-loose tracking-widest text-soft">
 					<span class="block">LAGOS, NIGERIA</span>
 					<span class="block uppercase">{today}</span>
 				</div>
