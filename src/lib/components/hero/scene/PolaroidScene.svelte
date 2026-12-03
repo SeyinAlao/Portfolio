@@ -8,11 +8,13 @@
 	interface Props {
 		projects: readonly FeaturedProject[];
 		active: boolean;
+		developed: boolean;
+		developing: boolean;
 		onselect: (slug: string) => void;
 		onready: () => void;
 	}
 
-	let { projects, active, onselect, onready }: Props = $props();
+	let { projects, active, developed, developing, onselect, onready }: Props = $props();
 
 	let pausable = $state.raw<PausableRenderer>();
 	let hovering = $state(false);
@@ -29,6 +31,13 @@
 
 <div class="h-full w-full" style:cursor={hovering ? 'pointer' : undefined}>
 	<Canvas {createRenderer} dpr={[1, 2]} renderMode="on-demand" toneMapping={NoToneMapping}>
-		<StackContent {projects} {onselect} {onready} onhoverchange={(value) => (hovering = value)} />
+		<StackContent
+			{projects}
+			{developed}
+			{developing}
+			{onselect}
+			{onready}
+			onhoverchange={(value) => (hovering = value)}
+		/>
 	</Canvas>
 </div>

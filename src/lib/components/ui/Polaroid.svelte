@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import type { Screenshot } from '$lib/data/projects';
 
 	interface Props {
@@ -8,6 +9,7 @@
 		loading?: 'lazy' | 'eager';
 		class?: string;
 		style?: string;
+		children?: Snippet;
 	}
 
 	let {
@@ -16,7 +18,8 @@
 		decorative = false,
 		loading = 'lazy',
 		class: className = '',
-		style
+		style,
+		children
 	}: Props = $props();
 </script>
 
@@ -37,6 +40,7 @@
 					<span>{title}</span>
 				</div>
 			{/if}
+			{@render children?.()}
 		</div>
 	</div>
 </figure>
@@ -66,6 +70,7 @@
 	}
 
 	.photo {
+		position: relative;
 		aspect-ratio: 4 / 3;
 		overflow: hidden;
 		background-color: #e9e3d7;

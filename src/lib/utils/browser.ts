@@ -1,11 +1,15 @@
-const INTERACTION_EVENTS = [
-	'pointermove',
-	'pointerdown',
-	'keydown',
-	'wheel',
-	'touchstart',
-	'scroll'
-];
+import { MEDIA } from '$lib/motion/tokens';
+
+const MIN_DEVICE_MEMORY_GB = 4;
+
+interface NavigatorHints {
+	deviceMemory?: number;
+	connection?: { saveData?: boolean };
+}
+
+export function prefersReducedMotion(): boolean {
+	return window.matchMedia(MEDIA.reducedMotion).matches;
+}
 
 export function supportsPerformantWebGL(): boolean {
 	const canvas = document.createElement('canvas');
@@ -15,17 +19,29 @@ export function supportsPerformantWebGL(): boolean {
 	return true;
 }
 
-export function onFirstInteraction(callback: () => void): () => void {
-	const handle = () => {
-		removeListeners();
-		callback();
-	};
-	const removeListeners = () => {
-		for (const type of INTERACTION_EVENTS) window.removeEventListener(type, handle);
-	};
+export function canRenderHeroScene(): boolean {
+	if (prefersReducedMotion() || !window.matchMedia(MEDIA.heroScene).matches) return false;
 
-	for (const type of INTERACTION_EVENTS) {
-		window.addEventListener(type, handle, { passive: true });
+	const { deviceMemory, connection } = navigator as Navigator & NavigatorHints;
+	if (typeof deviceMemory === 'number' && deviceMemory < MIN_DEVICE_MEMORY_GB) return false;
+	if (connection?.saveData === true) return false;
+
+	return supportsPerformantWebGL();
+}
+
+export function readStorage(storage: () => Storage, key: string): string | null {
+	try {
+		return storage().getItem(key);
+	} catch {
+		return null;
 	}
-	return removeListeners;
+}
+
+export function writeStorage(storage: () => Storage, key: string, value: string): boolean {
+	try {
+		storage().setItem(key, value);
+		return true;
+	} catch {
+		return false;
+	}
 }

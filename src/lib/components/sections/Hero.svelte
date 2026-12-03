@@ -52,6 +52,7 @@
 			<PolaroidStack
 				projects={featuredProjects}
 				class="animate-up aspect-[4/3] w-full md:aspect-[5/4]"
+				style="--delay: {seconds(ENTRANCE.stack)}"
 			/>
 		</div>
 
