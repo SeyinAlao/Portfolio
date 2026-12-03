@@ -1,73 +1,73 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	const today = new Date().toLocaleDateString('en-GB');
-	let mounted = $state(false);
-	onMount(() => (mounted = true));
-
-	const resumeLink =
-		'https://docs.google.com/document/d/1Wx4pL1BmkBh4T5yv5XG-knpt7VMBtL93Ouml9IPHRB8/edit?usp=sharing';
+	import { profile } from '$lib/data/profile';
+	import { featuredProjects } from '$lib/data/projects';
+	import PolaroidStack from '$lib/components/hero/PolaroidStack.svelte';
 </script>
 
-<section class="hero relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
-	{#if mounted}
-		<div class="flex flex-col gap-12">
-			<div
-				class="animate-up flex items-center justify-between opacity-0"
-				style="animation-delay: 0.2s"
-			>
-				<div class="flex items-center gap-4">
-					<div class="h-px w-8 bg-[var(--line)]"></div>
-					<span class="text-soft font-mono text-[10px] tracking-[0.2em] uppercase"
-						>Frontend Developer</span
-					>
-				</div>
-				<div class="flex gap-6">
-					<a
-						href="https://github.com/SeyinAlao"
-						target="_blank"
-						class="font-mono text-[9px] uppercase transition-colors hover:text-green">GitHub</a
-					>
-					<a
-						href="https://www.linkedin.com/in/seyinalao"
-						target="_blank"
-						class="font-mono text-[9px] uppercase transition-colors hover:text-green">LinkedIn</a
-					>
-				</div>
+<section class="relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
+	<div class="flex flex-col gap-12">
+		<div class="animate-up flex items-center justify-between" style="animation-delay: 0.2s">
+			<div class="flex items-center gap-4">
+				<div class="h-px w-8 bg-(--line)" aria-hidden="true"></div>
+				<p class="font-mono text-[10px] tracking-[0.2em] text-soft uppercase">{profile.role}</p>
 			</div>
+			<ul class="flex gap-6">
+				{#each profile.socials as link (link.label)}
+					<li>
+						<a
+							href={link.href}
+							target="_blank"
+							rel="external noopener noreferrer"
+							class="font-mono text-[9px] uppercase transition-colors hover:text-green"
+						>
+							{link.label}
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</div>
 
-			<div class="py-10">
+		<div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+			<div class="py-6 md:py-10">
 				<h1
-					class="animate-up font-space text-[clamp(48px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase opacity-0"
+					class="animate-rise font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
 					style="animation-delay: 0.1s"
 				>
-					Alao<br />
-					<span class="font-normal text-green italic">Oluwaseyin.</span>
+					{profile.name.first}<br />
+					<span class="font-normal text-green italic">{profile.name.last}.</span>
 				</h1>
-				<div class="animate-up mt-8 flex flex-col gap-3 opacity-0" style="animation-delay: 0.3s">
-					<span class="text-soft font-mono text-[9px] tracking-[0.3em] uppercase">
-						Engineering for the Avant-Garde.
-					</span>
-				</div>
-			</div>
-
-			<div
-				class="animate-up flex flex-col items-end justify-between gap-8 border-t border-[var(--line)] pt-10 opacity-0 md:flex-row"
-				style="animation-delay: 0.6s"
-			>
-				<a
-					href={resumeLink}
-					target="_blank"
-					class="group flex items-center gap-4 bg-ink px-8 py-4 font-mono text-[10px] tracking-widest text-[var(--bg)] uppercase transition-all duration-500 hover:bg-green"
+				<p
+					class="animate-up mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
+					style="animation-delay: 0.3s"
 				>
-					Download CV
-					<span class="transition-transform group-hover:translate-x-1">→</span>
-				</a>
-
-				<div class="text-soft text-right font-mono text-[9px] leading-loose tracking-widest">
-					<span class="block">LAGOS, NIGERIA</span>
-					<span class="block uppercase">{today}</span>
-				</div>
+					{profile.tagline}
+				</p>
 			</div>
+
+			<PolaroidStack
+				projects={featuredProjects}
+				class="animate-up aspect-[4/3] w-full md:aspect-[5/4]"
+			/>
 		</div>
-	{/if}
+
+		<div
+			class="animate-up flex flex-col items-end justify-between gap-8 border-t border-(--line) pt-10 md:flex-row"
+			style="animation-delay: 0.6s"
+		>
+			<a
+				href={profile.resumeUrl}
+				target="_blank"
+				rel="external noopener noreferrer"
+				class="group flex items-center gap-4 bg-ink px-8 py-4 font-mono text-[10px] tracking-widest text-(--bg) uppercase transition-all duration-500 hover:bg-green"
+			>
+				Download CV
+				<span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+			</a>
+
+			<p class="text-right font-mono text-[9px] leading-loose tracking-widest text-soft uppercase">
+				<span class="block">{profile.location}</span>
+				<span class="block">{profile.availability}</span>
+			</p>
+		</div>
+	</div>
 </section>

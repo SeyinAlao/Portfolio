@@ -3,7 +3,7 @@
 An immersive, high-performance developer portfolio built with **SvelteKit**. This project moves beyond a static "About Me" page — it's an engineered experience that showcases frontend mastery through cinematic transitions, interactive components, and optimized delivery.
 
 **Live Demo:** https://portfolio-three-mocha-sh0pemwljn.vercel.app/  
-**Tech Stack:** SvelteKit, Tailwind CSS, GSAP
+**Tech Stack:** SvelteKit (Svelte 5), Tailwind CSS 4, Threlte and three.js
 
 ---
 
@@ -26,6 +26,14 @@ An immersive, high-performance developer portfolio built with **SvelteKit**. Thi
    npm run build
    npm run preview
    ```
+
+---
+
+## ✏️ Updating Content
+
+- **Copy:** Site text lives in typed modules in `src/lib/data/` (`profile.ts`, `projects.ts`, `experience.ts`, `about.ts`).
+- **Project screenshots:** Add `src/lib/assets/projects/<slug>.webp` (1200×900, 4:3, ideally under 150 KB). It is picked up by slug automatically; projects without one show a placeholder card.
+- **Domain:** `SITE_URL` in `src/lib/config/site.ts` drives the canonical and Open Graph URLs.
 
 ---
 
