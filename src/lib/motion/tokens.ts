@@ -9,18 +9,17 @@ export const MEDIA = {
 
 export const EASE = {
 	out: 'expo.out',
-	inOut: 'power2.inOut',
 	none: 'none'
 } as const;
 
 export const INTRO = {
 	typeStart: 0.2,
 	typeStep: 0.04,
-	typeFade: 0.08,
 	shutterAt: 1.1,
 	shutterDuration: 0.6,
 	skipDuration: 0.35,
-	framesPerSecond: 25
+	framesPerSecond: 25,
+	secondsOnReel: 10
 } as const;
 
 export const ENTRANCE = {

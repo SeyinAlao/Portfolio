@@ -4,18 +4,17 @@
 	import { isIntroPlaying, isIntroSkipped, revealIntro, skipIntro } from '$lib/intro/intro';
 	import { INTRO, seconds } from '$lib/motion/tokens';
 
-	const characters = [...`${profile.name.first} ${profile.name.last}`];
-	const SECONDS_ON_REEL = 10;
+	const name = `${profile.name.first} ${profile.name.last}`;
 	const digits = (count: number) =>
 		Array.from({ length: count }, (_, value) => String(value).padStart(2, '0'));
 	const reels = [
-		{ name: 'seconds', values: digits(SECONDS_ON_REEL), period: SECONDS_ON_REEL },
+		{ name: 'seconds', values: digits(INTRO.secondsOnReel), period: INTRO.secondsOnReel },
 		{ name: 'frames', values: digits(INTRO.framesPerSecond), period: 1 }
 	];
 	const timing = [
 		`--type-start: ${seconds(INTRO.typeStart)}`,
 		`--type-step: ${seconds(INTRO.typeStep)}`,
-		`--type-fade: ${seconds(INTRO.typeFade)}`,
+		`--characters: ${name.length}`,
 		`--shutter-at: ${seconds(INTRO.shutterAt)}`,
 		`--shutter-duration: ${seconds(INTRO.shutterDuration)}`,
 		`--skip-duration: ${seconds(INTRO.skipDuration)}`
@@ -64,11 +63,7 @@
 						</span></span
 					>{/each}
 			</p>
-			<p class="name">
-				{#each characters as character, index (index)}
-					<span style="--i: {index}">{character}</span>
-				{/each}
-			</p>
+			<p class="name">{name}</p>
 			<p class="meta">SP ▸ 4:3</p>
 		</div>
 
@@ -241,9 +236,14 @@
 		white-space: pre;
 	}
 
-	.name span {
-		animation: type-on var(--type-fade) linear calc(var(--type-start) + var(--i) * var(--type-step))
-			both;
+	.name::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: var(--film);
+		transform-origin: right center;
+		animation: type-on calc(var(--characters) * var(--type-step)) steps(var(--characters))
+			var(--type-start) both;
 	}
 
 	.skip {
@@ -307,8 +307,8 @@
 	}
 
 	@keyframes type-on {
-		from {
-			opacity: 0;
+		to {
+			transform: scaleX(0);
 		}
 	}
 
