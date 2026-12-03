@@ -8,6 +8,7 @@
 @import '@fontsource/jetbrains-mono/latin-400.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant capable (&:where(html.capable *));
 
 @theme {
 	--font-sans: 'Open Sans', sans-serif;

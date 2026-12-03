@@ -2,7 +2,7 @@
 	import { about } from '$lib/data/about';
 	import CurrentlyPlacard from '$lib/components/about/CurrentlyPlacard.svelte';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
-	import Terminal from '$lib/components/ui/Terminal.svelte';
+	import ConsoleSlot from '$lib/components/about/ConsoleSlot.svelte';
 </script>
 
 <section
@@ -48,15 +48,7 @@
 					</div>
 				</div>
 
-				<div class="border-t border-(--line) pt-8">
-					<h3 class="mb-6 font-mono text-[9px] font-normal tracking-widest text-soft uppercase">
-						Interactive Console
-					</h3>
-					<Terminal />
-					<p class="mt-4 font-mono text-[9px] text-soft italic">
-						Hint: type 'skills', 'socials' or 'whoami'.
-					</p>
-				</div>
+				<ConsoleSlot />
 			</div>
 		</div>
 	</div>
