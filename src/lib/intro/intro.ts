@@ -2,19 +2,27 @@ import { INTRO, MEDIA, seconds } from '$lib/motion/tokens';
 
 const STORAGE_KEY = 'ao:intro-seen';
 const PLAYING_CLASS = 'intro';
+const SKIP_CLASS = 'intro-skip';
 const OPEN_CLASS = 'intro-open';
 const REVEAL_EVENT = 'intro:reveal';
+const HOLD_PROPERTY = '--intro-hold';
 
-const INTRO_HOLD_PROPERTY = '--intro-hold';
+const json = JSON.stringify;
 
 export const introBootScript = `(() => {
 	try {
-		if (sessionStorage.getItem(${JSON.stringify(STORAGE_KEY)})) return;
-		if (matchMedia(${JSON.stringify(MEDIA.reducedMotion)}).matches) return;
-		sessionStorage.setItem(${JSON.stringify(STORAGE_KEY)}, '1');
+		if (sessionStorage.getItem(${json(STORAGE_KEY)})) return;
+		if (matchMedia(${json(MEDIA.reducedMotion)}).matches) return;
+		sessionStorage.setItem(${json(STORAGE_KEY)}, '1');
 		const root = document.documentElement;
-		root.classList.add(${JSON.stringify(PLAYING_CLASS)});
-		root.style.setProperty(${JSON.stringify(INTRO_HOLD_PROPERTY)}, ${JSON.stringify(seconds(INTRO.shutterAt))});
+		root.classList.add(${json(PLAYING_CLASS)});
+		root.style.setProperty(${json(HOLD_PROPERTY)}, ${json(seconds(INTRO.shutterAt))});
+		const deadline = performance.now() + ${INTRO.shutterAt * 1000};
+		const skip = () => {
+			if (performance.now() < deadline) root.classList.add(${json(SKIP_CLASS)});
+		};
+		addEventListener('keydown', skip, { once: true, capture: true });
+		addEventListener('pointerdown', skip, { once: true, capture: true });
 	} catch {}
 })();`;
 
@@ -24,8 +32,16 @@ export function isIntroPlaying(): boolean {
 	return root().classList.contains(PLAYING_CLASS);
 }
 
+export function isIntroSkipped(): boolean {
+	return root().classList.contains(SKIP_CLASS);
+}
+
 export function isIntroCovering(): boolean {
 	return isIntroPlaying() && !root().classList.contains(OPEN_CLASS);
+}
+
+export function skipIntro(): void {
+	if (isIntroCovering()) root().classList.add(SKIP_CLASS);
 }
 
 export function revealIntro(): void {

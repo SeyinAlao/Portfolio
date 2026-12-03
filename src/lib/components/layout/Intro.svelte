@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { profile } from '$lib/data/profile';
-	import { isIntroCovering, isIntroPlaying, revealIntro } from '$lib/intro/intro';
+	import { isIntroPlaying, isIntroSkipped, revealIntro, skipIntro } from '$lib/intro/intro';
 	import { INTRO, seconds } from '$lib/motion/tokens';
 
 	const characters = [...`${profile.name.first} ${profile.name.last}`];
@@ -14,52 +14,29 @@
 	].join('; ');
 
 	let visible = $state(true);
-	let skipping = $state(false);
 	let shutter = $state<HTMLDivElement>();
-	const listeners = new AbortController();
 
 	onMount(() => {
 		if (!isIntroPlaying()) {
 			visible = false;
 			return;
 		}
-		if (catchUpWithShutter()) return;
-		const options = { signal: listeners.signal, passive: true };
-		window.addEventListener('keydown', skip, options);
-		window.addEventListener('pointerdown', skip, options);
-		return () => listeners.abort();
-	});
-
-	function catchUpWithShutter(): boolean {
 		const [animation] = shutter?.getAnimations() ?? [];
-		if (!animation || Number(animation.currentTime) < INTRO.shutterAt * 1000) return false;
-		revealIntro();
-		if (animation.playState !== 'finished') return false;
-		finish();
-		return true;
-	}
-
-	function skip() {
-		if (!isIntroCovering()) return;
-		skipping = true;
-		revealIntro();
-	}
-
-	function finish() {
-		listeners.abort();
-		visible = false;
-	}
+		if (!animation) return;
+		if (isIntroSkipped() || Number(animation.currentTime) >= INTRO.shutterAt * 1000) revealIntro();
+		if (animation.playState === 'finished') visible = false;
+	});
 </script>
 
 {#if visible}
-	<div class="intro-overlay" class:skipping style={timing}>
+	<div class="intro-overlay" style={timing}>
 		<div class="blade top" aria-hidden="true"></div>
 		<div
 			bind:this={shutter}
 			class="blade bottom"
 			aria-hidden="true"
 			onanimationstart={revealIntro}
-			onanimationend={finish}
+			onanimationend={() => (visible = false)}
 		></div>
 
 		<div class="viewfinder" aria-hidden="true">
@@ -78,7 +55,7 @@
 			<p class="meta">SP ▸ 4:3</p>
 		</div>
 
-		<button type="button" class="skip" onclick={skip}>Skip intro</button>
+		<button type="button" class="skip" onclick={skipIntro}>Skip intro</button>
 	</div>
 {/if}
 
@@ -139,16 +116,16 @@
 		animation-name: open-down;
 	}
 
-	.skipping .blade {
+	:global(html.intro-skip) .blade {
 		animation-delay: 0s;
 		animation-duration: var(--skip-duration);
 	}
 
-	.skipping .blade.top {
+	:global(html.intro-skip) .blade.top {
 		animation-name: skip-up;
 	}
 
-	.skipping .blade.bottom {
+	:global(html.intro-skip) .blade.bottom {
 		animation-name: skip-down;
 	}
 
@@ -158,7 +135,7 @@
 		animation: fade-out calc(var(--shutter-duration) / 2) linear var(--shutter-at) both;
 	}
 
-	.skipping .viewfinder {
+	:global(html.intro-skip) .viewfinder {
 		animation: fade-out 0.01s linear both;
 	}
 
@@ -288,7 +265,7 @@
 		outline-color: var(--brass);
 	}
 
-	.skipping .skip {
+	:global(html.intro-skip) .skip {
 		visibility: hidden;
 	}
 
