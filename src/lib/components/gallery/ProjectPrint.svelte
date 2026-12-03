@@ -12,11 +12,10 @@
 
 {#snippet photo()}
 	{#if project.screenshot}
-		<img
-			src={project.screenshot.src}
+		<enhanced:img
+			src={project.screenshot.picture}
 			alt={project.screenshot.alt}
-			width="1200"
-			height="900"
+			sizes="(min-width: 64rem) 44vw, 90vw"
 			loading="lazy"
 			decoding="async"
 		/>
@@ -87,7 +86,11 @@
 		box-shadow: inset 0 0 0 1px rgb(26 20 14 / 0.08);
 	}
 
-	img,
+	.mat :global(picture) {
+		display: contents;
+	}
+
+	.mat :global(img),
 	.placeholder {
 		display: block;
 		width: 100%;
