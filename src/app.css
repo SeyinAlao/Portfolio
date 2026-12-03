@@ -73,6 +73,11 @@ html {
 	scroll-behavior: smooth;
 }
 
+@utility render-when-near {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 1200px;
+}
+
 @layer base {
 	body {
 		background-color: var(--bg);

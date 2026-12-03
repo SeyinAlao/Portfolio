@@ -7,7 +7,7 @@
 <section
 	id="about"
 	aria-labelledby="about-heading"
-	class="relative z-10 border-t border-(--line) bg-(--bg) py-32"
+	class="relative z-10 border-t border-(--line) bg-(--bg) py-32 render-when-near"
 >
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
 		<SectionHeading id="about-heading" label="About // System & Soul" />

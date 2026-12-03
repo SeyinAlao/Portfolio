@@ -7,7 +7,11 @@
 	const frameNumber = (index: number) => String(experience.length - index).padStart(2, '0');
 </script>
 
-<section id="experience" aria-labelledby="experience-heading" class="relative z-10 bg-(--bg) py-28">
+<section
+	id="experience"
+	aria-labelledby="experience-heading"
+	class="relative z-10 bg-(--bg) py-28 render-when-near"
+>
 	<div class="mx-auto max-w-[1080px] px-6 md:px-[52px]">
 		<SectionHeading id="experience-heading" label="Experience // Contact sheet" />
 
