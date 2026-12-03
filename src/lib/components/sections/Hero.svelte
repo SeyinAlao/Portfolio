@@ -1,12 +1,17 @@
 <script lang="ts">
 	import { profile } from '$lib/data/profile';
 	import { featuredProjects } from '$lib/data/projects';
+	import { revealCharacters, revealLines } from '$lib/motion/hero-reveal';
+	import { ENTRANCE, seconds } from '$lib/motion/tokens';
 	import PolaroidStack from '$lib/components/hero/PolaroidStack.svelte';
 </script>
 
 <section class="relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
 	<div class="flex flex-col gap-12">
-		<div class="animate-up flex items-center justify-between" style="animation-delay: 0.2s">
+		<div
+			class="animate-up flex items-center justify-between"
+			style="--delay: {seconds(ENTRANCE.meta)}"
+		>
 			<div class="flex items-center gap-4">
 				<div class="h-px w-8 bg-(--line)" aria-hidden="true"></div>
 				<p class="font-mono text-[10px] tracking-[0.2em] text-soft uppercase">{profile.role}</p>
@@ -30,15 +35,15 @@
 		<div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
 			<div class="py-6 md:py-10">
 				<h1
-					class="animate-rise font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
-					style="animation-delay: 0.1s"
+					{@attach revealCharacters}
+					class="font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
 				>
 					{profile.name.first}<br />
 					<span class="font-normal text-green italic">{profile.name.last}.</span>
 				</h1>
 				<p
-					class="animate-up mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
-					style="animation-delay: 0.3s"
+					{@attach revealLines}
+					class="mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
 				>
 					{profile.tagline}
 				</p>
@@ -52,7 +57,7 @@
 
 		<div
 			class="animate-up flex flex-col items-end justify-between gap-8 border-t border-(--line) pt-10 md:flex-row"
-			style="animation-delay: 0.6s"
+			style="--delay: {seconds(ENTRANCE.footer)}"
 		>
 			<a
 				href={profile.resumeUrl}

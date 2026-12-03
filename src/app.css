@@ -32,6 +32,9 @@
 	--line: rgba(0, 0, 0, 0.08);
 	--paper: #fbf8f2;
 	--terminal-accent: #a3d9b1;
+	--film-text: #f1e9db;
+	--brass: #c9a24a;
+	--rec: #c8452c;
 	--noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
@@ -79,26 +82,13 @@ html {
 	}
 }
 
-@keyframes rise {
-	from {
-		transform: translate3d(0, 30px, 0);
-	}
-	to {
-		transform: translate3d(0, 0, 0);
-	}
-}
-
 .animate-up {
 	animation: up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-rise {
-	animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation-delay: calc(var(--intro-hold, 0s) + var(--delay, 0s));
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.animate-up,
-	.animate-rise {
+	.animate-up {
 		animation: none;
 	}
 
