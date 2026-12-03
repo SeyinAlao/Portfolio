@@ -11,6 +11,8 @@ export interface CapabilityRule {
 	minDeviceMemoryGb: number;
 }
 
+export const CAPABLE_CLASS = 'capable';
+
 export const CAPABLE_DEVICE: CapabilityRule = {
 	media: MEDIA.heroScene,
 	reducedMotion: MEDIA.reducedMotion,
@@ -37,8 +39,13 @@ export function isCapableDevice(rule: CapabilityRule): boolean {
 	return connection?.saveData !== true;
 }
 
+export function capabilityProbeSource(): string {
+	const rule = JSON.stringify(CAPABLE_DEVICE);
+	return `(${isCapableDevice.toString()})(${rule}) && (${supportsPerformantWebGL.toString()})()`;
+}
+
 export function canRenderHeroScene(): boolean {
-	return isCapableDevice(CAPABLE_DEVICE) && supportsPerformantWebGL();
+	return document.documentElement.classList.contains(CAPABLE_CLASS);
 }
 
 export function readStorage(storage: () => Storage, key: string): string | null {

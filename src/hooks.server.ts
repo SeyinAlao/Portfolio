@@ -1,9 +1,9 @@
 import type { Handle } from '@sveltejs/kit';
-import { introBootScript } from '$lib/intro/intro';
+import { bootScript } from '$lib/intro/intro';
 
-const BOOT_PLACEHOLDER = '%intro.boot%';
+const BOOT_PLACEHOLDER = '%boot.script%';
 
 export const handle: Handle = ({ event, resolve }) =>
 	resolve(event, {
-		transformPageChunk: ({ html }) => html.replace(BOOT_PLACEHOLDER, introBootScript)
+		transformPageChunk: ({ html }) => html.replace(BOOT_PLACEHOLDER, bootScript)
 	});

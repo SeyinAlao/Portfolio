@@ -1,5 +1,5 @@
 import { INTRO, seconds } from '$lib/motion/tokens';
-import { CAPABLE_DEVICE, isCapableDevice } from '$lib/utils/browser';
+import { CAPABLE_CLASS, capabilityProbeSource } from '$lib/utils/browser';
 
 const STORAGE_KEY = 'ao:intro-seen';
 const PLAYING_CLASS = 'intro';
@@ -10,12 +10,13 @@ const HOLD_PROPERTY = '--intro-hold';
 
 const json = JSON.stringify;
 
-export const introBootScript = `(() => {
+export const bootScript = `(() => {
 	try {
-		if (sessionStorage.getItem(${json(STORAGE_KEY)})) return;
-		if (!(${isCapableDevice.toString()})(${json(CAPABLE_DEVICE)})) return;
-		sessionStorage.setItem(${json(STORAGE_KEY)}, '1');
+		if (!(${capabilityProbeSource()})) return;
 		const root = document.documentElement;
+		root.classList.add(${json(CAPABLE_CLASS)});
+		if (sessionStorage.getItem(${json(STORAGE_KEY)})) return;
+		sessionStorage.setItem(${json(STORAGE_KEY)}, '1');
 		root.classList.add(${json(PLAYING_CLASS)});
 		root.style.setProperty(${json(HOLD_PROPERTY)}, ${json(seconds(INTRO.shutterAt))});
 		const deadline = performance.now() + ${INTRO.shutterAt * 1000};
