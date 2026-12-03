@@ -1,15 +1,11 @@
 @import 'tailwindcss';
 
-@import '@fontsource/space-mono/400.css';
-@import '@fontsource/space-mono/400-italic.css';
-@import '@fontsource/space-mono/700.css';
-@import '@fontsource/space-mono/700-italic.css';
-@import '@fontsource/open-sans/300.css';
-@import '@fontsource/open-sans/300-italic.css';
-@import '@fontsource/open-sans/400.css';
-@import '@fontsource/open-sans/400-italic.css';
-@import '@fontsource/jetbrains-mono/300.css';
-@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/space-mono/latin-400.css';
+@import '@fontsource/space-mono/latin-400-italic.css';
+@import '@fontsource/space-mono/latin-700.css';
+@import '@fontsource/open-sans/latin-400.css';
+@import '@fontsource/open-sans/latin-400-italic.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -69,7 +65,6 @@ html {
 		background-color: var(--bg);
 		color: var(--ink);
 		@apply font-sans antialiased transition-colors duration-500;
-		text-rendering: optimizeLegibility;
 	}
 }
 
