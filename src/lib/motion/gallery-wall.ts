@@ -1,8 +1,8 @@
 import type { Attachment } from 'svelte/attachments';
 import { loadScrollTrigger } from './gsap';
 import { registerProjectScrollResolver, scrollBehavior } from './project-navigation';
-import { EASE, GALLERY, MEDIA } from './tokens';
-import { whenMediaMatches } from './triggers';
+import { EASE, GALLERY, IDLE_TIMEOUT_MS, MEDIA } from './tokens';
+import { idle, whenMediaMatches } from './triggers';
 
 const SELECTORS = {
 	viewport: '[data-wall-viewport]',
@@ -18,6 +18,7 @@ export const galleryWall: Attachment<HTMLElement> = (wall) => {
 	let media: gsap.MatchMedia | undefined;
 
 	const stopWaiting = whenMediaMatches(MEDIA.galleryWall, async () => {
+		await idle(IDLE_TIMEOUT_MS);
 		const { gsap, ScrollTrigger } = await loadScrollTrigger();
 		if (disposed) return;
 		media = gsap.matchMedia();
