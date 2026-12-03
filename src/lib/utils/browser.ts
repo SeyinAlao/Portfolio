@@ -1,11 +1,21 @@
 import { MEDIA } from '$lib/motion/tokens';
 
-const MIN_DEVICE_MEMORY_GB = 4;
-
 interface NavigatorHints {
 	deviceMemory?: number;
 	connection?: { saveData?: boolean };
 }
+
+export interface CapabilityRule {
+	media: string;
+	reducedMotion: string;
+	minDeviceMemoryGb: number;
+}
+
+export const CAPABLE_DEVICE: CapabilityRule = {
+	media: MEDIA.heroScene,
+	reducedMotion: MEDIA.reducedMotion,
+	minDeviceMemoryGb: 4
+};
 
 export function prefersReducedMotion(): boolean {
 	return window.matchMedia(MEDIA.reducedMotion).matches;
@@ -19,14 +29,16 @@ export function supportsPerformantWebGL(): boolean {
 	return true;
 }
 
-export function canRenderHeroScene(): boolean {
-	if (prefersReducedMotion() || !window.matchMedia(MEDIA.heroScene).matches) return false;
-
+export function isCapableDevice(rule: CapabilityRule): boolean {
+	if (window.matchMedia(rule.reducedMotion).matches) return false;
+	if (!window.matchMedia(rule.media).matches) return false;
 	const { deviceMemory, connection } = navigator as Navigator & NavigatorHints;
-	if (typeof deviceMemory === 'number' && deviceMemory < MIN_DEVICE_MEMORY_GB) return false;
-	if (connection?.saveData === true) return false;
+	if (typeof deviceMemory === 'number' && deviceMemory < rule.minDeviceMemoryGb) return false;
+	return connection?.saveData !== true;
+}
 
-	return supportsPerformantWebGL();
+export function canRenderHeroScene(): boolean {
+	return isCapableDevice(CAPABLE_DEVICE) && supportsPerformantWebGL();
 }
 
 export function readStorage(storage: () => Storage, key: string): string | null {

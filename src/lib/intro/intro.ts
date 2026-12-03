@@ -1,4 +1,5 @@
-import { INTRO, MEDIA, seconds } from '$lib/motion/tokens';
+import { INTRO, seconds } from '$lib/motion/tokens';
+import { CAPABLE_DEVICE, isCapableDevice } from '$lib/utils/browser';
 
 const STORAGE_KEY = 'ao:intro-seen';
 const PLAYING_CLASS = 'intro';
@@ -12,7 +13,7 @@ const json = JSON.stringify;
 export const introBootScript = `(() => {
 	try {
 		if (sessionStorage.getItem(${json(STORAGE_KEY)})) return;
-		if (matchMedia(${json(MEDIA.reducedMotion)}).matches) return;
+		if (!(${isCapableDevice.toString()})(${json(CAPABLE_DEVICE)})) return;
 		sessionStorage.setItem(${json(STORAGE_KEY)}, '1');
 		const root = document.documentElement;
 		root.classList.add(${json(PLAYING_CLASS)});
