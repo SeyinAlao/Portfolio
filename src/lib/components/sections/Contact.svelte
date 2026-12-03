@@ -1,21 +1,12 @@
 <script lang="ts">
 	import { profile } from '$lib/data/profile';
+	import ContactForm from '$lib/components/contact/ContactForm.svelte';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 
 	const links = [
 		{ label: 'Email', handle: profile.email, href: `mailto:${profile.email}` },
 		...profile.socials
 	];
-
-	let email = $state('');
-	let message = $state('');
-
-	function sendInquiry(event: SubmitEvent) {
-		event.preventDefault();
-		const subject = encodeURIComponent(`Inquiry from ${email}`);
-		const body = encodeURIComponent(message);
-		window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-	}
 </script>
 
 <section
@@ -33,49 +24,7 @@
 					>
 				</p>
 
-				<form class="flex flex-col gap-8 pt-4" onsubmit={sendInquiry}>
-					<div class="flex flex-col gap-2">
-						<label
-							for="email"
-							class="font-mono text-[10px] font-bold tracking-wider text-soft uppercase"
-						>
-							Your Email
-						</label>
-						<input
-							id="email"
-							type="email"
-							bind:value={email}
-							placeholder="email@example.com"
-							autocomplete="email"
-							class="w-full rounded-t-md border-b-2 border-ink/30 bg-ink/5 px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/5"
-							required
-						/>
-					</div>
-
-					<div class="flex flex-col gap-2">
-						<label
-							for="message"
-							class="font-mono text-[10px] font-bold tracking-wider text-soft uppercase"
-						>
-							Project Brief
-						</label>
-						<textarea
-							id="message"
-							bind:value={message}
-							placeholder="Tell me about what you are engineering..."
-							rows="4"
-							class="w-full resize-none rounded-t-md border-b-2 border-ink/30 bg-ink/5 px-4 py-4 font-space text-sm text-ink transition-all outline-none placeholder:text-ink/30 focus:border-green dark:bg-white/5"
-							required
-						></textarea>
-					</div>
-
-					<button
-						type="submit"
-						class="w-max cursor-pointer bg-ink px-10 py-5 font-mono text-[11px] font-bold tracking-widest text-(--bg) uppercase transition-colors duration-300 hover:bg-green"
-					>
-						Send Inquiry ↗
-					</button>
-				</form>
+				<ContactForm />
 			</div>
 
 			<div
