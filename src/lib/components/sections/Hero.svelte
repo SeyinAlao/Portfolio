@@ -10,7 +10,7 @@
 <section class="relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
 	<div class="flex flex-col gap-12">
 		<div
-			class="animate-up flex items-center justify-between"
+			class="intro-entrance flex items-center justify-between"
 			style="--delay: {seconds(ENTRANCE.meta)}"
 		>
 			<div class="flex items-center gap-4">
@@ -52,13 +52,13 @@
 
 			<PolaroidStack
 				projects={featuredProjects}
-				class="animate-up aspect-[4/3] w-full md:aspect-[5/4]"
+				class="intro-entrance aspect-[4/3] w-full md:aspect-[5/4]"
 				style="--delay: {seconds(ENTRANCE.stack)}"
 			/>
 		</div>
 
 		<div
-			class="animate-up flex flex-col items-end justify-between gap-8 border-t border-(--line) pt-10 md:flex-row"
+			class="intro-entrance flex flex-col items-end justify-between gap-8 border-t border-(--line) pt-10 md:flex-row"
 			style="--delay: {seconds(ENTRANCE.footer)}"
 		>
 			<a

@@ -108,16 +108,12 @@ html {
 	}
 }
 
-.animate-up {
+html.intro .intro-entrance {
 	animation: up var(--duration-entrance) var(--ease-out) both;
-	animation-delay: calc(var(--intro-hold, 0s) + var(--delay, 0s));
+	animation-delay: calc(var(--intro-hold) + var(--delay, 0s));
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.animate-up {
-		animation: none;
-	}
-
 	*,
 	*::before,
 	*::after {
