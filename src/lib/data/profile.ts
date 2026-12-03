@@ -28,7 +28,6 @@ export const profile: Profile = {
 		'https://docs.google.com/document/d/1Wx4pL1BmkBh4T5yv5XG-knpt7VMBtL93Ouml9IPHRB8/edit?usp=sharing',
 	socials: [
 		{ label: 'GitHub', handle: 'SeyinAlao', href: 'https://github.com/SeyinAlao' },
-		{ label: 'LinkedIn', handle: 'seyinalao', href: 'https://www.linkedin.com/in/seyinalao' },
-		{ label: 'X', handle: '@seyinalao', href: 'https://x.com/seyinalao' }
+		{ label: 'LinkedIn', handle: 'seyinalao', href: 'https://www.linkedin.com/in/seyinalao' }
 	]
 };
