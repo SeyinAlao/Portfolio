@@ -1,18 +1,13 @@
 <script lang="ts">
-	import Hero from '$lib/components/sections/Hero.svelte';
+	import Seo from '$lib/components/layout/Seo.svelte';
 	import About from '$lib/components/sections/About.svelte';
-	import Experience from '$lib/components/sections/Experience.svelte';
-	import Projects from '$lib/components/sections/Projects.svelte';
 	import Contact from '$lib/components/sections/Contact.svelte';
+	import Experience from '$lib/components/sections/Experience.svelte';
+	import Hero from '$lib/components/sections/Hero.svelte';
+	import Projects from '$lib/components/sections/Projects.svelte';
 </script>
 
-<svelte:head>
-	<title>Alao Oluwaseyin | Frontend Engineer</title>
-	<meta
-		name="description"
-		content="Portfolio of Alao Oluwaseyin, Frontend Engineer building for the Avant-Garde."
-	/>
-</svelte:head>
+<Seo />
 
 <div class="min-h-screen bg-(--bg) selection:bg-green selection:text-ink">
 	<Hero />
