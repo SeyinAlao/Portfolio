@@ -2,7 +2,7 @@
 	import { asset } from '$app/paths';
 	import { profile } from '$lib/data/profile';
 	import { featuredProjects } from '$lib/data/projects';
-	import { revealCharacters, revealLines } from '$lib/motion/hero-reveal';
+	import { revealHeading, revealTagline } from '$lib/motion/hero-reveal';
 	import { ENTRANCE, seconds } from '$lib/motion/tokens';
 	import PolaroidStack from '$lib/components/hero/PolaroidStack.svelte';
 </script>
@@ -36,15 +36,15 @@
 		<div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
 			<div class="py-6 md:py-10">
 				<h1
-					{@attach revealCharacters}
-					class="intro-rise font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
+					{@attach revealHeading}
+					class="font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
 				>
 					{profile.name.first}<br />
 					<span class="font-normal text-green italic">{profile.name.last}.</span>
 				</h1>
 				<p
-					{@attach revealLines}
-					class="intro-rise mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
+					{@attach revealTagline}
+					class="mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
 				>
 					{profile.tagline}
 				</p>

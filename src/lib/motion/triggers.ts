@@ -13,6 +13,13 @@ export function whenMediaMatches(query: string, callback: () => void): () => voi
 	return () => media.removeEventListener('change', listener);
 }
 
+export function idle(timeout: number): Promise<void> {
+	return new Promise((resolve) => {
+		if ('requestIdleCallback' in window) window.requestIdleCallback(() => resolve(), { timeout });
+		else setTimeout(resolve, timeout);
+	});
+}
+
 export function whenNearViewport(
 	node: Element,
 	callback: () => void,

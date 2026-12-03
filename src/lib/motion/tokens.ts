@@ -2,7 +2,6 @@ export const MEDIA = {
 	reducedMotion: '(prefers-reduced-motion: reduce)',
 	motionAllowed: '(prefers-reduced-motion: no-preference)',
 	wide: '(min-width: 48rem)',
-	heroTextReveal: '(min-width: 48rem) and (prefers-reduced-motion: no-preference)',
 	heroScene: '(pointer: fine) and (min-width: 768px)',
 	galleryWall: '(min-width: 64rem) and (prefers-reduced-motion: no-preference)'
 } as const;
@@ -29,13 +28,13 @@ export const ENTRANCE = {
 } as const;
 
 export const HERO_REVEAL = {
-	charDuration: 0.9,
-	charStagger: 0.028,
-	charOffsetPercent: 70,
-	lineDuration: 0.8,
-	lineStagger: 0.08,
-	lineDelay: 0.25
+	duration: 0.9,
+	stagger: 0.1,
+	headingOffsetPercent: 30,
+	taglineDelay: 0.3
 } as const;
+
+export const IDLE_TIMEOUT_MS = 800;
 
 export const DEVELOP = {
 	duration: 1.8,

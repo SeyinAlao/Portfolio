@@ -109,18 +109,6 @@ html {
 	animation-delay: calc(var(--intro-hold, 0s) + var(--delay, 0s));
 }
 
-@keyframes rise {
-	from {
-		transform: translate3d(0, 24px, 0);
-	}
-}
-
-@media (width < 48rem) {
-	html.intro .intro-rise {
-		animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-hold) both;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.animate-up {
 		animation: none;

@@ -1,32 +1,34 @@
 import type { Attachment } from 'svelte/attachments';
 import { isIntroCovering, whenIntroRevealed } from '$lib/intro/intro';
 import { loadSplitText, type Gsap, type SplitTextStatic } from './gsap';
-import { EASE, HERO_REVEAL, MEDIA } from './tokens';
+import { EASE, HERO_REVEAL, IDLE_TIMEOUT_MS, MEDIA } from './tokens';
+import { idle } from './triggers';
 
-type RevealBuilder = (
-	gsap: Gsap,
-	SplitText: SplitTextStatic,
-	node: HTMLElement,
-	onComplete: () => void
-) => gsap.core.Tween;
+type RevealBuilder = (gsap: Gsap, SplitText: SplitTextStatic, node: HTMLElement) => gsap.core.Tween;
 
 function introReveal(build: RevealBuilder): Attachment<HTMLElement> {
 	return (node) => {
-		if (!isIntroCovering() || !window.matchMedia(MEDIA.heroTextReveal).matches) return;
+		if (!isIntroCovering()) return;
 
 		let disposed = false;
 		let media: gsap.MatchMedia | undefined;
 
-		Promise.all([loadSplitText(), document.fonts.ready]).then(([{ gsap, SplitText }]) => {
+		const setUp = async () => {
+			await idle(IDLE_TIMEOUT_MS);
+			const [{ gsap, SplitText }] = await Promise.all([loadSplitText(), document.fonts.ready]);
 			if (disposed || !isIntroCovering()) return;
+
 			media = gsap.matchMedia();
-			media.add(MEDIA.heroTextReveal, () => {
-				const tween = build(gsap, SplitText, node, () => media?.revert());
+			media.add(MEDIA.motionAllowed, () => {
+				const tween = build(gsap, SplitText, node).eventCallback('onComplete', () =>
+					media?.revert()
+				);
 				whenIntroRevealed().then(() => {
 					if (!disposed) tween.play();
 				});
 			});
-		});
+		};
+		void setUp();
 
 		return () => {
 			disposed = true;
@@ -35,28 +37,26 @@ function introReveal(build: RevealBuilder): Attachment<HTMLElement> {
 	};
 }
 
-export const revealCharacters = introReveal((gsap, SplitText, node, onComplete) => {
-	const split = SplitText.create(node, { type: 'words, chars', tag: 'span' });
-	return gsap.from(split.chars, {
+export const revealHeading = introReveal((gsap, SplitText, node) => {
+	const { lines } = SplitText.create(node, { type: 'lines', tag: 'span' });
+	return gsap.from(lines, {
 		paused: true,
 		opacity: 0,
-		yPercent: HERO_REVEAL.charOffsetPercent,
-		duration: HERO_REVEAL.charDuration,
-		stagger: HERO_REVEAL.charStagger,
-		ease: EASE.out,
-		onComplete
+		yPercent: HERO_REVEAL.headingOffsetPercent,
+		duration: HERO_REVEAL.duration,
+		stagger: HERO_REVEAL.stagger,
+		ease: EASE.out
 	});
 });
 
-export const revealLines = introReveal((gsap, SplitText, node, onComplete) => {
-	const split = SplitText.create(node, { type: 'lines', mask: 'lines', tag: 'span' });
-	return gsap.from(split.lines, {
+export const revealTagline = introReveal((gsap, SplitText, node) => {
+	const { lines } = SplitText.create(node, { type: 'lines', mask: 'lines', tag: 'span' });
+	return gsap.from(lines, {
 		paused: true,
 		yPercent: 100,
-		duration: HERO_REVEAL.lineDuration,
-		stagger: HERO_REVEAL.lineStagger,
-		delay: HERO_REVEAL.lineDelay,
-		ease: EASE.out,
-		onComplete
+		duration: HERO_REVEAL.duration,
+		stagger: HERO_REVEAL.stagger,
+		delay: HERO_REVEAL.taglineDelay,
+		ease: EASE.out
 	});
 });
