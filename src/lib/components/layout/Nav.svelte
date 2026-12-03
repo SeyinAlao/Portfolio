@@ -7,7 +7,9 @@
 	}
 </script>
 
-<nav class="fixed top-0 z-[100] flex w-full justify-between p-6 md:px-[52px]">
+<nav
+	class="pointer-events-none fixed top-0 z-[100] flex w-full justify-between bg-linear-to-b from-(--bg) from-55% to-transparent p-6 pb-10 *:pointer-events-auto md:px-[52px]"
+>
 	<div class="font-mono text-[10px] uppercase">A.O - Alao Oluwaseyin</div>
 
 	<div class="flex items-center gap-8">
