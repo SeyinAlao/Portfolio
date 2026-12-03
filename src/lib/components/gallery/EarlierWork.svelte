@@ -99,11 +99,6 @@
 	.medium {
 		margin-top: auto;
 		font-size: 0.75rem;
-		font-style: italic;
 		color: var(--ink-muted);
-	}
-
-	.label {
-		font-style: normal;
 	}
 </style>

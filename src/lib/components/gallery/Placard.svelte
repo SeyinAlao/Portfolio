@@ -92,13 +92,8 @@
 	.medium {
 		margin-top: 1rem;
 		font-size: 0.8125rem;
-		font-style: italic;
 		line-height: 1.5;
 		color: var(--ink-muted);
-	}
-
-	.label {
-		font-style: normal;
 	}
 
 	.description {
