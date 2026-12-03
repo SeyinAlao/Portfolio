@@ -5,9 +5,17 @@
 	import { INTRO, seconds } from '$lib/motion/tokens';
 
 	const characters = [...`${profile.name.first} ${profile.name.last}`];
+	const SECONDS_ON_REEL = 10;
+	const digits = (count: number) =>
+		Array.from({ length: count }, (_, value) => String(value).padStart(2, '0'));
+	const reels = [
+		{ name: 'seconds', values: digits(SECONDS_ON_REEL), period: SECONDS_ON_REEL },
+		{ name: 'frames', values: digits(INTRO.framesPerSecond), period: 1 }
+	];
 	const timing = [
 		`--type-start: ${seconds(INTRO.typeStart)}`,
 		`--type-step: ${seconds(INTRO.typeStep)}`,
+		`--type-fade: ${seconds(INTRO.typeFade)}`,
 		`--shutter-at: ${seconds(INTRO.shutterAt)}`,
 		`--shutter-duration: ${seconds(INTRO.shutterDuration)}`,
 		`--skip-duration: ${seconds(INTRO.skipDuration)}`
@@ -46,7 +54,16 @@
 			<span class="corner bottom-right"></span>
 
 			<p class="rec"><span class="rec-dot"></span>REC</p>
-			<p class="timecode"></p>
+			<p class="timecode">
+				00:00{#each reels as reel (reel.name)}:<span class="reel"
+						><span
+							class="reel-strip"
+							style="--steps: {reel.values.length}; --period: {seconds(reel.period)}"
+						>
+							{#each reel.values as value (value)}<span>{value}</span>{/each}
+						</span></span
+					>{/each}
+			</p>
 			<p class="name">
 				{#each characters as character, index (index)}
 					<span style="--i: {index}">{character}</span>
@@ -60,18 +77,6 @@
 {/if}
 
 <style>
-	@property --tc-frame {
-		syntax: '<integer>';
-		inherits: false;
-		initial-value: 0;
-	}
-
-	@property --tc-second {
-		syntax: '<integer>';
-		inherits: false;
-		initial-value: 0;
-	}
-
 	.intro-overlay {
 		--film: #14110e;
 
@@ -81,15 +86,11 @@
 		z-index: 200;
 		color: var(--film-text);
 		font-family: var(--font-mono);
-		animation: finish 0s calc(var(--shutter-at) + var(--shutter-duration)) both;
+		pointer-events: none;
 	}
 
 	:global(html.intro) .intro-overlay {
 		display: block;
-	}
-
-	:global(html.intro-open) .intro-overlay {
-		pointer-events: none;
 	}
 
 	.blade {
@@ -106,13 +107,13 @@
 
 	.blade.top {
 		top: 0;
-		border-bottom: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+		border-bottom: 1px solid color-mix(in srgb, var(--brass) 25%, transparent);
 		animation-name: open-up;
 	}
 
 	.blade.bottom {
 		bottom: 0;
-		border-top: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+		border-top: 1px solid color-mix(in srgb, var(--brass) 25%, transparent);
 		animation-name: open-down;
 	}
 
@@ -204,15 +205,20 @@
 		right: 1.75rem;
 		color: var(--brass);
 		font-variant-numeric: tabular-nums;
-		counter-reset: tc-second var(--tc-second) tc-frame var(--tc-frame);
-		animation:
-			tc-frame 1s steps(25) infinite,
-			tc-second 60s steps(60) infinite;
+		line-height: 1;
 	}
 
-	.timecode::after {
-		content: '00:00:' counter(tc-second, decimal-leading-zero) ':'
-			counter(tc-frame, decimal-leading-zero);
+	.reel {
+		display: inline-block;
+		height: 1em;
+		overflow: hidden;
+		vertical-align: top;
+	}
+
+	.reel-strip {
+		display: flex;
+		flex-direction: column;
+		animation: roll var(--period) steps(var(--steps)) infinite;
 	}
 
 	.meta {
@@ -236,8 +242,8 @@
 	}
 
 	.name span {
-		opacity: 0;
-		animation: type-on 0s calc(var(--type-start) + var(--i) * var(--type-step)) forwards;
+		animation: type-on var(--type-fade) linear calc(var(--type-start) + var(--i) * var(--type-step))
+			both;
 	}
 
 	.skip {
@@ -254,6 +260,7 @@
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
 		cursor: pointer;
+		pointer-events: auto;
 		animation: fade-out calc(var(--shutter-duration) / 2) linear var(--shutter-at) both;
 	}
 
@@ -300,8 +307,8 @@
 	}
 
 	@keyframes type-on {
-		to {
-			opacity: 1;
+		from {
+			opacity: 0;
 		}
 	}
 
@@ -311,21 +318,9 @@
 		}
 	}
 
-	@keyframes tc-frame {
+	@keyframes roll {
 		to {
-			--tc-frame: 25;
-		}
-	}
-
-	@keyframes tc-second {
-		to {
-			--tc-second: 60;
-		}
-	}
-
-	@keyframes finish {
-		to {
-			visibility: hidden;
+			transform: translateY(-100%);
 		}
 	}
 
