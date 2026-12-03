@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { profile } from '$lib/data/profile';
 	import { featuredProjects } from '$lib/data/projects';
 	import { revealCharacters, revealLines } from '$lib/motion/hero-reveal';
@@ -61,13 +62,12 @@
 			style="--delay: {seconds(ENTRANCE.footer)}"
 		>
 			<a
-				href={profile.resumeUrl}
-				target="_blank"
-				rel="external noopener noreferrer"
+				href={asset(profile.cv.file)}
+				download
 				class="group flex items-center gap-4 bg-ink px-8 py-4 font-mono text-[10px] tracking-widest text-(--bg) uppercase transition-all duration-500 hover:bg-green"
 			>
-				Download CV
-				<span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+				{profile.cv.label}
+				<span class="transition-transform group-hover:translate-y-0.5" aria-hidden="true">↓</span>
 			</a>
 
 			<p class="text-right font-mono text-[9px] leading-loose tracking-widest text-soft uppercase">

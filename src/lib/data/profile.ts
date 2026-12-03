@@ -1,3 +1,5 @@
+import type { Asset } from '$app/types';
+
 export interface SocialLink {
 	label: string;
 	handle: string;
@@ -12,7 +14,7 @@ export interface Profile {
 	tagline: string;
 	status: string;
 	email: string;
-	resumeUrl: string;
+	cv: { file: Asset; label: string };
 	socials: readonly SocialLink[];
 }
 
@@ -24,8 +26,7 @@ export const profile: Profile = {
 	tagline: 'React, TypeScript and Next.js on the web. React Native on mobile.',
 	status: 'Open to frontend engineering roles, remote or on-site.',
 	email: 'seyin231@proton.me',
-	resumeUrl:
-		'https://docs.google.com/document/d/1Wx4pL1BmkBh4T5yv5XG-knpt7VMBtL93Ouml9IPHRB8/edit?usp=sharing',
+	cv: { file: '/seyin-alao-cv.pdf', label: 'Download CV (PDF)' },
 	socials: [
 		{ label: 'GitHub', handle: 'SeyinAlao', href: 'https://github.com/SeyinAlao' },
 		{ label: 'LinkedIn', handle: 'seyinalao', href: 'https://www.linkedin.com/in/seyinalao' }
