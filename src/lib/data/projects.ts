@@ -1,61 +1,158 @@
-export interface Project {
-	id: string;
-	title: string;
-	slug: string;
-	description: string;
-	year: string;
-	stack: string[];
-	image: string;
-	link?: string;
-	github?: string;
+export interface ProjectLinks {
+	live?: string;
+	source?: string;
 }
 
-export const projects: Project[] = [
+export interface Screenshot {
+	src: string;
+	alt: string;
+}
+
+export interface FeaturedProject {
+	slug: string;
+	title: string;
+	year: string;
+	summary: string;
+	highlights: readonly string[];
+	stack: readonly string[];
+	links: ProjectLinks;
+	screenshot?: Screenshot;
+}
+
+export interface EarlierProject {
+	title: string;
+	year: string;
+	summary: string;
+	stack: readonly string[];
+	url: string;
+}
+
+type FeaturedProjectEntry = Omit<FeaturedProject, 'screenshot'> & { screenshotAlt: string };
+
+const screenshotUrls = import.meta.glob<string>('../assets/projects/*.webp', {
+	eager: true,
+	query: '?url',
+	import: 'default'
+});
+
+function findScreenshot(slug: string): string | undefined {
+	const match = Object.entries(screenshotUrls).find(([path]) => path.endsWith(`/${slug}.webp`));
+	return match?.[1];
+}
+
+const featuredEntries: readonly FeaturedProjectEntry[] = [
 	{
-		id: '001',
-		title: 'REA AI',
-		slug: 'rea-ai',
-		description:
-			'A spiritual companion leveraging LLMs to help users engage with the Word of God daily. Faith meets technology.',
+		slug: 'querycraft',
+		title: 'QueryCraft',
+		year: '2026',
+		summary:
+			'A visual query builder built around a recursive query-tree engine, where groups and rules nest to any depth.',
+		highlights: [
+			'Generators turn the same tree into SQL, MongoDB and GraphQL output.',
+			'A 98-test Vitest suite covers the engine, with CI on GitHub Actions.'
+		],
+		stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand', 'DnD Kit', 'Framer Motion'],
+		links: {
+			live: 'https://query-craft-zeta.vercel.app/',
+			source: 'https://github.com/SeyinAlao/QueryCraft'
+		},
+		screenshotAlt: 'QueryCraft builder with nested rule groups and the generated query output'
+	},
+	{
+		slug: 'scope',
+		title: 'Scope',
+		year: '2026',
+		summary: "A job intelligence dashboard built at First Bank's Digital Innovation Lab.",
+		highlights: [
+			'TanStack Query drives cursor-based infinite scroll and dependent queries against a live jobs API, with Zustand persisting saved state.',
+			'Includes a drag-and-drop Kanban tracker, a TanStack Table data grid, React Hook Form and Zod forms, and Clerk authentication.'
+		],
+		stack: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Zustand'],
+		links: {
+			live: 'https://scope-pi.vercel.app/',
+			source: 'https://github.com/SeyinAlao/scope'
+		},
+		screenshotAlt: 'Scope dashboard showing job listings and the application tracker'
+	},
+	{
+		slug: 'whisperbox',
+		title: 'WhisperBox',
+		year: '2026',
+		summary:
+			'An end-to-end encrypted messaging client. RSA-OAEP and AES-256-GCM run in the browser through the Web Crypto API.',
+		highlights: [
+			'Real-time messaging over WebSockets, with delivery ticks and a Signal-inspired layout.'
+		],
+		stack: ['React', 'TypeScript', 'Web Crypto API'],
+		links: {
+			live: 'https://whisperbox-messaging.vercel.app/',
+			source: 'https://github.com/SeyinAlao/Whisperbox-messaging'
+		},
+		screenshotAlt: 'WhisperBox conversation view with encrypted messages and delivery ticks'
+	},
+	{
+		slug: 'oja',
+		title: 'Oja',
+		year: '2026',
+		summary:
+			"A product listing writer for Nigerian Instagram and WhatsApp sellers, powered by Google's open-weight Gemma 4 26B model.",
+		highlights: [
+			'Built for the Hacktoberfest Open-Source AI Challenge (Week 2, Side Hustle theme) and deployed on Render under a custom domain.'
+		],
+		stack: ['Gemma 4', 'Google AI Studio', 'Render'],
+		links: {
+			live: 'https://oja-ng.tech/',
+			source: 'https://github.com/SeyinAlao/oja'
+		},
+		screenshotAlt: 'Oja generating a product listing from a short item description'
+	},
+	{
+		slug: 'rea',
+		title: 'REA Bible AI App',
 		year: '2025',
-		stack: ['Next.js', 'TypeScript'],
-		image: '/images/projects/Rea.png',
-		link: 'https://reabible.app/'
-	},
-	{
-		id: '002',
-		title: 'Zero Meal Waste Planner',
-		slug: 'zero-meal-waste',
-		description:
-			'AI-powered meal orchestration. Inventories your fridge and generates recipes with real-time NGN/USD currency conversion.',
-		year: '2026',
-		stack: ['React', 'AI API', 'Node.js'],
-		image: '/images/projects/Fridgewise.png',
-		link: 'https://fridgewise-ruddy.vercel.app/sign-in'
-	},
-	{
-		id: '003',
-		title: 'Market Intelligence',
-		slug: 'market-intel',
-		description:
-			'High-frequency data dashboard utilizing the Yahoo Finance API to track market volatility and stock trends.',
-		year: '2026',
-		stack: ['React', 'RapidAPI', 'Chart.js'],
-		image: '/images/projects/MarketIntelligence.png',
-		link: 'https://market-intelligent-dashboard.vercel.app/'
-	},
-	{
-		id: '004',
-		title: 'AI Finance Advisor',
-		slug: 'finance-advisor',
-		description:
-			'Personalized fiscal oversight. Analyzing spending patterns through machine learning to provide actionable wealth-building advice.',
-		year: '2026',
-		stack: ['React', 'Typescript'],
-		// TODO(seyin): add the real screenshot at static/images/projects/finance.jpg
-		// then set this back to '/images/projects/finance.jpg'. Left blank on
-		// purpose - a path to a file that doesn't exist breaks the prerender build.
-		image: '',
-		link: 'https://ai-finance-advisor-dun.vercel.app/'
+		summary:
+			'The Home and Search screens of an AI-powered Bible app, built in React Native and tuned for smooth performance on Android.',
+		highlights: [
+			'Worked with the backend developers to connect the APIs and kept the TypeScript components clean and reusable.'
+		],
+		stack: ['React Native', 'TypeScript'],
+		links: { live: 'https://reabible.app/' },
+		screenshotAlt:
+			'REA app home screen with a greeting, the verse of the day and prompts for how you are feeling'
 	}
 ];
+
+export const featuredProjects: readonly FeaturedProject[] = featuredEntries.map(
+	({ screenshotAlt, ...project }) => {
+		const src = findScreenshot(project.slug);
+		return src ? { ...project, screenshot: { src, alt: screenshotAlt } } : project;
+	}
+);
+
+export const earlierProjects: readonly EarlierProject[] = [
+	{
+		title: 'Zero Meal Waste Planner',
+		year: '2026',
+		summary: 'Takes stock of your fridge and suggests recipes, with live NGN/USD conversion.',
+		stack: ['React', 'AI API', 'Node.js'],
+		url: 'https://fridgewise-ruddy.vercel.app/sign-in'
+	},
+	{
+		title: 'Market Intelligence',
+		year: '2026',
+		summary: 'A dashboard tracking stock trends and volatility through the Yahoo Finance API.',
+		stack: ['React', 'RapidAPI', 'Chart.js'],
+		url: 'https://market-intelligent-dashboard.vercel.app/'
+	},
+	{
+		title: 'AI Finance Advisor',
+		year: '2026',
+		summary: 'Analyses spending patterns and turns them into practical budgeting advice.',
+		stack: ['React', 'TypeScript'],
+		url: 'https://ai-finance-advisor-dun.vercel.app/'
+	}
+];
+
+export function projectAnchorId(slug: string): string {
+	return `project-${slug}`;
+}
