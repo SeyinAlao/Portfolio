@@ -102,16 +102,17 @@
 
 	.latent {
 		background-color: var(--film-shadow);
-		mix-blend-mode: color;
+		opacity: 0.35;
 		transition-duration: var(--develop-duration);
 		transition-delay: calc(var(--i) * var(--develop-stagger) + var(--develop-duration) * 0.3);
 	}
 
-	.developed .stack-film {
+	.developed .film,
+	.developed .latent {
 		opacity: 0;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	@media (prefers-reduced-motion: reduce), (width < 48rem) {
 		.stack-film {
 			display: none;
 		}
