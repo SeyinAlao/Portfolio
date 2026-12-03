@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { experience } from '$lib/data/experience';
-	import { contactSheet } from '$lib/motion/contact-sheet';
+	import { onCapableDevice } from '$lib/motion/capable';
 	import FilmFrame from '$lib/components/experience/FilmFrame.svelte';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 
+	const contactSheet = onCapableDevice(() =>
+		import('$lib/motion/contact-sheet').then((module) => module.contactSheet)
+	);
 	const frameNumber = (index: number) => String(experience.length - index).padStart(2, '0');
 </script>
 

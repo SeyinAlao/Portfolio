@@ -1,9 +1,13 @@
 <script lang="ts">
 	import { earlierProjects, featuredProjects } from '$lib/data/projects';
-	import { galleryWall } from '$lib/motion/gallery-wall';
+	import { onCapableDevice } from '$lib/motion/capable';
 	import EarlierWork from '$lib/components/gallery/EarlierWork.svelte';
 	import ProjectPrint from '$lib/components/gallery/ProjectPrint.svelte';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
+
+	const galleryWall = onCapableDevice(() =>
+		import('$lib/motion/gallery-wall').then((module) => module.galleryWall)
+	);
 </script>
 
 <section
@@ -76,17 +80,17 @@
 	}
 
 	@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-		.gallery {
+		:global(html.capable) .gallery {
 			--frame-w: min(44vw, (100svh - 15rem) * 1.25);
 			--print-w: calc(var(--frame-w) + var(--print-gap) + var(--placard-w));
 			--wall-gap: 10vw;
 		}
 
-		.wall {
+		:global(html.capable) .wall {
 			height: calc(100svh + (var(--count) - 1) * (var(--print-w) + var(--wall-gap)));
 		}
 
-		.viewport {
+		:global(html.capable) .viewport {
 			position: sticky;
 			top: 0;
 			max-width: none;
@@ -97,18 +101,18 @@
 			background-color: var(--wall);
 		}
 
-		.wall-header {
+		:global(html.capable) .wall-header {
 			position: absolute;
 			top: 6rem;
 			left: var(--wall-padding);
 			right: var(--wall-padding);
 		}
 
-		.wall-header > :global(div) {
+		:global(html.capable) .wall-header > :global(div) {
 			margin-bottom: 0;
 		}
 
-		.track {
+		:global(html.capable) .track {
 			position: relative;
 			flex-direction: row;
 			align-items: center;
@@ -118,7 +122,7 @@
 			padding: 7rem calc((100cqw - var(--print-w)) / 2) 0;
 		}
 
-		.slot {
+		:global(html.capable) .slot {
 			flex: none;
 			width: var(--print-w);
 		}
