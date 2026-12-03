@@ -36,6 +36,7 @@
 	--wire: rgb(26 20 14 / 0.35);
 	--spotlight: rgb(255 249 236 / 0.95);
 	--frame: #1b1714;
+	--film-strip: #171411;
 	--film-text: #f1e9db;
 	--brass: #c9a24a;
 	--rec: #c8452c;
@@ -54,6 +55,7 @@ html.dark {
 	--wire: rgb(245 241 233 / 0.25);
 	--spotlight: rgb(212 175 55 / 0.11);
 	--frame: #4a3b2a;
+	--film-strip: #262019;
 }
 
 :focus-visible {

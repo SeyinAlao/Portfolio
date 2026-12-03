@@ -1,7 +1,13 @@
+export interface YearMonth {
+	year: number;
+	month: number;
+}
+
 export interface Role {
 	organisation: string;
 	title: string;
-	period: string;
+	start: YearMonth;
+	end?: YearMonth;
 	location: string;
 	highlights: readonly string[];
 }
@@ -10,7 +16,7 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'GDG on Campus, Babcock University',
 		title: 'Frontend Specialist',
-		period: 'Sep 2026 – Present',
+		start: { year: 2026, month: 9 },
 		location: 'Ilishan-Remo',
 		highlights: [
 			'Plan and teach the Frontend track: session briefs, course material, project specs and workshops on React and modern frontend practice.',
@@ -21,7 +27,8 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'First Bank of Nigeria, Digital Innovation Lab',
 		title: 'Frontend Developer Intern',
-		period: 'Jan – Jul 2026',
+		start: { year: 2026, month: 1 },
+		end: { year: 2026, month: 7 },
 		location: 'Lagos',
 		highlights: [
 			"Built React and TypeScript interfaces with senior web engineers on FirstHoldco's consumer products, including First Online, using Zustand for client state and React Query for server state.",
@@ -32,7 +39,8 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'HNG Internship (i14)',
 		title: 'Frontend Developer Intern',
-		period: 'Apr – Jun 2026',
+		start: { year: 2026, month: 4 },
+		end: { year: 2026, month: 6 },
 		location: 'Remote',
 		highlights: [
 			'Contributed to Clinsight, an AI healthtech platform that gives patients a plain-language reading of their lab results and routes them to a verified doctor.',
@@ -43,7 +51,8 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'Kiasup',
 		title: 'Frontend Developer',
-		period: 'Sep 2025 – Apr 2026',
+		start: { year: 2025, month: 9 },
+		end: { year: 2026, month: 4 },
 		location: 'Remote',
 		highlights: [
 			'Rebuilt the artisan admin experience in React for a Lagos platform that connects artisans and service providers with clients.',
@@ -54,7 +63,8 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'Babcock University APU',
 		title: 'Frontend Developer Intern',
-		period: 'Jun – Aug 2025',
+		start: { year: 2025, month: 6 },
+		end: { year: 2025, month: 8 },
 		location: 'Ilishan-Remo',
 		highlights: [
 			'Automated a class-monitoring system for 600+ daily classes. Replaced manual tracking with validated reports, significantly improving staff monitoring efficiency.'
