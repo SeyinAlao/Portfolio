@@ -34,9 +34,10 @@ npm run lint      # Prettier and ESLint
 
 ## How it is put together
 
-- `src/lib/motion/` holds the motion tokens (durations, easings, media queries) and the GSAP code, written as Svelte attachments. GSAP is code-split and only loaded in the browser; every animation runs inside `gsap.matchMedia()`, so it is reverted on unmount and has reduced-motion and small-screen variants.
+- `src/lib/motion/` holds the motion tokens (durations, easings, media queries) and the GSAP code, written as Svelte attachments. GSAP is code-split and only loaded when a section needs it: the SplitText hero reveal from 48rem up, the gallery wall from 64rem up, and the contact sheet as it approaches the viewport. Every GSAP animation runs inside `gsap.matchMedia()`, so it is reverted on unmount and has reduced-motion and small-screen variants. On phones the hero text rises with a CSS animation instead, which keeps GSAP off the critical path.
 - `src/lib/intro/` decides before first paint whether to play the intro. A tiny inline script, injected by `src/hooks.server.ts`, checks `sessionStorage` and `prefers-reduced-motion` and sets a class on `<html>`. The overlay itself is pure CSS, so it never flashes, never blocks the hero from painting, and clears itself even if JavaScript fails.
-- `src/lib/components/hero/` contains the polaroid stack. The 3D scene is lazy-loaded only on devices with a fine pointer, a wide viewport, at least 4 GB of memory, no Save-Data preference and a performant WebGL2 context (`canRenderHeroScene` in `src/lib/utils/browser.ts`). Everyone else gets the static DOM stack, which develops with a CSS transition and stays clickable.
+- `src/lib/components/hero/` contains the polaroid stack. The 3D scene is lazy-loaded only on devices with a fine pointer, a wide viewport, at least 4 GB of memory, no Save-Data preference and a performant WebGL2 context (`canRenderHeroScene` in `src/lib/utils/browser.ts`). Everyone else gets the static DOM stack, which stays clickable and, from 48rem up, develops with a CSS transition.
+- Sections below the fold use `content-visibility: auto`, so they cost nothing until they approach the viewport.
 - The gallery wall uses `position: sticky` for pinning, with its height computed in CSS, and ScrollTrigger only drives transforms. That keeps the layout identical before and after JavaScript loads, so there is no layout shift.
 
 ## Accessibility
