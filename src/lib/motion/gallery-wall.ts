@@ -2,6 +2,7 @@ import type { Attachment } from 'svelte/attachments';
 import { loadScrollTrigger } from './gsap';
 import { registerProjectScrollResolver, scrollBehavior } from './project-navigation';
 import { EASE, GALLERY, MEDIA } from './tokens';
+import { whenMediaMatches } from './triggers';
 
 const SELECTORS = {
 	viewport: '[data-wall-viewport]',
@@ -16,7 +17,8 @@ export const galleryWall: Attachment<HTMLElement> = (wall) => {
 	let disposed = false;
 	let media: gsap.MatchMedia | undefined;
 
-	loadScrollTrigger().then(({ gsap, ScrollTrigger }) => {
+	const stopWaiting = whenMediaMatches(MEDIA.galleryWall, async () => {
+		const { gsap, ScrollTrigger } = await loadScrollTrigger();
 		if (disposed) return;
 		media = gsap.matchMedia();
 
@@ -97,6 +99,7 @@ export const galleryWall: Attachment<HTMLElement> = (wall) => {
 
 	return () => {
 		disposed = true;
+		stopWaiting();
 		media?.revert();
 	};
 };
