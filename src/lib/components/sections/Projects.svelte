@@ -48,6 +48,11 @@
 		background-color: var(--bg);
 	}
 
+	:global(html:not(.capable)) .gallery {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 4500px;
+	}
+
 	.viewport,
 	.container {
 		max-width: 1200px;
