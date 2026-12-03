@@ -1,5 +1,4 @@
 export const CONTACT_ENDPOINT = '/api/contact';
-export const CONTACT_FALLBACK_EMAIL = 'seyinalao@gmail.com';
 
 export type ContactField = 'name' | 'email' | 'message';
 

@@ -2,11 +2,8 @@
 	import { onMount, tick } from 'svelte';
 	import { submitContact } from '$lib/contact/client';
 	import { CONTACT_LIMITS } from '$lib/contact/limits';
-	import {
-		CONTACT_FALLBACK_EMAIL,
-		type ContactField,
-		type ContactFieldErrors
-	} from '$lib/contact/types';
+	import type { ContactField, ContactFieldErrors } from '$lib/contact/types';
+	import { profile } from '$lib/data/profile';
 	import FormField from './FormField.svelte';
 
 	type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -116,7 +113,7 @@
 				Thank you. Your message is on its way and I'll reply by email.
 			{:else if status === 'error'}
 				Your message couldn't be sent. Please email me directly at
-				<a href="mailto:{CONTACT_FALLBACK_EMAIL}" rel="external">{CONTACT_FALLBACK_EMAIL}</a>.
+				<a href="mailto:{profile.email}" rel="external">{profile.email}</a>.
 			{/if}
 		</p>
 	</div>

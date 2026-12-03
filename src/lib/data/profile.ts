@@ -25,7 +25,7 @@ export const profile: Profile = {
 	availability: 'Open to remote work and relocation',
 	tagline: 'React, TypeScript and Next.js on the web. React Native on mobile.',
 	status: 'Open to frontend engineering roles, remote or on-site.',
-	email: 'seyin231@proton.me',
+	email: 'seyinalao@gmail.com',
 	cv: { file: '/seyin-alao-cv.pdf', label: 'Download CV (PDF)' },
 	socials: [
 		{ label: 'GitHub', handle: 'SeyinAlao', href: 'https://github.com/SeyinAlao' },
