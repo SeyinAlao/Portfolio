@@ -1,14 +1,30 @@
 {
 	"portfolio": {
-		"left": 46.01,
-		"top": 33.09,
-		"width": 15.37,
-		"height": 24.85
+		"frame": {
+			"left": 46.01,
+			"top": 33.09,
+			"width": 15.37,
+			"height": 24.85
+		},
+		"cord": {
+			"left": 58.38,
+			"top": 31.81,
+			"width": 0.52,
+			"height": 13.89
+		}
 	},
 	"oja": {
-		"left": 75.08,
-		"top": 38.35,
-		"width": 9.58,
-		"height": 17.41
+		"frame": {
+			"left": 75.08,
+			"top": 38.35,
+			"width": 9.58,
+			"height": 17.41
+		},
+		"cord": {
+			"left": 83.18,
+			"top": 36.91,
+			"width": 0.51,
+			"height": 12.03
+		}
 	}
 }

@@ -3,8 +3,11 @@ the wall beside an adire cloth, light falling through a breeze-block screen and 
 
 Run with Blender's Python module (pip install bpy==4.2.0, Python 3.11):
     python scripts/hero-loop/render.py --out /tmp/hero-frames [--preview] [--frames 0,40]
-Every animated value is periodic over LOOP_FRAMES, so the last frame meets the first. The projected
-outline of each project frame is written to src/lib/components/hero/hotspots.json for the hover links.
+    python scripts/hero-loop/render.py --out /tmp/hero-frames --light oja
+Every animated value is periodic over LOOP_FRAMES, so the last frame meets the first. Each project frame
+has a picture light with a pull cord; --light renders only that lamp's light, for the page to add over
+the film when the cord is pulled. The projected outlines of the frames and cords are written to
+src/lib/components/hero/hotspots.json.
 """
 
 import argparse
@@ -38,6 +41,7 @@ LEAF = (0.06, 0.12, 0.05)
 INDIGO = (0.015, 0.03, 0.09)
 UNDYED = (0.78, 0.76, 0.70)
 CONCRETE = (0.55, 0.52, 0.47)
+BRASS = (0.62, 0.45, 0.22)
 
 
 def phase(frame: int) -> float:
@@ -208,6 +212,44 @@ def hang(name, image, art_size, mat_border, center, mats):
     return frame
 
 
+def picture_light(name, frame, mats):
+    """A brass picture light over the frame, switched by a cord with a wooden bead."""
+    corners = [frame.matrix_world @ Vector(corner) for corner in frame.bound_box]
+    x = sum(c.x for c in corners) / len(corners)
+    z = max(c.z for c in corners)
+    bar = frame.dimensions.x * 0.55
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.022, depth=bar, location=(x, WALL_Y - 0.17, z + 0.12))
+    hood = bpy.context.active_object
+    hood.name = f"{name}-hood"
+    hood.rotation_euler = (0, math.pi / 2, 0)
+    hood.data.materials.append(mats["brass"])
+    bpy.ops.object.shade_smooth()
+    for side in (-1, 1):
+        arm = add_cylinder(f"{name}-arm", 0.006, 0.17, (x + side * bar * 0.35, WALL_Y - 0.085, z + 0.12), mats["brass"], vertices=12)
+        arm.rotation_euler = (math.pi / 2, 0, 0)
+    add_cylinder(f"{name}-plate", 0.03, 0.01, (x, WALL_Y - 0.005, z + 0.12), mats["brass"]).rotation_euler = (math.pi / 2, 0, 0)
+
+    cord_x, cord_top, length = x + bar / 2 - 0.02, z + 0.1, 0.62
+    cord = add_cylinder(f"{name}-cord", 0.0035, length, (cord_x, WALL_Y - 0.17, cord_top - length / 2), mats["cord"], vertices=8)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=0.016, location=(cord_x, WALL_Y - 0.17, cord_top - length - 0.012))
+    bead = bpy.context.active_object
+    bead.name = f"{name}-bead"
+    bead.scale = (1, 1, 1.4)
+    bead.data.materials.append(mats["iroko"])
+    bpy.ops.object.shade_smooth()
+
+    bpy.ops.object.light_add(type="AREA", location=(x, WALL_Y - 0.2, z + 0.1))
+    lamp = bpy.context.active_object
+    lamp.name = f"{name}-lamp"
+    lamp.data.shape = "RECTANGLE"
+    lamp.data.size, lamp.data.size_y = bar * 0.9, 0.02
+    lamp.data.energy = 10
+    lamp.data.color = (1.0, 0.82, 0.62)
+    lamp.data.spread = math.radians(70)
+    lamp.rotation_euler = (math.radians(24), 0, 0)
+    return lamp, (cord, bead)
+
+
 def build_room(mats):
     width = RIGHT_WALL_X + 7
     center_x = RIGHT_WALL_X - width / 2
@@ -256,7 +298,13 @@ def build_room(mats):
 
 
 def build_furniture(mats):
-    stool = (-0.2, 2.3)
+    bench_x, bench_y = 2.05, 2.55
+    add_box("bench-seat", (1.7, 0.42, 0.06), (bench_x, bench_y, 0.46), mats["walnut"])
+    for dx in (-0.75, 0.75):
+        add_box("bench-leg", (0.05, 0.38, 0.43), (bench_x + dx, bench_y, 0.215), mats["walnut"])
+    add_box("bench-rail", (1.5, 0.03, 0.04), (bench_x, bench_y, 0.12), mats["walnut"])
+
+    stool = (-0.6, 2.2)
     add_cylinder("stool-base", 0.24, 0.05, (*stool, 0.025), mats["iroko"])
     add_cylinder("stool-waist-low", 0.2, 0.17, (*stool, 0.135), mats["iroko"], top_radius=0.09)
     add_cylinder("stool-waist-high", 0.09, 0.17, (*stool, 0.305), mats["iroko"], top_radius=0.22)
@@ -323,7 +371,7 @@ def build_camera(scene):
     camera = bpy.context.active_object
     camera.data.lens = 30
     camera.data.dof.use_dof = True
-    camera.data.dof.aperture_fstop = 4
+    camera.data.dof.aperture_fstop = 8
     scene.camera = camera
     return camera
 
@@ -337,7 +385,7 @@ def animate(sun, camera, target, curtain, motes):
         curtain.location.y = 0.025 * math.sin(t)
         curtain.keyframe_insert("location", frame=frame)
 
-        camera.location = (-2.3 + 0.04 * math.sin(t), -2.3, 1.45)
+        camera.location = (-2.3, -2.3, 1.45)
         direction = target - camera.location
         camera.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         camera.data.dof.focus_distance = direction.length
@@ -356,20 +404,29 @@ def animate(sun, camera, target, curtain, motes):
             mote.keyframe_insert("location", frame=frame)
 
 
-def write_hotspots(scene, camera, frames):
-    """Saves each project frame's outline as percentages of the picture, for the hover links over the film."""
+def outline(scene, camera, objects):
+    """The objects' bounds on screen, as percentages of the picture."""
+    points = [
+        world_to_camera_view(scene, camera, obj.matrix_world @ Vector(corner))
+        for obj in objects
+        for corner in obj.bound_box
+    ]
+    xs, ys = [p.x for p in points], [1 - p.y for p in points]
+    return {
+        "left": round(min(xs) * 100, 2),
+        "top": round(min(ys) * 100, 2),
+        "width": round((max(xs) - min(xs)) * 100, 2),
+        "height": round((max(ys) - min(ys)) * 100, 2),
+    }
+
+
+def write_hotspots(scene, camera, frames, cords):
+    """Saves where each project frame and its cord sit in the picture, for the links over the film."""
     scene.frame_set(0)
-    hotspots = {}
-    for slug, frame in frames.items():
-        corners = [frame.matrix_world @ Vector(corner) for corner in frame.bound_box]
-        points = [world_to_camera_view(scene, camera, corner) for corner in corners]
-        xs, ys = [p.x for p in points], [1 - p.y for p in points]
-        hotspots[slug] = {
-            "left": round(min(xs) * 100, 2),
-            "top": round(min(ys) * 100, 2),
-            "width": round((max(xs) - min(xs)) * 100, 2),
-            "height": round((max(ys) - min(ys)) * 100, 2),
-        }
+    hotspots = {
+        slug: {"frame": outline(scene, camera, [frame]), "cord": outline(scene, camera, cords[slug])}
+        for slug, frame in frames.items()
+    }
     HOTSPOTS.write_text(json.dumps(hotspots, indent="\t") + "\n")
 
 
@@ -381,7 +438,7 @@ def configure(scene, out: Path, preview: bool):
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 4
     scene.render.use_persistent_data = True
-    scene.render.resolution_x, scene.render.resolution_y = 1280, 720
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 900
     scene.render.resolution_percentage = 50 if preview else 100
     scene.render.fps = FPS
     scene.frame_start, scene.frame_end = 0, LOOP_FRAMES - 1
@@ -397,6 +454,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--frames", type=str, help="comma list of frames to render instead of the loop")
+    parser.add_argument("--light", type=str, help="render only this project's picture light, as light-<slug>.png")
     args = parser.parse_args()
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -412,6 +470,8 @@ def main():
         "concrete": flat("concrete", CONCRETE, 0.9),
         "dust": flat("dust", (0.9, 0.85, 0.75), 1.0),
         "linen": linen(),
+        "brass": flat("brass", BRASS, 0.35),
+        "cord": flat("cord", (0.75, 0.7, 0.6), 0.9),
     }
 
     build_room(mats)
@@ -420,6 +480,9 @@ def main():
         "oja": hang("oja", bpy.data.images.load(str(PROJECT_STILLS / "oja.webp")), (0.88, 0.66), 0.09, (3.55, 1.72), mats),
     }
     hang("adire", adire_cloth(), (0.6, 0.8), 0.07, (2.2, 1.8), mats)
+    lamps, cords = {}, {}
+    for slug, frame in project_frames.items():
+        lamps[slug], cords[slug] = picture_light(slug, frame, mats)
     build_furniture(mats)
     curtain = build_curtain(mats)
     motes = build_dust(mats)
@@ -428,7 +491,21 @@ def main():
     camera = build_camera(scene)
     animate(sun, camera, Vector((0.4, WALL_Y, 1.55)), curtain, motes)
     configure(scene, args.out, args.preview)
-    write_hotspots(scene, camera, project_frames)
+    write_hotspots(scene, camera, project_frames, cords)
+
+    if args.light:
+        for slug, lamp in lamps.items():
+            lamp.hide_render = slug != args.light
+        sun.hide_render = True
+        scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0
+        scene.cycles.samples = 64
+        scene.frame_set(0)
+        scene.render.filepath = str(args.out / f"light-{args.light}.png")
+        bpy.ops.render.render(write_still=True)
+        return
+
+    for lamp in lamps.values():
+        lamp.hide_render = True
 
     if args.frames:
         for frame in map(int, args.frames.split(",")):

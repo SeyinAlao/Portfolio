@@ -2,6 +2,7 @@
 	import { asset } from '$app/paths';
 	import poster from '$lib/assets/hero/gallery-room.jpg?enhanced';
 	import { playInView } from '$lib/motion/play-in-view';
+	import { fixtures, pictureLights } from './picture-lights.svelte';
 
 	const LOOP_MEDIA = '(min-width: 48rem) and (prefers-reduced-motion: no-preference)';
 
@@ -41,6 +42,18 @@
 				<source src={asset('/hero/gallery-room.webm')} type="video/webm" />
 				<source src={asset('/hero/gallery-room.mp4')} type="video/mp4" />
 			</video>
+		{/if}
+
+		{#if pictureLights.enabled}
+			{#each Object.keys(fixtures) as slug (slug)}
+				<img
+					class="frame light"
+					src={asset(`/hero/light-${slug}.webp`)}
+					alt=""
+					decoding="async"
+					style="opacity: {pictureLights.level(slug)}"
+				/>
+			{/each}
 		{/if}
 	</div>
 </div>
@@ -115,6 +128,11 @@
 
 	video.playing {
 		opacity: 1;
+	}
+
+	.light {
+		mix-blend-mode: screen;
+		transition: opacity 700ms var(--ease-out);
 	}
 
 	@supports (animation-timeline: view()) {

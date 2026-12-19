@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Turns the rendered 8 fps frames into the hero's 24 fps loop and poster.
+# Turns the rendered 8 fps frames into the hero's 24 fps loop, its poster and the picture-light layers.
 # Usage: scripts/hero-loop/encode.sh <frames-dir>
 set -euo pipefail
 
@@ -20,3 +20,6 @@ ffmpeg -y -loglevel error -framerate 8 -i "$work/frame-%04d.png" -vf "$filter" \
 ffmpeg -y -loglevel error -framerate 8 -i "$work/frame-%04d.png" -vf "$filter" \
 	-c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -movflags +faststart -an "$root/static/hero/gallery-room.mp4"
 ffmpeg -y -loglevel error -i "$frames/frame-0000.png" -q:v 3 "$root/src/lib/assets/hero/gallery-room.jpg"
+for light in "$frames"/light-*.png; do
+	ffmpeg -y -loglevel error -i "$light" -c:v libwebp -quality 85 "$root/static/hero/$(basename "${light%.png}").webp"
+done
