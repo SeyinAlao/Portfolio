@@ -19,7 +19,7 @@ const printsBySlug = new Map(
 const albumEntries: readonly AlbumEntry[] = [
 	{
 		slug: 'photos',
-		label: 'Photos',
+		label: 'Lagos and around',
 		icon: 'photos',
 		photos: [
 			{
@@ -54,7 +54,7 @@ const albumEntries: readonly AlbumEntry[] = [
 	},
 	{
 		slug: 'me',
-		label: 'Me',
+		label: 'Self-portraits',
 		icon: 'person',
 		photos: [
 			{

@@ -9,7 +9,7 @@
 		<SectionHeader
 			id="experience-heading"
 			title="Experience"
-			note="Teams I've built with, most recent first."
+			note="Where I've worked, most recent first."
 		/>
 
 		<ol>

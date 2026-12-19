@@ -5,8 +5,8 @@ export const profile: Profile = {
 	displayName: 'Seyin Alao',
 	role: 'Frontend Engineer',
 	headline: {
-		lead: 'Frontend engineer,',
-		rest: "building interfaces I'd happily hang in a gallery.",
+		lead: 'Frontend engineer in Lagos.',
+		rest: 'I build interfaces you could hang in a gallery.',
 		marked: 'gallery'
 	},
 	introduction:

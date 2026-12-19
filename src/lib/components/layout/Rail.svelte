@@ -2,8 +2,8 @@
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
+	import Availability from './Availability.svelte';
 	import CvLink from './CvLink.svelte';
-	import LocalTime from './LocalTime.svelte';
 	import Monogram from './Monogram.svelte';
 	import SocialLinks from './SocialLinks.svelte';
 	import SoundToggle from './SoundToggle.svelte';
@@ -37,7 +37,7 @@
 			<SocialLinks />
 			<CvLink />
 		</div>
-		<LocalTime />
+		<Availability />
 	</div>
 </header>
 
