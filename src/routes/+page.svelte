@@ -1,5 +1,4 @@
 <script lang="ts">
-	import HeroScene from '$lib/components/hero/HeroScene.svelte';
 	import Seo from '$lib/components/layout/Seo.svelte';
 	import About from '$lib/components/sections/About.svelte';
 	import Contact from '$lib/components/sections/Contact.svelte';
@@ -13,7 +12,6 @@
 
 <Seo />
 
-<HeroScene />
 <Hero />
 <ProofStrip />
 <Work />

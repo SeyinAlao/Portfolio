@@ -1,6 +1,6 @@
 # Alao Oluwaseyin | Portfolio
 
-A single-page portfolio presented as a quiet gallery visit: a fixed rail with the gallery's opening hours in Lagos time, a two-tone hero sentence underlined in grease pencil, four projects hung as framed pieces with wall labels, an archive, experience as an accordion, a reading room of articles, and a right-click gallery map.
+A single-page portfolio presented as a quiet gallery visit: a fixed rail with the gallery's opening hours in Lagos time, a hero sentence underlined in grease pencil over a looping film of a gallery room, four projects hung as framed pieces with wall labels, an archive, experience as an accordion, a reading room of articles, and a right-click gallery map.
 
 **Live:** https://seyinalao.dev
 
@@ -9,7 +9,6 @@ A single-page portfolio presented as a quiet gallery visit: a fixed rail with th
 - **SvelteKit 2 with Svelte 5 runes**, prerendered and deployed on Vercel
 - **Tailwind CSS 4** for layout utilities, with component-scoped CSS for the bespoke pieces
 - **No animation library:** motion is CSS transitions, `@starting-style`, IntersectionObserver and the View Transitions API
-- **three.js** for the hero's gallery scene, loaded after first paint on wide desktop screens only
 - **Geist** for all text and **JetBrains Mono** for labels, self-hosted through Fontsource
 - **Web Audio API** for the opt-in ambient track and the synthesised shutter click
 
@@ -56,7 +55,8 @@ Without them the endpoint answers `503` and the form shows a mailto fallback.
 - The gallery-hours line is computed in `Africa/Lagos` time by `src/lib/utils/gallery-hours.ts` and rendered after mount, so the prerendered HTML never disagrees with the visitor's clock.
 - Right-clicking anywhere but a link, a field or selected text opens the gallery map from `src/lib/components/layout/PageMenu.svelte`: the rooms, a light, dark or system theme switch, copy email, the CV and the source. Shift + right-click always gives the browser's own menu, and touch devices never see it.
 
-- The hero scene (`src/lib/hero/`) hangs three framed artworks under a spotlight that follows the pointer. It loads at idle only from 80rem up, with a fine pointer, motion allowed, no Save-Data and at least 4 GB of memory, renders only while something moves, and pauses offscreen. Set `HERO_SCENE_ENABLED` in `src/lib/config/site.ts` to `false` to switch it off.
+- The hero sits on a ten-second loop of a gallery room with late light drifting across three framed pieces (`static/hero/`, poster in `src/lib/assets/hero/`). The poster is the first paint everywhere; the film only loads from 48rem up with motion allowed and no Save-Data, plays while on screen, and fades and lifts away as you scroll where the browser supports scroll-driven animations. Set `HERO_LOOP_ENABLED` in `src/lib/config/site.ts` to `false` to go back to the plain hero.
+- The loop is rendered in Blender, not drawn live. `scripts/hero-loop/render.py` builds the room and renders 80 frames at 8 fps (`pip install bpy==4.2.0` on Python 3.11, then `python scripts/hero-loop/render.py --out /tmp/hero-frames`); `scripts/hero-loop/encode.sh /tmp/hero-frames` mirrors it, interpolates to 24 fps and writes the WebM, MP4 and poster.
 - The Studies wall lists its pieces in `src/lib/data/studies.ts`; each one is code-split and mounted as it nears the viewport.
 
 ## Accessibility

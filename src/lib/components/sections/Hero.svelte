@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import { profile } from '$lib/data/profile';
+	import HeroBackdrop from '$lib/components/hero/HeroBackdrop.svelte';
 	import GreasePencil from '$lib/components/ui/GreasePencil.svelte';
+	import { HERO_LOOP_ENABLED } from '$lib/config/site';
+	import { profile } from '$lib/data/profile';
 
 	const WORD_STEP_MS = 35;
 	const WORD_DURATION_MS = 600;
@@ -40,31 +42,59 @@
 	const settledMs = wordIndex * WORD_STEP_MS + REST_OFFSET_MS + WORD_DURATION_MS;
 </script>
 
-<section id="top" class="hero page-column" style="--word-duration: {WORD_DURATION_MS}ms">
-	<p class="eyebrow enter">I'm {profile.displayName}</p>
+<section
+	id="top"
+	class="hero"
+	class:staged={HERO_LOOP_ENABLED}
+	style="--word-duration: {WORD_DURATION_MS}ms"
+>
+	{#if HERO_LOOP_ENABLED}
+		<HeroBackdrop />
+	{/if}
 
-	<h1>
-		{#each tokens as token, index (index)}{#if token.kind === 'space'}{token.text}{:else}<span
-					class="word enter {token.tone}"
-					style="--delay: {token.delay}ms"
-					>{#if token.marked}<GreasePencil delayMs={settledMs}>{token.text}</GreasePencil
-						>{token.trailing}{:else}{token.text}{/if}</span
-				>{/if}{/each}
-	</h1>
+	<div class="content page-column">
+		<p class="eyebrow enter">I'm {profile.displayName}</p>
 
-	<p class="introduction enter" style="--delay: {settledMs - 300}ms">{profile.introduction}</p>
+		<h1>
+			{#each tokens as token, index (index)}{#if token.kind === 'space'}{token.text}{:else}<span
+						class="word enter {token.tone}"
+						style="--delay: {token.delay}ms"
+						>{#if token.marked}<GreasePencil delayMs={settledMs}>{token.text}</GreasePencil
+							>{token.trailing}{:else}{token.text}{/if}</span
+					>{/if}{/each}
+		</h1>
 
-	<div class="meta enter" style="--delay: {settledMs - 200}ms">
-		<a href={asset(profile.cv.file)} download class="cv">
-			Download CV <span aria-hidden="true">↓</span>
-		</a>
-		<p>{profile.location} · {profile.availability}</p>
+		<p class="introduction enter" style="--delay: {settledMs - 300}ms">{profile.introduction}</p>
+
+		<div class="meta enter" style="--delay: {settledMs - 200}ms">
+			<a href={asset(profile.cv.file)} download class="cv">
+				Download CV <span aria-hidden="true">↓</span>
+			</a>
+			<p>{profile.location} · {profile.availability}</p>
+		</div>
 	</div>
 </section>
 
 <style>
 	.hero {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
 		padding-top: calc(var(--header-height) + 5rem);
+	}
+
+	.staged {
+		--ink: #f6f2ea;
+		--ink-2: rgb(246 242 234 / 0.84);
+		--ink-3: rgb(246 242 234 / 0.72);
+		--ink-4: rgb(246 242 234 / 0.56);
+		--line: rgb(246 242 234 / 0.4);
+		--green: #a3d9b1;
+		--pencil: #e0563f;
+		display: grid;
+		align-content: end;
+		min-height: 92svh;
+		padding-bottom: 14svh;
 	}
 
 	.eyebrow {
@@ -137,6 +167,10 @@
 	@media (min-width: 48rem) {
 		.hero {
 			padding-top: calc(var(--header-height) + 8rem);
+		}
+
+		.staged {
+			min-height: 100svh;
 		}
 
 		h1 {
