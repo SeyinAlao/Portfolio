@@ -16,11 +16,13 @@
 <style>
 	.study {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.375rem;
 	}
 
 	.stage {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
 		min-height: 11rem;
 		margin-bottom: 0.5rem;
