@@ -118,7 +118,7 @@
 	}
 </script>
 
-<svelte:window oncontextmenu={open} onwheel={() => close()} onresize={() => close()} />
+<svelte:window oncontextmenu={open} onwheel={() => close()} />
 <svelte:document onpointerdown={handlePointerDown} />
 
 {#if point}
