@@ -35,7 +35,7 @@
 <div class="field" class:invalid={error}>
 	<div class="head">
 		<label for={id}>
-			{label}{#if optional}<span class="optional">optional</span>{/if}
+			{label}{#if optional}<span class="optional">&nbsp;optional</span>{/if}
 		</label>
 		{#if showCount}<span class="count">{remaining}</span>{/if}
 	</div>
@@ -86,7 +86,6 @@
 	}
 
 	.optional {
-		margin-left: 0.5rem;
 		color: var(--ink-4);
 		letter-spacing: 0.04em;
 		text-transform: none;

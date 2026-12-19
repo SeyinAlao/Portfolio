@@ -62,6 +62,10 @@
 </section>
 
 <style>
+	section {
+		padding-top: 0;
+	}
+
 	ol {
 		margin-top: 3rem;
 		border-top: 1px solid var(--line);

@@ -10,7 +10,7 @@
 	<div class="body">
 		<p class="note">{entry.note}</p>
 		<p class="signature">
-			{entry.name}{#if entry.from}<span class="from"> · {entry.from}</span>{/if}
+			{entry.name}{#if entry.from}<span class="from">{` · ${entry.from}`}</span>{/if}
 		</p>
 	</div>
 </div>
