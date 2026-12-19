@@ -102,7 +102,7 @@
 	}
 
 	h1 {
-		max-width: 26ch;
+		max-width: 13em;
 		font-size: 1.875rem;
 		font-weight: 500;
 		line-height: 1.15;
