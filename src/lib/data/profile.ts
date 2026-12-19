@@ -1,7 +1,7 @@
 import type { Profile } from '$lib/types/content';
 
 export const profile: Profile = {
-	name: { first: 'Alao', last: 'Oluwaseyin' },
+	name: { first: 'Oluwaseyin', last: 'Alao' },
 	displayName: 'Seyin Alao',
 	role: 'Frontend Engineer',
 	headline: {

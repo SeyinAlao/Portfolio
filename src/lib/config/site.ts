@@ -1,10 +1,11 @@
+import { profile } from '$lib/data/profile';
+
 export const SITE_URL = 'https://seyinalao.dev';
 
 export const site = {
-	name: 'Alao Oluwaseyin',
-	title: 'Alao Oluwaseyin | Frontend Engineer',
-	description:
-		'Alao Oluwaseyin is a frontend engineer in Lagos building web and mobile products with React, TypeScript and Next.js. Open to frontend internships and contract work.',
+	name: profile.displayName,
+	title: `${profile.displayName} | ${profile.role}`,
+	description: `${profile.displayName} is a frontend engineer in Lagos building web and mobile products with React, TypeScript and Next.js. Open to frontend internships and contract work.`,
 	ogImage: {
 		path: '/og.jpg',
 		type: 'image/jpeg',
