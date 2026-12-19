@@ -32,6 +32,10 @@
 <ContactSheet bind:this={sheet} />
 
 <style>
+	section {
+		min-height: calc(100lvh - var(--header-height));
+	}
+
 	.contact {
 		display: grid;
 		gap: 1.5rem;

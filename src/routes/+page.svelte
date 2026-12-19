@@ -7,7 +7,6 @@
 	import ProofStrip from '$lib/components/sections/ProofStrip.svelte';
 	import Studies from '$lib/components/sections/Studies.svelte';
 	import Work from '$lib/components/sections/Work.svelte';
-	import VisitorsBook from '$lib/components/sections/VisitorsBook.svelte';
 	import Writing from '$lib/components/sections/Writing.svelte';
 </script>
 
@@ -20,13 +19,4 @@
 <Studies />
 <Writing />
 <About />
-<div class="closing">
-	<Contact />
-	<VisitorsBook />
-</div>
-
-<style>
-	.closing {
-		min-height: calc(100lvh - var(--header-height));
-	}
-</style>
+<Contact />
