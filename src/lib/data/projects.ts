@@ -110,12 +110,13 @@ export const archive: readonly ArchiveEntry[] = [
 		status: 'Private'
 	},
 	{
-		title: 'Zero Meal Waste Planner',
+		title: 'Fridgewise',
 		year: '2026',
-		summary: 'Takes stock of your fridge and suggests recipes, with live NGN to USD conversion.',
+		summary:
+			'Takes stock of your fridge and suggests recipes, with live NGN to USD conversion. Try the demo without signing up.',
 		medium: ['React', 'Node.js'],
 		status: 'Live',
-		url: 'https://fridgewise-ruddy.vercel.app/sign-in'
+		url: 'https://fridgewise-ruddy.vercel.app/'
 	},
 	{
 		title: 'Market Intelligence',
