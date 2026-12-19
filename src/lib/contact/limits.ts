@@ -4,5 +4,6 @@ export const CONTACT_LIMITS = {
 	messageMin: 10,
 	messageMax: 5000,
 	minFillMs: 3000,
-	maxBodyBytes: 20_000
+	maxBodyBytes: 20_000,
+	challengeTokenMax: 2048
 } as const;

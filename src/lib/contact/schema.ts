@@ -40,7 +40,8 @@ const fieldsSchema = v.object({
 const requestSchema = v.object({
 	...fieldsSchema.entries,
 	company: v.optional(v.string(), ''),
-	startedAt: v.pipe(v.number(), v.integer())
+	startedAt: v.pipe(v.number(), v.integer()),
+	challengeToken: v.pipe(v.string(), v.nonEmpty(), v.maxLength(CONTACT_LIMITS.challengeTokenMax))
 });
 
 export type ContactFields = v.InferOutput<typeof fieldsSchema>;

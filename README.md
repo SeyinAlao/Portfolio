@@ -39,14 +39,18 @@ npm test          # Vitest unit and content tests
 
 ## Contact form
 
-The form posts to `src/routes/api/contact/+server.ts`, which validates the request with the schema in `src/lib/contact/` and sends it through [Resend](https://resend.com). Set these environment variables locally in `.env` and in the Vercel project settings:
+The form posts to `src/routes/api/contact/+server.ts`, which only accepts JSON up to 20 KB, validates it with the schema in `src/lib/contact/`, checks a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) token with Cloudflare, and then sends the message through [Resend](https://resend.com). The widget runs invisibly and only asks the visitor to tick a box when Cloudflare is unsure. Its script loads when the form comes near the viewport, so it costs nothing on first paint. A honeypot field and a minimum fill time drop the crudest bots before a Turnstile check is spent.
 
-| Variable           | Purpose                                                                                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`   | API key from the Resend dashboard                                                                                                                        |
-| `CONTACT_TO_EMAIL` | Inbox that receives enquiries. With the default `onboarding@resend.dev` sender, this must be the email on your Resend account until you verify a domain. |
+Copy `.env.example` to `.env` for local work (it holds Cloudflare's public test keys) and set these in the Vercel project settings:
 
-Without them the endpoint answers `503` and the form shows a mailto fallback.
+| Variable                    | Purpose                                                                                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key. Read at build time, so the build fails without it.                                                                                   |
+| `TURNSTILE_SECRET_KEY`      | Turnstile secret key                                                                                                                                     |
+| `RESEND_API_KEY`            | Resend API key with sending access only                                                                                                                  |
+| `CONTACT_TO_EMAIL`          | Inbox that receives enquiries. With the default `onboarding@resend.dev` sender, this must be the email on your Resend account until you verify a domain. |
+
+Without the server-side ones the endpoint answers `503` and the form shows a mailto fallback. A Vercel Firewall rate-limit rule on `/api/contact` (5 requests per IP per 10 minutes, then `429`) stops a single address from burning through the Turnstile checks or the Resend quota; it lives in the Vercel dashboard rather than this repository.
 
 ## How it is put together
 

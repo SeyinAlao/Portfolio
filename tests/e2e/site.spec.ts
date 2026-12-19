@@ -96,3 +96,22 @@ test('the desktop rail offers the CV', async ({ page, isMobile }) => {
 		page.getByRole('banner').getByRole('link', { name: 'Download CV (PDF)' })
 	).toBeVisible();
 });
+
+test('the contact form sends a challenge token and loads within the policy', async ({ page }) => {
+	const errors = watchPolicyErrors(page);
+	let sent: Record<string, unknown> | undefined;
+	await page.route('**/api/contact', async (route) => {
+		sent = route.request().postDataJSON();
+		await route.fulfill({ json: { ok: true } });
+	});
+
+	await page.goto('/#contact');
+	const form = page.locator('form').filter({ has: page.getByLabel('Your email') });
+	await form.getByLabel('Your email').fill('ada@example.com');
+	await form.getByLabel('Message').fill('I have a contract for you.');
+	await form.getByRole('button', { name: 'Send message' }).click();
+
+	await expect(form.getByRole('status')).toContainText('Thank you');
+	expect(sent?.challengeToken).toEqual(expect.any(String));
+	expect(errors).toEqual([]);
+});
