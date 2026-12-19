@@ -58,7 +58,6 @@
 			gap: 4rem;
 			width: var(--rail-width);
 			padding: 2.5rem 2rem 2rem 2.5rem;
-			background-color: var(--bg);
 		}
 	}
 

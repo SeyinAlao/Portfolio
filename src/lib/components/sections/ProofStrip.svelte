@@ -17,9 +17,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		margin-top: 5rem;
-		padding-block: 1.5rem;
-		border-block: 1px solid var(--line);
+		padding-block: 5rem;
 	}
 
 	h2 {
@@ -49,7 +47,7 @@
 
 	@media (min-width: 48rem) {
 		.proof {
-			margin-top: 7rem;
+			padding-block: 7rem;
 		}
 
 		ul {

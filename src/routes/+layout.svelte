@@ -42,6 +42,7 @@
 	main {
 		position: relative;
 		min-height: 100dvh;
+		overflow-x: clip;
 	}
 
 	@media (min-width: 64rem) {
