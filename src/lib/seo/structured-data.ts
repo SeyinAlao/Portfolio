@@ -5,7 +5,7 @@ export const personSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Person',
 	name: site.name,
-	alternateName: profile.displayName,
+	alternateName: `${profile.name.first} ${profile.name.last}`,
 	jobTitle: profile.role,
 	description: site.description,
 	url: SITE_URL,

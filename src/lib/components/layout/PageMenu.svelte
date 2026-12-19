@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
-	import { asset } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { SOURCE_URL } from '$lib/config/site';
 	import { profile } from '$lib/data/profile';
 	import { MEDIA } from '$lib/utils/media';
@@ -142,7 +142,7 @@
 			<a
 				role="menuitem"
 				class="item"
-				href="#top"
+				href="{resolve('/')}#top"
 				onclick={() => close()}
 				onpointermove={focusOnHover}
 			>
@@ -153,7 +153,7 @@
 				<a
 					role="menuitem"
 					class="item"
-					href="#{link.id}"
+					href="{resolve('/')}#{link.id}"
 					onclick={() => close()}
 					onpointermove={focusOnHover}
 				>

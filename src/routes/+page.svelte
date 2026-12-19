@@ -9,16 +9,28 @@
 	import Studies from '$lib/components/sections/Studies.svelte';
 	import Work from '$lib/components/sections/Work.svelte';
 	import Writing from '$lib/components/sections/Writing.svelte';
+	import { activeSection } from '$lib/navigation/active-section.svelte';
+	import { sectionLinks } from '$lib/navigation/sections';
+
+	const trackSections = activeSection.track(sectionLinks.map((link) => link.id));
 </script>
 
 <Seo />
 
-<Hero />
-<ProofStrip />
-<Work />
-<Experience />
-<Studies />
-<Writing />
-<About />
-<Prints />
-<Contact />
+<div class="sections" {@attach trackSections}>
+	<Hero />
+	<ProofStrip />
+	<Work />
+	<Experience />
+	<Studies />
+	<Writing />
+	<About />
+	<Prints />
+	<Contact />
+</div>
+
+<style>
+	.sections {
+		display: contents;
+	}
+</style>

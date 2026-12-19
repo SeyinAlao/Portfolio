@@ -7,15 +7,12 @@
 	import Rail from '$lib/components/layout/Rail.svelte';
 	import TopBar from '$lib/components/layout/TopBar.svelte';
 	import { favicon } from '$lib/favicon/favicon.svelte';
-	import { activeSection } from '$lib/navigation/active-section.svelte';
-	import { sectionLinks } from '$lib/navigation/sections';
 	import { sound } from '$lib/sound/sound.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	const preloadedFonts = [geist, jetBrainsMono400];
-	const trackSections = activeSection.track(sectionLinks.map((link) => link.id));
 </script>
 
 <svelte:head>
@@ -32,20 +29,45 @@
 
 <svelte:document onclick={sound.handleClick} />
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <Grain />
 <Rail />
 <TopBar />
 <PageMenu />
 
-<main {@attach trackSections} {@attach favicon.attach}>
+<main id="main" tabindex="-1" {@attach favicon.attach}>
 	{@render children()}
 </main>
 
 <style>
+	.skip-link {
+		position: fixed;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 200;
+		padding: 0.625rem 1rem;
+		border-radius: 999px;
+		background-color: var(--ink);
+		color: var(--bg);
+		font-size: 0.875rem;
+		font-weight: 500;
+		translate: 0 calc(-100% - 1rem);
+		transition: translate var(--duration-fast) var(--ease-out);
+	}
+
+	.skip-link:focus {
+		translate: 0 0;
+	}
+
 	main {
 		position: relative;
 		min-height: 100dvh;
 		overflow-x: clip;
+	}
+
+	main:focus {
+		outline: none;
 	}
 
 	@media (min-width: 64rem) {

@@ -1,9 +1,15 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { profile } from '$lib/data/profile';
+
+	const initials = profile.displayName
+		.split(' ')
+		.map((part) => part[0])
+		.join('');
 </script>
 
-<a href="#top" class="monogram" aria-label="{profile.displayName}, back to top">
-	<span aria-hidden="true">AO</span>
+<a href="{resolve('/')}#top" class="monogram" aria-label="{initials}, {profile.displayName}, home">
+	<span aria-hidden="true">{initials}</span>
 </a>
 
 <style>

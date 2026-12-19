@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
-	import LocalTime from './LocalTime.svelte';
+	import Availability from './Availability.svelte';
+	import CvLink from './CvLink.svelte';
 	import Monogram from './Monogram.svelte';
+	import SocialLinks from './SocialLinks.svelte';
 	import SoundToggle from './SoundToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 
@@ -67,7 +70,7 @@
 				{#each sectionLinks as link, index (link.id)}
 					<li style="--index: {index}">
 						<a
-							href="#{link.id}"
+							href="{resolve('/')}#{link.id}"
 							aria-current={activeSection.ariaCurrent(link.id)}
 							onclick={() => sheet.close()}
 						>
@@ -80,7 +83,11 @@
 
 		<div class="sheet-footer">
 			<a class="email" href="mailto:{profile.email}">{profile.email}</a>
-			<LocalTime />
+			<div class="links">
+				<SocialLinks />
+				<CvLink />
+			</div>
+			<Availability />
 			<div class="switches">
 				<SoundToggle />
 				<ThemeToggle />
@@ -267,6 +274,12 @@
 		gap: 1rem;
 		padding-top: 1.5rem;
 		border-top: 1px solid var(--line);
+	}
+
+	.links {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
 	}
 
 	.switches {

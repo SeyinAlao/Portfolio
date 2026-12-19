@@ -15,15 +15,14 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'First Bank of Nigeria, Digital Innovation Lab',
 		title: 'Frontend Developer Intern',
-		featured: true,
 		start: { year: 2026, month: 1 },
 		end: { year: 2026, month: 7 },
 		location: 'Lagos',
 		highlights: [
-			"Built React and TypeScript interfaces alongside the lab's senior web engineers, with Zustand for client state and React Query for server state.",
-			'Built the full frontend of an internal complaint tracker, from OTP sign-in to status tracking and in-app support.',
-			'Built complex forms with React Hook Form and full validation.',
-			'Built Scope, a job dashboard on a live jobs API, as the project my supervisor set.'
+			"Worked with the lab's senior web engineers on React and TypeScript interfaces for FirstBank's consumer products, with Zustand for client state and React Query for server state.",
+			'Owned the whole frontend of an internal complaint tracker: OTP sign-in, complaint logging, four-stage status tracking and in-app support chat.',
+			'Wrote complex forms in React Hook Form with full validation.',
+			'Shipped Scope, a job dashboard on a live jobs API, as the project my supervisor set.'
 		]
 	},
 	{
@@ -46,7 +45,8 @@ export const experience: readonly Role[] = [
 		location: 'Remote',
 		highlights: [
 			'Rebuilt the admin experience in React for a Lagos marketplace that connects artisans and service providers with clients.',
-			'Restructured the frontend into a config-driven architecture that new admin screens could slot into.'
+			'Restructured the frontend into a config-driven architecture that new admin screens could slot into.',
+			'Added webcam capture to artisan onboarding, so documents can be scanned in the browser.'
 		]
 	},
 	{

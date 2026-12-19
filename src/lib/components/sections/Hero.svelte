@@ -16,6 +16,9 @@
 		restOffsetMs: REST_OFFSET_MS
 	});
 	const settledMs = wordCount * WORD_STEP_MS + REST_OFFSET_MS + WORD_DURATION_MS;
+	const lastLeadIndex = tokens.findLastIndex(
+		(token) => token.kind === 'word' && token.tone === 'lead'
+	);
 </script>
 
 <section
@@ -25,15 +28,15 @@
 	style="--word-duration: {WORD_DURATION_MS}ms"
 >
 	<div class="content page-column">
-		<p class="eyebrow enter">I'm {profile.displayName}</p>
+		<p class="eyebrow enter">{profile.displayName}</p>
 
-		<h1>
+		<h1 aria-label="{profile.headline.lead} {profile.headline.rest}">
 			{#each tokens as token, index (index)}{#if token.kind === 'space'}{token.text}{:else}<span
 						class="word enter {token.tone}"
 						style="--delay: {token.delay}ms"
 						>{#if token.marked}<GreasePencil delayMs={settledMs}>{token.text}</GreasePencil
 							>{token.trailing}{:else}{token.text}{/if}</span
-					>{/if}{/each}
+					>{#if index === lastLeadIndex}<br />{/if}{/if}{/each}
 		</h1>
 
 		<p class="introduction enter" style="--delay: {settledMs - 300}ms">{profile.introduction}</p>
@@ -99,6 +102,7 @@
 	}
 
 	h1 {
+		max-width: 13em;
 		font-size: 1.875rem;
 		font-weight: 500;
 		line-height: 1.15;

@@ -10,7 +10,7 @@
 
 <section id="prints" class="section-space" aria-labelledby="prints-heading">
 	<div class="wide-column" {@attach cursorLabel}>
-		<SectionHeader id="prints-heading" title="Away from the desk" />
+		<SectionHeader id="prints-heading" title="Prints" />
 		<ul class="shelf">
 			{#each albums as album (album.slug)}
 				<li><PhotoFolder {album} onopen={() => viewer.show(album)} /></li>

@@ -71,8 +71,21 @@ export interface Exhibit {
 	proof: string;
 	medium: readonly string[];
 	links: ProjectLinks;
+	caseStudy: boolean;
 	still?: Still;
 	loop?: string;
+}
+
+export interface CaseStudySection {
+	heading: string;
+	paragraphs: readonly string[];
+}
+
+export interface CaseStudy {
+	slug: string;
+	description: string;
+	intro: string;
+	sections: readonly CaseStudySection[];
 }
 
 export interface PrivateProject {
@@ -95,7 +108,6 @@ export interface ArchiveEntry {
 }
 
 export interface Role {
-	featured?: boolean;
 	organisation: string;
 	title: string;
 	start: YearMonth;

@@ -1,8 +1,9 @@
 import type { Picture } from '@sveltejs/enhanced-img';
 import { SITE_URL, SOURCE_URL } from '$lib/config/site';
 import type { ArchiveEntry, Exhibit, PrivateProject } from '$lib/types/content';
+import { caseStudies } from './case-studies';
 
-type ExhibitEntry = Omit<Exhibit, 'still'> & { stillAlt: string };
+type ExhibitEntry = Omit<Exhibit, 'still' | 'caseStudy'> & { stillAlt: string };
 
 const STILL_PATH = /\/(?<slug>[^/]+)\.webp$/;
 
@@ -15,6 +16,8 @@ const stillsBySlug = new Map(
 		})
 	).map(([path, picture]) => [STILL_PATH.exec(path)?.groups?.slug, picture])
 );
+
+const caseStudySlugs = new Set(caseStudies.map((study) => study.slug));
 
 const exhibitEntries: readonly ExhibitEntry[] = [
 	{
@@ -45,7 +48,7 @@ const exhibitEntries: readonly ExhibitEntry[] = [
 		year: '2026',
 		summary:
 			'Build nested database filters without writing a query. Rules and groups nest to any depth on one recursive tree, which compiles to SQL, MongoDB and GraphQL with a live preview.',
-		proof: '98 tests running in CI',
+		proof: '98 tests in Vitest',
 		medium: ['Next.js', 'TypeScript', 'Zustand', 'DnD Kit'],
 		links: {
 			live: 'https://query-craft-zeta.vercel.app/',
@@ -81,14 +84,15 @@ const siteEntry: ExhibitEntry = {
 	stillAlt: 'The seyinalao.dev hero, with the headline over a film of a gallery room'
 };
 
-function withStill({ stillAlt, ...exhibit }: ExhibitEntry): Exhibit {
-	const picture = stillsBySlug.get(exhibit.slug);
+function toExhibit({ stillAlt, ...entry }: ExhibitEntry): Exhibit {
+	const exhibit = { ...entry, caseStudy: caseStudySlugs.has(entry.slug) };
+	const picture = stillsBySlug.get(entry.slug);
 	return picture ? { ...exhibit, still: { picture, alt: stillAlt } } : exhibit;
 }
 
-export const exhibits: readonly Exhibit[] = exhibitEntries.map(withStill);
+export const exhibits: readonly Exhibit[] = exhibitEntries.map(toExhibit);
 
-export const thisSite: Exhibit = withStill(siteEntry);
+export const thisSite: Exhibit = toExhibit(siteEntry);
 
 export const privateWork: readonly PrivateProject[] = [
 	{
@@ -110,12 +114,13 @@ export const archive: readonly ArchiveEntry[] = [
 		status: 'Private'
 	},
 	{
-		title: 'Zero Meal Waste Planner',
+		title: 'Fridgewise',
 		year: '2026',
-		summary: 'Takes stock of your fridge and suggests recipes, with live NGN to USD conversion.',
+		summary:
+			'Takes stock of your fridge and suggests recipes, with live NGN to USD conversion. Try the demo without signing up.',
 		medium: ['React', 'Node.js'],
 		status: 'Live',
-		url: 'https://fridgewise-ruddy.vercel.app/sign-in'
+		url: 'https://fridgewise-ruddy.vercel.app/'
 	},
 	{
 		title: 'Market Intelligence',

@@ -89,6 +89,8 @@
 		</button>
 	</div>
 
+	<p class="sr-only" aria-live="polite">Photo {index + 1} of {photos.length}</p>
+
 	<div class="glass strip" role="group" aria-label="Choose a photo">
 		{#each photos as item, position (item.slug)}
 			<button

@@ -1,12 +1,12 @@
 import type { Profile } from '$lib/types/content';
 
 export const profile: Profile = {
-	name: { first: 'Alao', last: 'Oluwaseyin' },
+	name: { first: 'Oluwaseyin', last: 'Alao' },
 	displayName: 'Seyin Alao',
 	role: 'Frontend Engineer',
 	headline: {
-		lead: 'Frontend engineer,',
-		rest: "building interfaces I'd happily hang in a gallery.",
+		lead: 'Frontend engineer.',
+		rest: 'I build interfaces you could hang in a gallery.',
 		marked: 'gallery'
 	},
 	introduction:
