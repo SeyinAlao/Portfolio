@@ -15,7 +15,6 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'First Bank of Nigeria, Digital Innovation Lab',
 		title: 'Frontend Developer Intern',
-		featured: true,
 		start: { year: 2026, month: 1 },
 		end: { year: 2026, month: 7 },
 		location: 'Lagos',

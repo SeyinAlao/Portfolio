@@ -95,7 +95,6 @@ export interface ArchiveEntry {
 }
 
 export interface Role {
-	featured?: boolean;
 	organisation: string;
 	title: string;
 	start: YearMonth;
