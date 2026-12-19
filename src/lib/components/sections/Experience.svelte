@@ -141,15 +141,12 @@
 	}
 
 	.highlights li {
-		padding-left: 1rem;
-		text-indent: -1rem;
+		padding-left: 0.375rem;
+		margin-left: 0.875rem;
+		list-style: '–';
 	}
 
-	.highlights li::before {
-		content: '–';
-		display: inline-block;
-		width: 1rem;
-		text-indent: 0;
+	.highlights li::marker {
 		color: var(--ink-4);
 	}
 

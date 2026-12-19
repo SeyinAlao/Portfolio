@@ -27,18 +27,22 @@
 	let point = $state<Point | null>(null);
 	let emailCopied = $state(false);
 	let returnFocus: HTMLElement | null = null;
+	let hadSelection = false;
 
-	function wantsNativeMenu(event: MouseEvent): boolean {
+	const hasSelection = () => Boolean(window.getSelection()?.toString());
+
+	function wantsNativeMenu(event: MouseEvent, keyboard: boolean): boolean {
 		if (event.shiftKey || !window.matchMedia(MEDIA.finePointer).matches) return true;
 		if (event.target instanceof Element && event.target.closest(NATIVE_TARGETS)) return true;
-		return Boolean(window.getSelection()?.toString());
+		return keyboard ? hasSelection() : hadSelection;
 	}
 
 	function open(event: MouseEvent) {
-		if (wantsNativeMenu(event)) return;
-		event.preventDefault();
-
 		const keyboard = event.clientX === 0 && event.clientY === 0;
+		if (wantsNativeMenu(event, keyboard)) return;
+		event.preventDefault();
+		window.getSelection()?.removeAllRanges();
+
 		const anchor = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 		const rect = keyboard ? anchor?.getBoundingClientRect() : undefined;
 
@@ -58,9 +62,11 @@
 		const { width, height } = menu.getBoundingClientRect();
 		const flipX = point.x + width + EDGE_GAP > innerWidth;
 		const flipY = point.y + height + EDGE_GAP > innerHeight;
+		const clamp = (value: number, size: number, limit: number) =>
+			Math.min(Math.max(EDGE_GAP, value), limit - size - EDGE_GAP);
 
-		menu.style.left = `${Math.max(EDGE_GAP, flipX ? point.x - width : point.x)}px`;
-		menu.style.top = `${Math.max(EDGE_GAP, flipY ? point.y - height : point.y)}px`;
+		menu.style.left = `${clamp(flipX ? point.x - width : point.x, width, innerWidth)}px`;
+		menu.style.top = `${clamp(flipY ? point.y - height : point.y, height, innerHeight)}px`;
 		menu.style.transformOrigin = `${flipY ? 'bottom' : 'top'} ${flipX ? 'right' : 'left'}`;
 		items(menu)[0]?.focus();
 	};
@@ -99,7 +105,8 @@
 		event.preventDefault();
 	}
 
-	function dismissOutside(event: PointerEvent) {
+	function handlePointerDown(event: PointerEvent) {
+		hadSelection = hasSelection();
 		if (event.target instanceof Element && event.target.closest('.page-menu')) return;
 		close();
 	}
@@ -112,7 +119,7 @@
 </script>
 
 <svelte:window oncontextmenu={open} onresize={() => close()} onblur={() => close()} />
-<svelte:document onpointerdown={dismissOutside} onscroll={() => close()} />
+<svelte:document onpointerdown={handlePointerDown} onscroll={() => close()} />
 
 {#if point}
 	<div
