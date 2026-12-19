@@ -5,7 +5,7 @@ import { sectionLinks } from '$lib/navigation/sections';
 import type { YearMonth } from '$lib/types/content';
 import { experience } from './experience';
 import { albums } from './photos';
-import { archive, exhibits } from './projects';
+import { archive, exhibits, privateWork, thisSite } from './projects';
 import { studies } from './studies';
 import { writing } from './writing';
 
@@ -16,9 +16,9 @@ const monthIndex = ({ year, month }: YearMonth) => year * 12 + month;
 
 describe('content', () => {
 	it('gives every exhibit, study, archive entry and section a unique key', () => {
-		expect(duplicates(exhibits.map((exhibit) => exhibit.slug))).toEqual([]);
+		expect(duplicates([...exhibits, thisSite].map((exhibit) => exhibit.slug))).toEqual([]);
 		expect(duplicates(studies.map((study) => study.id))).toEqual([]);
-		expect(duplicates(archive.map((entry) => entry.title))).toEqual([]);
+		expect(duplicates([...privateWork, ...archive].map((entry) => entry.title))).toEqual([]);
 		expect(duplicates(albums.map((album) => album.slug))).toEqual([]);
 		expect(duplicates(albums.flatMap((album) => album.photos.map((photo) => photo.slug)))).toEqual(
 			[]

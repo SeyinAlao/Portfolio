@@ -75,6 +75,14 @@ export interface Exhibit {
 	loop?: string;
 }
 
+export interface PrivateProject {
+	title: string;
+	year: string;
+	organisation: string;
+	summary: string;
+	medium: readonly string[];
+}
+
 export type ArchiveStatus = 'Live' | 'Private';
 
 export interface ArchiveEntry {
@@ -87,6 +95,7 @@ export interface ArchiveEntry {
 }
 
 export interface Role {
+	featured?: boolean;
 	organisation: string;
 	title: string;
 	start: YearMonth;

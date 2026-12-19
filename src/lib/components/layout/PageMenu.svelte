@@ -135,10 +135,10 @@
 	>
 		<p class="heading">
 			<span>{profile.displayName}</span>
-			<span>Gallery map</span>
+			<span>Jump to</span>
 		</p>
 
-		<div role="group" aria-label="Rooms">
+		<div role="group" aria-label="Sections">
 			<a
 				role="menuitem"
 				class="item"
@@ -146,7 +146,7 @@
 				onclick={() => close()}
 				onpointermove={focusOnHover}
 			>
-				Entrance
+				Top
 				{#if activeSection.id === null}<span class="here">Here</span>{/if}
 			</a>
 			{#each sectionLinks as link (link.id)}

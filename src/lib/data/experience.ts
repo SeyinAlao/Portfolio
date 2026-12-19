@@ -15,13 +15,15 @@ export const experience: readonly Role[] = [
 	{
 		organisation: 'First Bank of Nigeria, Digital Innovation Lab',
 		title: 'Frontend Developer Intern',
+		featured: true,
 		start: { year: 2026, month: 1 },
 		end: { year: 2026, month: 7 },
 		location: 'Lagos',
 		highlights: [
 			"Built React and TypeScript interfaces alongside the lab's senior web engineers, with Zustand for client state and React Query for server state.",
 			'Built the full frontend of an internal complaint tracker, from OTP sign-in to status tracking and in-app support.',
-			'Built complex forms with React Hook Form and full validation.'
+			'Built complex forms with React Hook Form and full validation.',
+			'Built Scope, a job dashboard on a live jobs API, as the project my supervisor set.'
 		]
 	},
 	{

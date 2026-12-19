@@ -17,7 +17,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		padding-block: 5rem;
+		padding-block: 3rem;
 	}
 
 	h2 {
@@ -31,10 +31,8 @@
 
 	ul {
 		display: flex;
-		gap: 2rem;
-		overflow-x: auto;
-		scrollbar-width: none;
-		mask-image: linear-gradient(to right, #000 85%, transparent);
+		flex-wrap: wrap;
+		gap: 0.625rem 1.75rem;
 	}
 
 	li {
@@ -47,13 +45,11 @@
 
 	@media (min-width: 48rem) {
 		.proof {
-			padding-block: 7rem;
+			padding-block: 4rem;
 		}
 
 		ul {
-			flex-wrap: wrap;
 			gap: 0.75rem 2.5rem;
-			mask-image: none;
 		}
 	}
 </style>

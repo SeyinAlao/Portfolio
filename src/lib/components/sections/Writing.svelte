@@ -11,7 +11,7 @@
 	<div class="page-column">
 		<SectionHeader
 			id="writing-heading"
-			title="Reading room"
+			title="Writing"
 			note="Notes on what I build and what it taught me."
 		/>
 

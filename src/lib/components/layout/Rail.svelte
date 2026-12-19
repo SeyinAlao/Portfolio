@@ -2,7 +2,7 @@
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
-	import GalleryHours from './GalleryHours.svelte';
+	import LocalTime from './LocalTime.svelte';
 	import Monogram from './Monogram.svelte';
 	import SocialIcon from './SocialIcon.svelte';
 	import SoundToggle from './SoundToggle.svelte';
@@ -46,7 +46,7 @@
 				</li>
 			{/each}
 		</ul>
-		<GalleryHours compact />
+		<LocalTime />
 	</div>
 </header>
 

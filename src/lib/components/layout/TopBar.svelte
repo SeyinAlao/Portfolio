@@ -2,7 +2,7 @@
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
-	import GalleryHours from './GalleryHours.svelte';
+	import LocalTime from './LocalTime.svelte';
 	import Monogram from './Monogram.svelte';
 	import SoundToggle from './SoundToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
@@ -80,7 +80,7 @@
 
 		<div class="sheet-footer">
 			<a class="email" href="mailto:{profile.email}">{profile.email}</a>
-			<GalleryHours />
+			<LocalTime />
 			<div class="switches">
 				<SoundToggle />
 				<ThemeToggle />
@@ -99,8 +99,9 @@
 		justify-content: space-between;
 		height: var(--header-height);
 		padding-inline: 1.5rem;
-		background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-		backdrop-filter: blur(12px);
+		background-color: color-mix(in srgb, var(--bg) 62%, transparent);
+		backdrop-filter: blur(20px) saturate(1.6);
+		box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent);
 	}
 
 	@media (min-width: 64rem) {
@@ -180,7 +181,9 @@
 		margin: 0;
 		padding: 0;
 		border: 0;
-		background-color: var(--bg);
+		background-color: color-mix(in srgb, var(--bg) 72%, transparent);
+		backdrop-filter: blur(24px) saturate(1.6);
+		box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent);
 		color: var(--ink);
 		translate: 0 -100%;
 		transition:
@@ -208,7 +211,7 @@
 	}
 
 	dialog[open]::backdrop {
-		background-color: rgb(0 0 0 / 0.4);
+		background-color: rgb(0 0 0 / 0.25);
 	}
 
 	@starting-style {
