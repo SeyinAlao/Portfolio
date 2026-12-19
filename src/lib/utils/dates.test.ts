@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMonth, formatPeriod, formatPublished, isoMonth } from './dates';
+import { formatMonth, formatPeriod, formatPublished, formatSigned, isoMonth } from './dates';
 
 describe('dates', () => {
 	it('formats a month and its machine-readable form', () => {
@@ -23,5 +23,9 @@ describe('dates', () => {
 
 	it('formats a publication date without shifting it across time zones', () => {
 		expect(formatPublished('2024-10-01')).toBe('Oct 2024');
+	});
+
+	it('dates a signature in Lagos time', () => {
+		expect(formatSigned('2026-12-19T23:30:00.000Z')).toBe('20 Dec 2026');
 	});
 });

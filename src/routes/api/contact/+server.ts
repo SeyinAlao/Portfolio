@@ -4,26 +4,15 @@ import { CONTACT_LIMITS } from '$lib/contact/limits';
 import { isLikelySpam, parseContactRequest } from '$lib/contact/schema';
 import type { ContactResponse } from '$lib/contact/types';
 import { sendContactEmail } from '$lib/server/contact-mailer';
+import { readJson } from '$lib/server/read-json';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
 
 const respond = (body: ContactResponse, status = 200) => json(body, { status });
 
-async function readJson(request: Request): Promise<unknown> {
-	const declaredLength = Number(request.headers.get('content-length') ?? 0);
-	if (declaredLength > CONTACT_LIMITS.maxBodyBytes) return undefined;
-	const body = await request.text();
-	if (body.length > CONTACT_LIMITS.maxBodyBytes) return undefined;
-	try {
-		return JSON.parse(body);
-	} catch {
-		return undefined;
-	}
-}
-
 export const POST: RequestHandler = async ({ request }) => {
-	const payload = await readJson(request);
+	const payload = await readJson(request, CONTACT_LIMITS.maxBodyBytes);
 	if (payload === undefined) return respond({ ok: false, error: 'bad_request' }, 400);
 
 	const parsed = parseContactRequest(payload);
