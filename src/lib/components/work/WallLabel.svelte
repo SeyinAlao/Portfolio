@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { Exhibit } from '$lib/types/content';
 
 	interface Props {
@@ -20,6 +21,13 @@
 	<p class="medium">{exhibit.medium.join(' · ')}</p>
 
 	<ul class="links">
+		{#if exhibit.caseStudy}
+			<li>
+				<a href={resolve('/work/[slug]', { slug: exhibit.slug })}>
+					Case study<span class="sr-only"> for {exhibit.title}</span>
+				</a>
+			</li>
+		{/if}
 		{#if exhibit.links.live}
 			<li>
 				<a href={exhibit.links.live} target="_blank" rel="external noopener noreferrer">

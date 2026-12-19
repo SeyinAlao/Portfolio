@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
@@ -69,7 +70,7 @@
 				{#each sectionLinks as link, index (link.id)}
 					<li style="--index: {index}">
 						<a
-							href="#{link.id}"
+							href="{resolve('/')}#{link.id}"
 							aria-current={activeSection.ariaCurrent(link.id)}
 							onclick={() => sheet.close()}
 						>

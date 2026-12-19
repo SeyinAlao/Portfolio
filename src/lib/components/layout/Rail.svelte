@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
@@ -23,7 +24,7 @@
 		<ul>
 			{#each sectionLinks as link (link.id)}
 				<li>
-					<a href="#{link.id}" aria-current={activeSection.ariaCurrent(link.id)}>
+					<a href="{resolve('/')}#{link.id}" aria-current={activeSection.ariaCurrent(link.id)}>
 						{link.label}
 					</a>
 				</li>

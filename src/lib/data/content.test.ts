@@ -4,6 +4,7 @@ import hotspots from '$lib/components/hero/hotspots.json';
 import { sectionLinks } from '$lib/navigation/sections';
 import type { YearMonth } from '$lib/types/content';
 import { experience } from './experience';
+import { caseStudies } from './case-studies';
 import { albums } from './photos';
 import { archive, exhibits, privateWork, thisSite } from './projects';
 import { studies } from './studies';
@@ -24,6 +25,15 @@ describe('content', () => {
 			[]
 		);
 		expect(duplicates(sectionLinks.map((link) => link.id))).toEqual([]);
+	});
+
+	it('writes every case study about an exhibit and links it from that card', () => {
+		const slugs = exhibits.map((exhibit) => exhibit.slug);
+		for (const study of caseStudies) expect(slugs, study.slug).toContain(study.slug);
+		expect(duplicates(caseStudies.map((study) => study.slug))).toEqual([]);
+		expect(exhibits.filter((exhibit) => exhibit.caseStudy).map((exhibit) => exhibit.slug)).toEqual(
+			caseStudies.map((study) => study.slug)
+		);
 	});
 
 	it('links every exhibit somewhere', () => {

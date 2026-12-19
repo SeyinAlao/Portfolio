@@ -25,7 +25,10 @@ class ActiveSection {
 			);
 
 			for (const section of sections) observer.observe(section);
-			return () => observer.disconnect();
+			return () => {
+				observer.disconnect();
+				this.id = null;
+			};
 		};
 	}
 }

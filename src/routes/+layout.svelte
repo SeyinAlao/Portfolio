@@ -7,15 +7,12 @@
 	import Rail from '$lib/components/layout/Rail.svelte';
 	import TopBar from '$lib/components/layout/TopBar.svelte';
 	import { favicon } from '$lib/favicon/favicon.svelte';
-	import { activeSection } from '$lib/navigation/active-section.svelte';
-	import { sectionLinks } from '$lib/navigation/sections';
 	import { sound } from '$lib/sound/sound.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	const preloadedFonts = [geist, jetBrainsMono400];
-	const trackSections = activeSection.track(sectionLinks.map((link) => link.id));
 </script>
 
 <svelte:head>
@@ -39,7 +36,7 @@
 <TopBar />
 <PageMenu />
 
-<main id="main" tabindex="-1" {@attach trackSections} {@attach favicon.attach}>
+<main id="main" tabindex="-1" {@attach favicon.attach}>
 	{@render children()}
 </main>
 
