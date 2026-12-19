@@ -20,7 +20,7 @@ export const experience: readonly Role[] = [
 		location: 'Lagos',
 		highlights: [
 			"Worked with the lab's senior web engineers on React and TypeScript interfaces for FirstBank's consumer products, with Zustand for client state and React Query for server state.",
-			'Owned the whole frontend of an internal complaint tracker: OTP sign-in, complaint logging, four-stage status tracking and in-app support chat.',
+			"Owned the whole frontend of a complaint tracker built for all of FirstBank's customers, not launched yet: OTP sign-in, complaint logging, four-stage status tracking and in-app support chat.",
 			'Wrote complex forms in React Hook Form with full validation.',
 			'Shipped Scope, a job dashboard on a live jobs API, as the project my supervisor set.'
 		]
@@ -50,7 +50,7 @@ export const experience: readonly Role[] = [
 		]
 	},
 	{
-		organisation: 'Babcock University APU',
+		organisation: 'Babcock University Application Programming Unit',
 		title: 'Frontend Developer Intern',
 		start: { year: 2025, month: 6 },
 		end: { year: 2025, month: 8 },
