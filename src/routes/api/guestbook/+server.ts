@@ -30,13 +30,12 @@ async function notify(book: Guestbook, entry: GuestbookEntry, origin: string): P
 
 export const GET: RequestHandler = async () => {
 	const book = openGuestbook();
-	if (!book) return json({ open: false } satisfies ShelfResponse);
+	const headers = { 'cache-control': SHELF_CACHE };
+	if (!book) return json({ open: false } satisfies ShelfResponse, { headers });
 
 	try {
 		const entries = await book.latest();
-		return json({ open: true, entries } satisfies ShelfResponse, {
-			headers: { 'cache-control': SHELF_CACHE }
-		});
+		return json({ open: true, entries } satisfies ShelfResponse, { headers });
 	} catch (error) {
 		console.error('Guestbook read failed', error instanceof Error ? error.name : 'unknown');
 		return json({ error: 'unavailable' }, { status: 503 });
