@@ -8,7 +8,7 @@
 		.join('');
 </script>
 
-<a href="{resolve('/')}#top" class="monogram" aria-label="{profile.displayName}, home">
+<a href="{resolve('/')}#top" class="monogram" aria-label="{initials}, {profile.displayName}, home">
 	<span aria-hidden="true">{initials}</span>
 </a>
 

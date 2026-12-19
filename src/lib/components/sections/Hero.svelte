@@ -16,6 +16,9 @@
 		restOffsetMs: REST_OFFSET_MS
 	});
 	const settledMs = wordCount * WORD_STEP_MS + REST_OFFSET_MS + WORD_DURATION_MS;
+	const lastLeadIndex = tokens.findLastIndex(
+		(token) => token.kind === 'word' && token.tone === 'lead'
+	);
 </script>
 
 <section
@@ -33,7 +36,7 @@
 						style="--delay: {token.delay}ms"
 						>{#if token.marked}<GreasePencil delayMs={settledMs}>{token.text}</GreasePencil
 							>{token.trailing}{:else}{token.text}{/if}</span
-					>{/if}{/each}
+					>{#if index === lastLeadIndex}<br />{/if}{/if}{/each}
 		</h1>
 
 		<p class="introduction enter" style="--delay: {settledMs - 300}ms">{profile.introduction}</p>
