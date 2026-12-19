@@ -1,60 +1,106 @@
 <script lang="ts">
 	import { profile } from '$lib/data/profile';
-	import ContactForm from '$lib/components/contact/ContactForm.svelte';
-	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
+	import { reveal } from '$lib/motion/reveal';
+	import ContactSheet from '$lib/components/contact/ContactSheet.svelte';
+	import CopyEmail from '$lib/components/contact/CopyEmail.svelte';
 
-	const links = [
-		{ label: 'Email', handle: profile.email, href: `mailto:${profile.email}` },
-		...profile.socials
-	];
+	let sheet: ContactSheet;
 </script>
 
-<section
-	id="contact"
-	aria-labelledby="contact-heading"
-	class="relative z-30 border-t border-(--line) bg-(--bg) py-32 text-ink"
->
-	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
-		<SectionHeading id="contact-heading" label="Get In Touch" />
+<section id="contact" class="section-space" aria-labelledby="contact-heading">
+	<div class="contact page-column" data-reveal {@attach reveal}>
+		<h2 id="contact-heading">Got an internship, a contract or a brand that needs a site?</h2>
+		<p class="status">{profile.status}</p>
 
-		<div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-24">
-			<div class="space-y-12 lg:col-span-7">
-				<p class="font-sans text-4xl font-bold tracking-tight uppercase md:text-5xl">
-					Let's build something <br /><span class="font-normal text-green italic">exceptional.</span
-					>
-				</p>
+		<CopyEmail />
 
-				<ContactForm />
-			</div>
-
-			<div
-				class="flex flex-col justify-between gap-12 border-(--line) lg:col-span-5 lg:border-l lg:pl-16"
-			>
-				<div>
-					<h3 class="mb-1 font-mono text-[9px] font-normal tracking-widest text-ink-3 uppercase">
-						Status
-					</h3>
-					<p class="font-sans text-sm text-ink-2">{profile.status}</p>
-				</div>
-
-				<ul class="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">
-					{#each links as link (link.label)}
-						<li class="border-b border-(--line) pb-4 sm:first:col-span-2">
-							<span class="mb-1 block font-mono text-[9px] tracking-[0.2em] text-ink-3 uppercase">
-								{link.label}
-							</span>
-							<a
-								href={link.href}
-								target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-								rel="external noopener noreferrer"
-								class="font-sans text-sm font-medium break-words text-ink transition-colors hover:text-green md:text-base"
-							>
-								{link.handle}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</div>
+		<div class="actions">
+			<button type="button" class="write" onclick={() => sheet.open()}>Write to me here</button>
+			<ul>
+				{#each profile.socials as social (social.label)}
+					<li>
+						<a href={social.href} target="_blank" rel="external noopener noreferrer">
+							{social.label}<span aria-hidden="true"> ↗</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</div>
 </section>
+
+<ContactSheet bind:this={sheet} />
+
+<style>
+	.contact {
+		display: grid;
+		gap: 1.5rem;
+		padding-bottom: 4rem;
+	}
+
+	h2 {
+		max-width: 30rem;
+		color: var(--ink);
+		font-size: 1.75rem;
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+
+	@media (min-width: 48rem) {
+		h2 {
+			font-size: 2.25rem;
+		}
+	}
+
+	.status {
+		color: var(--ink-3);
+		font-size: 0.9375rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.5rem;
+		margin-top: 0.5rem;
+	}
+
+	.write {
+		padding: 0.75rem 1.25rem;
+		border-radius: 999px;
+		background-color: var(--ink);
+		color: var(--bg);
+		font-size: 0.875rem;
+		font-weight: 500;
+		transition:
+			opacity 200ms ease,
+			scale 100ms var(--ease-out);
+	}
+
+	.write:active {
+		scale: 0.97;
+	}
+
+	ul {
+		display: flex;
+		gap: 1.25rem;
+		font-size: 0.875rem;
+	}
+
+	ul a {
+		color: var(--ink-2);
+		transition: color 200ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.write:hover {
+			opacity: 0.85;
+		}
+
+		ul a:hover {
+			color: var(--ink);
+		}
+	}
+</style>

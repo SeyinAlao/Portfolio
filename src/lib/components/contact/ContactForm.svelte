@@ -123,13 +123,13 @@
 	.form {
 		display: flex;
 		flex-direction: column;
-		gap: 2rem;
+		gap: 1.5rem;
 	}
 
 	.fields {
 		display: flex;
 		flex-direction: column;
-		gap: 1.75rem;
+		gap: 1.25rem;
 	}
 
 	.honeypot {
@@ -149,32 +149,30 @@
 	}
 
 	.submit {
-		padding: 1.125rem 2.5rem;
+		padding: 0.75rem 1.25rem;
+		border-radius: 999px;
 		background-color: var(--ink);
 		color: var(--bg);
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 700;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
+		font-weight: 500;
 		cursor: pointer;
 		transition:
-			background-color var(--duration-fast) var(--ease-out),
-			transform var(--duration-press) var(--ease-out);
+			opacity 200ms ease,
+			scale 100ms var(--ease-out);
 	}
 
 	.submit:active:not([aria-disabled='true']) {
-		transform: scale(0.97);
+		scale: 0.97;
 	}
 
 	.submit[aria-disabled='true'] {
 		cursor: progress;
-		opacity: 0.7;
+		opacity: 0.6;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.submit:hover:not([aria-disabled='true']) {
-			background-color: var(--green);
+			opacity: 0.85;
 		}
 	}
 

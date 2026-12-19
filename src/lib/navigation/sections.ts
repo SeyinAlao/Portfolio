@@ -5,7 +5,8 @@ export interface SectionLink {
 
 export const sectionLinks: readonly SectionLink[] = [
 	{ id: 'projects', label: 'Work' },
-	{ id: 'about', label: 'About' },
 	{ id: 'experience', label: 'Experience' },
+	{ id: 'writing', label: 'Writing' },
+	{ id: 'about', label: 'About' },
 	{ id: 'contact', label: 'Contact' }
 ];

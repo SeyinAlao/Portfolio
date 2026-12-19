@@ -19,3 +19,5 @@ export function absoluteUrl(path: string): string {
 }
 
 export const AMBIENT_TRACK_PATH = '/audio/ambient.mp3';
+
+export const SOURCE_URL = 'https://github.com/SeyinAlao/Portfolio';

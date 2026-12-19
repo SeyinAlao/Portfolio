@@ -5,6 +5,7 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import Grain from '$lib/components/layout/Grain.svelte';
 	import NowPlaying from '$lib/components/layout/NowPlaying.svelte';
+	import PageMenu from '$lib/components/layout/PageMenu.svelte';
 	import Rail from '$lib/components/layout/Rail.svelte';
 	import TopBar from '$lib/components/layout/TopBar.svelte';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
@@ -29,6 +30,7 @@
 <Grain />
 <Rail />
 <TopBar />
+<PageMenu />
 
 <main {@attach trackSections}>
 	{@render children()}

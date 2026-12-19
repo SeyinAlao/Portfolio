@@ -4,15 +4,17 @@
 	import Contact from '$lib/components/sections/Contact.svelte';
 	import Experience from '$lib/components/sections/Experience.svelte';
 	import Hero from '$lib/components/sections/Hero.svelte';
-	import Projects from '$lib/components/sections/Projects.svelte';
 	import ProofStrip from '$lib/components/sections/ProofStrip.svelte';
+	import Work from '$lib/components/sections/Work.svelte';
+	import Writing from '$lib/components/sections/Writing.svelte';
 </script>
 
 <Seo />
 
 <Hero />
 <ProofStrip />
-<Projects />
-<About />
+<Work />
 <Experience />
+<Writing />
+<About />
 <Contact />
