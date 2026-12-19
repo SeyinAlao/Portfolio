@@ -48,7 +48,6 @@
 		<ul
 			id="studies-track"
 			class="track"
-			class:fade-start={!track.atStart}
 			class:fade-end={!track.atEnd}
 			aria-label="Studies"
 			tabindex="0"
@@ -103,7 +102,6 @@
 
 	.track {
 		--gap: 1.25rem;
-		--fade-start: 0rem;
 		--fade-end: 0rem;
 		display: flex;
 		gap: var(--gap);
@@ -111,21 +109,11 @@
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		scrollbar-width: none;
-		mask-image: linear-gradient(
-			to right,
-			transparent,
-			black var(--fade-start),
-			black calc(100% - var(--fade-end)),
-			transparent
-		);
+		mask-image: linear-gradient(to right, black calc(100% - var(--fade-end)), transparent);
 	}
 
 	.track::-webkit-scrollbar {
 		display: none;
-	}
-
-	.track.fade-start {
-		--fade-start: 2.5rem;
 	}
 
 	.track.fade-end {
@@ -133,11 +121,13 @@
 	}
 
 	.track:focus-visible {
-		outline-offset: 6px;
+		outline-offset: -2px;
+		border-radius: 0.75rem;
 	}
 
 	li {
 		flex: 0 0 min(84%, 19rem);
+		min-width: 0;
 		scroll-snap-align: start;
 	}
 
