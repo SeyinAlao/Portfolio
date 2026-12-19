@@ -1,13 +1,4 @@
-export type WritingTopic = 'Engineering' | 'Career' | 'Finance' | 'Research';
-
-export interface Piece {
-	title: string;
-	published: string;
-	topic: WritingTopic;
-	outlet: 'Medium' | 'DEV';
-	url: string;
-	draft?: true;
-}
+import type { Piece, WritingTopic } from '$lib/types/content';
 
 const pieces: readonly Piece[] = [
 	{

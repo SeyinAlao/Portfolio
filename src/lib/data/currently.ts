@@ -1,14 +1,4 @@
-import type { YearMonth } from './experience';
-
-export interface CurrentlyEntry {
-	label: string;
-	value: string;
-}
-
-export interface Currently {
-	updated: YearMonth;
-	entries: readonly CurrentlyEntry[];
-}
+import type { Currently } from '$lib/types/content';
 
 export const currently: Currently = {
 	updated: { year: 2026, month: 12 },

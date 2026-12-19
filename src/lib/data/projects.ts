@@ -1,50 +1,20 @@
 import type { Picture } from '@sveltejs/enhanced-img';
 import { SITE_URL, SOURCE_URL } from '$lib/config/site';
-
-export interface ProjectLinks {
-	live?: string;
-	source?: string;
-}
-
-export interface Still {
-	picture: Picture;
-	alt: string;
-}
-
-export interface Exhibit {
-	slug: string;
-	title: string;
-	year: string;
-	summary: string;
-	proof: string;
-	medium: readonly string[];
-	links: ProjectLinks;
-	still?: Still;
-	loop?: string;
-}
-
-export type ArchiveStatus = 'Live' | 'Private';
-
-export interface ArchiveEntry {
-	title: string;
-	year: string;
-	summary: string;
-	medium: readonly string[];
-	status: ArchiveStatus;
-	url?: string;
-}
+import type { ArchiveEntry, Exhibit } from '$lib/types/content';
 
 type ExhibitEntry = Omit<Exhibit, 'still'> & { stillAlt: string };
 
-const stills = import.meta.glob<Picture>('../assets/projects/*.webp', {
-	eager: true,
-	query: { enhanced: true, w: '480;800;1200' },
-	import: 'default'
-});
+const STILL_PATH = /\/(?<slug>[^/]+)\.webp$/;
 
-function findStill(slug: string): Picture | undefined {
-	return Object.entries(stills).find(([path]) => path.endsWith(`/${slug}.webp`))?.[1];
-}
+const stillsBySlug = new Map(
+	Object.entries(
+		import.meta.glob<Picture>('../assets/projects/*.webp', {
+			eager: true,
+			query: { enhanced: true, w: '480;800;1200' },
+			import: 'default'
+		})
+	).map(([path, picture]) => [STILL_PATH.exec(path)?.groups?.slug, picture])
+);
 
 const exhibitEntries: readonly ExhibitEntry[] = [
 	{
@@ -111,7 +81,7 @@ const exhibitEntries: readonly ExhibitEntry[] = [
 ];
 
 export const exhibits: readonly Exhibit[] = exhibitEntries.map(({ stillAlt, ...exhibit }) => {
-	const picture = findStill(exhibit.slug);
+	const picture = stillsBySlug.get(exhibit.slug);
 	return picture ? { ...exhibit, still: { picture, alt: stillAlt } } : exhibit;
 });
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Exhibit } from '$lib/data/projects';
+	import type { Exhibit } from '$lib/types/content';
 	import { reveal } from '$lib/motion/reveal';
 	import { sound } from '$lib/sound/sound.svelte';
 	import ExhibitMedia from './ExhibitMedia.svelte';

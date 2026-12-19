@@ -1,31 +1,4 @@
-import type { Asset } from '$app/types';
-
-export interface SocialLink {
-	label: string;
-	handle: string;
-	href: string;
-}
-
-export interface Headline {
-	lead: string;
-	rest: string;
-	marked: string;
-}
-
-export interface Profile {
-	name: { first: string; last: string };
-	displayName: string;
-	role: string;
-	headline: Headline;
-	introduction: string;
-	workedWith: readonly string[];
-	location: string;
-	availability: string;
-	status: string;
-	email: string;
-	cv: { file: Asset; label: string };
-	socials: readonly SocialLink[];
-}
+import type { Profile } from '$lib/types/content';
 
 export const profile: Profile = {
 	name: { first: 'Alao', last: 'Oluwaseyin' },

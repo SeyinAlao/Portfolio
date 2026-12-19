@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Exhibit } from '$lib/data/projects';
+	import type { Exhibit } from '$lib/types/content';
 
 	interface Props {
 		exhibit: Exhibit;
