@@ -210,7 +210,7 @@
 			View source <span aria-hidden="true">↗</span>
 		</a>
 
-		<p class="hint">Shift + right-click for the browser's menu</p>
+		<p class="hint">Hold Shift for the usual menu</p>
 	</div>
 {/if}
 
