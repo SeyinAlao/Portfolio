@@ -2,9 +2,10 @@
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
+	import CvLink from './CvLink.svelte';
 	import LocalTime from './LocalTime.svelte';
 	import Monogram from './Monogram.svelte';
-	import SocialIcon from './SocialIcon.svelte';
+	import SocialLinks from './SocialLinks.svelte';
 	import SoundToggle from './SoundToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 </script>
@@ -32,20 +33,10 @@
 
 	<div class="desk">
 		<a class="email" href="mailto:{profile.email}">{profile.email}</a>
-		<ul class="socials">
-			{#each profile.socials as social (social.network)}
-				<li>
-					<a
-						href={social.href}
-						target="_blank"
-						rel="external noopener noreferrer"
-						aria-label="{social.label} (opens in a new tab)"
-					>
-						<SocialIcon network={social.network} />
-					</a>
-				</li>
-			{/each}
-		</ul>
+		<div class="links">
+			<SocialLinks />
+			<CvLink />
+		</div>
 		<LocalTime />
 	</div>
 </header>
@@ -110,20 +101,14 @@
 		transition: color 200ms ease;
 	}
 
-	.socials {
+	.links {
 		display: flex;
-		gap: 1rem;
-	}
-
-	.socials a {
-		display: block;
-		color: var(--ink-3);
-		transition: color 200ms ease;
+		align-items: center;
+		gap: 1.25rem;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		nav a:hover,
-		.socials a:hover {
+		nav a:hover {
 			color: var(--ink);
 		}
 

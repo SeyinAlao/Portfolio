@@ -2,8 +2,10 @@
 	import { profile } from '$lib/data/profile';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
+	import CvLink from './CvLink.svelte';
 	import LocalTime from './LocalTime.svelte';
 	import Monogram from './Monogram.svelte';
+	import SocialLinks from './SocialLinks.svelte';
 	import SoundToggle from './SoundToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 
@@ -80,6 +82,10 @@
 
 		<div class="sheet-footer">
 			<a class="email" href="mailto:{profile.email}">{profile.email}</a>
+			<div class="links">
+				<SocialLinks />
+				<CvLink />
+			</div>
 			<LocalTime />
 			<div class="switches">
 				<SoundToggle />
@@ -267,6 +273,12 @@
 		gap: 1rem;
 		padding-top: 1.5rem;
 		border-top: 1px solid var(--line);
+	}
+
+	.links {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
 	}
 
 	.switches {
