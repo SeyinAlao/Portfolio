@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Exhibit } from '$lib/data/projects';
+	import type { Exhibit } from '$lib/types/content';
 
 	interface Props {
 		exhibit: Exhibit;
@@ -23,14 +23,16 @@
 		{#if exhibit.links.live}
 			<li>
 				<a href={exhibit.links.live} target="_blank" rel="external noopener noreferrer">
-					Visit<span aria-hidden="true"> ↗</span>
+					Visit<span class="sr-only"> {exhibit.title}</span><span aria-hidden="true"> ↗</span>
 				</a>
 			</li>
 		{/if}
 		{#if exhibit.links.source}
 			<li>
 				<a href={exhibit.links.source} target="_blank" rel="external noopener noreferrer">
-					Source<span aria-hidden="true"> ↗</span>
+					Source<span class="sr-only"> code for {exhibit.title}</span><span aria-hidden="true">
+						↗</span
+					>
 				</a>
 			</li>
 		{/if}

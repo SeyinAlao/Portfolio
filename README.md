@@ -10,9 +10,9 @@ A single-page portfolio presented as a quiet gallery visit: a fixed rail with th
 - **Tailwind CSS 4** for layout utilities, with component-scoped CSS for the bespoke pieces
 - **No animation library:** motion is CSS transitions, `@starting-style`, IntersectionObserver and the View Transitions API
 - **Geist** for all text and **JetBrains Mono** for labels, self-hosted through Fontsource
-- **Web Audio API** for the opt-in ambient track and the synthesised shutter click
+- **Vitest** for unit tests of the pure logic and a content check that guards the data files
 
-There is no global store library; shared client state (the sound toggle) is a small rune-based class in `src/lib/sound/`.
+There is no global store library. Shared client state (the theme, the active section, the hero's picture lights) lives in small rune-based classes next to the code that uses them, and media queries are read through Svelte's reactive `MediaQuery` rather than hand-written listeners.
 
 ## Getting started
 
@@ -23,18 +23,19 @@ npm run build     # production build
 npm run preview   # serve the build
 npm run check     # svelte-check and TypeScript
 npm run lint      # Prettier and ESLint
+npm test          # Vitest unit and content tests
 ```
 
 ## Updating content
 
-- **Copy:** typed modules in `src/lib/data/` (`profile.ts`, `projects.ts`, `experience.ts`, `about.ts`).
+- **Copy:** typed modules in `src/lib/data/` (`profile.ts`, `projects.ts`, `experience.ts`, `about.ts`). Their shapes live in `src/lib/types/content.ts`, so a new project, role, article or study is a data entry, not new markup. `npm test` checks the data for duplicate keys, out-of-order roles and articles, bad dates and hero frames without a still.
 - **Writing:** add an entry to `src/lib/data/writing.ts` (title, date, topic, outlet, link). The list sorts itself newest first. Mark an entry `draft: true` to keep it off the site, and edit `writingInProgress` to change the "on the desk next" line.
 - **Project loops:** export a short muted MP4 to `static/loops/<slug>.mp4` and set `loop: '/loops/<slug>.mp4'` on the exhibit in `projects.ts`. It plays only while in view and never with reduced motion; the screenshot is its poster.
 - **Currently placard:** edit `src/lib/data/currently.ts` (what you are building, reading and listening to) and bump its `updated` month.
 - **CV:** replace `static/seyin-alao-cv.pdf`. The download link reads its path from `profile.cv` in `src/lib/data/profile.ts`.
 - **Project screenshots:** add `src/lib/assets/projects/<slug>.webp` (1200×900, 4:3). It is picked up by slug and resized at build time into AVIF and WebP variants; projects without one show a placeholder.
-- **Ambient track:** add `static/audio/ambient.mp3`. The "Now playing" chip only renders when the file exists at build time.
-- **Domain:** `SITE_URL` in `src/lib/config/site.ts` drives the canonical and Open Graph URLs.
+- **Domain:** `SITE_URL` in `src/lib/config/site.ts` drives the canonical URL, the Open Graph tags, the JSON-LD person record and `/sitemap.xml`.
+- **Link preview:** replace `static/og.jpg` (1200×630). Its alt text and size are in `site.ogImage`.
 
 ## Contact form
 
@@ -66,4 +67,3 @@ Without them the endpoint answers `503` and the form shows a mailto fallback.
 - With `prefers-reduced-motion`, every entrance, stroke and theme reveal is skipped and the content is shown as it ends up.
 - The gallery map is a `role="menu"` with arrow-key, Home, End and Escape handling, and it also opens from the keyboard's context-menu key.
 - Experience rows are native `<details>` elements, so they open with Enter or Space without any script.
-- The sound chip is a native toggle button with `aria-pressed`, off by default, and never plays without a user gesture.

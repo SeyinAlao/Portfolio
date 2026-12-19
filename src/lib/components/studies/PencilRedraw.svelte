@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { PENCIL_STROKE } from '$lib/components/ui/pencil-stroke';
+
 	let take = $state(0);
 </script>
 
@@ -8,7 +10,7 @@
 		gallery
 		{#key take}
 			<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
-				<path d="M3 6.5C25 4 55 3.6 96 5C70 6.4 40 8 14 9.6" pathLength="1" />
+				<path d={PENCIL_STROKE} pathLength="1" />
 			</svg>
 		{/key}
 	</span>

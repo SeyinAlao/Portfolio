@@ -1,16 +1,4 @@
-export interface YearMonth {
-	year: number;
-	month: number;
-}
-
-export interface Role {
-	organisation: string;
-	title: string;
-	start: YearMonth;
-	end?: YearMonth;
-	location: string;
-	highlights: readonly string[];
-}
+import type { Role } from '$lib/types/content';
 
 export const experience: readonly Role[] = [
 	{

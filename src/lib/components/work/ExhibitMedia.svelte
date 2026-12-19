@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Exhibit } from '$lib/data/projects';
+	import type { Exhibit } from '$lib/types/content';
 	import { playInView } from '$lib/motion/play-in-view';
 
 	let { exhibit }: { exhibit: Exhibit } = $props();

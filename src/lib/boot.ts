@@ -1,9 +1,11 @@
-import { MEDIA } from '$lib/motion/tokens';
 import { DARK_CLASS, THEME_STORAGE_KEY } from '$lib/theme/theme';
-import { MOTION_CLASS } from '$lib/utils/browser';
+import { MEDIA } from '$lib/utils/media';
+
+export const MOTION_CLASS = 'motion';
 
 const json = JSON.stringify;
 
+/** Runs inline before first paint, so the theme and motion classes never flash or shift layout. */
 export const bootScript = `(() => {
 	const root = document.documentElement;
 	try {

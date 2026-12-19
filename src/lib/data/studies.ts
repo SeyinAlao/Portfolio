@@ -1,11 +1,4 @@
-import type { Component } from 'svelte';
-
-export interface Study {
-	id: string;
-	title: string;
-	note: string;
-	load: () => Promise<{ default: Component }>;
-}
+import type { Study } from '$lib/types/content';
 
 export const studies: readonly Study[] = [
 	{

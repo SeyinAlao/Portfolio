@@ -14,7 +14,7 @@
 		<ul>
 			{#each sectionLinks as link (link.id)}
 				<li>
-					<a href="#{link.id}" aria-current={activeSection.id === link.id ? 'location' : undefined}>
+					<a href="#{link.id}" aria-current={activeSection.ariaCurrent(link.id)}>
 						{link.label}
 					</a>
 				</li>

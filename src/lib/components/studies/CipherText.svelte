@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { prefersReducedMotion } from '$lib/utils/browser';
+	import { prefersReducedMotion } from 'svelte/motion';
 
 	const PLAIN = 'see you at 3';
 	const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789+/=';
@@ -16,7 +16,7 @@
 		encrypted = !encrypted;
 		const target = encrypted ? cipherFor(PLAIN) : PLAIN;
 		cancelAnimationFrame(frame);
-		if (prefersReducedMotion()) {
+		if (prefersReducedMotion.current) {
 			shown = target;
 			return;
 		}

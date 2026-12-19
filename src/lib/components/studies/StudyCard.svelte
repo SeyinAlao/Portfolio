@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import type { Study } from '$lib/data/studies';
+	import type { Study } from '$lib/types/content';
 
 	let { study }: { study: Study } = $props();
 

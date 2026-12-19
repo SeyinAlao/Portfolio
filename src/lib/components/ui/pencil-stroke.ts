@@ -1,0 +1,1 @@
+export const PENCIL_STROKE = 'M3 6.5C25 4 55 3.6 96 5C70 6.4 40 8 14 9.6';

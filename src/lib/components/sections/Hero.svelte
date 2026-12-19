@@ -2,6 +2,7 @@
 	import { asset } from '$app/paths';
 	import HeroBackdrop from '$lib/components/hero/HeroBackdrop.svelte';
 	import HeroFrameLinks from '$lib/components/hero/HeroFrameLinks.svelte';
+	import { tokenizeHeadline } from '$lib/components/hero/headline';
 	import GreasePencil from '$lib/components/ui/GreasePencil.svelte';
 	import { HERO_LOOP_ENABLED } from '$lib/config/site';
 	import { profile } from '$lib/data/profile';
@@ -10,37 +11,11 @@
 	const WORD_DURATION_MS = 600;
 	const REST_OFFSET_MS = 120;
 
-	const { lead, rest, marked } = profile.headline;
-	const leadWordCount = lead.split(' ').length;
-
-	type Token =
-		| { kind: 'space'; text: string }
-		| {
-				kind: 'word';
-				text: string;
-				trailing: string;
-				marked: boolean;
-				tone: 'lead' | 'rest';
-				delay: number;
-		  };
-
-	let wordIndex = 0;
-	const tokens: Token[] = `${lead} ${rest}`.split(/(\s+)/).map((text) => {
-		if (/^\s+$/.test(text)) return { kind: 'space', text };
-		const index = wordIndex++;
-		const tone = index < leadWordCount ? 'lead' : 'rest';
-		const isMarked = tone === 'rest' && text.startsWith(marked);
-		return {
-			kind: 'word',
-			text: isMarked ? marked : text,
-			trailing: isMarked ? text.slice(marked.length) : '',
-			marked: isMarked,
-			tone,
-			delay: index * WORD_STEP_MS + (tone === 'rest' ? REST_OFFSET_MS : 0)
-		};
+	const { tokens, wordCount } = tokenizeHeadline(profile.headline, {
+		wordStepMs: WORD_STEP_MS,
+		restOffsetMs: REST_OFFSET_MS
 	});
-
-	const settledMs = wordIndex * WORD_STEP_MS + REST_OFFSET_MS + WORD_DURATION_MS;
+	const settledMs = wordCount * WORD_STEP_MS + REST_OFFSET_MS + WORD_DURATION_MS;
 </script>
 
 <section

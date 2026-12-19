@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { theme } from '$lib/theme/theme.svelte';
-
-	let { class: className = '' }: { class?: string } = $props();
 </script>
 
 <button
@@ -9,7 +7,7 @@
 	aria-pressed={theme.current === 'dark'}
 	onclick={(event) => theme.toggle(event.currentTarget)}
 	{@attach () => theme.sync()}
-	class="theme-toggle {className}"
+	class="theme-toggle"
 >
 	<svg viewBox="0 0 16 16" aria-hidden="true">
 		<circle cx="8" cy="8" r="6.25" />

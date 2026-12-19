@@ -1,7 +1,6 @@
 <script lang="ts">
-	import type { Exhibit } from '$lib/data/projects';
+	import type { Exhibit } from '$lib/types/content';
 	import { reveal } from '$lib/motion/reveal';
-	import { sound } from '$lib/sound/sound.svelte';
 	import ExhibitMedia from './ExhibitMedia.svelte';
 	import WallLabel from './WallLabel.svelte';
 
@@ -34,7 +33,6 @@
 				rel="external noopener noreferrer"
 				tabindex="-1"
 				data-cursor="Open {exhibit.title}"
-				onclick={() => sound.shutter()}
 			>
 				<ExhibitMedia {exhibit} />
 			</a>

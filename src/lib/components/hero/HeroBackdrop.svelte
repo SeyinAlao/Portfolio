@@ -1,30 +1,30 @@
 <script lang="ts">
+	import { MediaQuery } from 'svelte/reactivity';
+	import { browser } from '$app/environment';
 	import { asset } from '$app/paths';
 	import poster from '$lib/assets/hero/gallery-room.jpg?enhanced';
 	import { playInView } from '$lib/motion/play-in-view';
 	import HeroArt from './HeroArt.svelte';
-	import { fixtures, pictureLights } from './picture-lights.svelte';
+	import { hung } from './fixtures';
+	import { pictureLights } from './picture-lights.svelte';
 
-	const LOOP_MEDIA = '(min-width: 48rem) and (prefers-reduced-motion: no-preference)';
+	interface NetworkInformation {
+		saveData?: boolean;
+	}
 
-	type NetworkInformation = { saveData?: boolean };
+	const loopMedia = new MediaQuery(
+		'(min-width: 48rem) and (prefers-reduced-motion: no-preference)',
+		false
+	);
+	const saveData =
+		browser &&
+		(navigator as Navigator & { connection?: NetworkInformation }).connection?.saveData === true;
+	const loopAllowed = $derived(loopMedia.current && !saveData);
 
-	let loopAllowed = $state(false);
 	let playing = $state(false);
-
-	const decideLoop = () => {
-		const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-		if (connection?.saveData) return;
-
-		const media = matchMedia(LOOP_MEDIA);
-		const sync = () => (loopAllowed = media.matches);
-		sync();
-		media.addEventListener('change', sync);
-		return () => media.removeEventListener('change', sync);
-	};
 </script>
 
-<div class="backdrop hero-viewport" aria-hidden="true" {@attach decideLoop}>
+<div class="backdrop hero-viewport" aria-hidden="true">
 	<div class="hero-stage">
 		<enhanced:img class="frame" src={poster} alt="" sizes="100vw" fetchpriority="high" />
 
@@ -48,7 +48,7 @@
 		<HeroArt />
 
 		{#if pictureLights.enabled}
-			{#each Object.keys(fixtures) as slug (slug)}
+			{#each hung as { exhibit: { slug } } (slug)}
 				<img
 					class="frame light"
 					src={asset(`/hero/light-${slug}.webp`)}

@@ -1,17 +1,15 @@
 <script lang="ts">
-	import { exhibits } from '$lib/data/projects';
-	import { fixtures, pictureLights, placeArt } from './picture-lights.svelte';
+	import { artStyle, hung } from './fixtures';
+	import { pictureLights } from './picture-lights.svelte';
 
 	let { lit = false }: { lit?: boolean } = $props();
 
-	const hung = exhibits.flatMap(({ slug, still }) =>
-		still && slug in fixtures
-			? [{ slug, picture: still.picture, style: placeArt(fixtures[slug].art) }]
-			: []
+	const pictures = hung.flatMap(({ exhibit: { slug, still }, fixture }) =>
+		still ? [{ slug, picture: still.picture, style: artStyle(fixture.art) }] : []
 	);
 </script>
 
-{#each hung as { slug, picture, style } (slug)}
+{#each pictures as { slug, picture, style } (slug)}
 	<div class="art" class:lit {style} style:opacity={lit ? pictureLights.level(slug) : undefined}>
 		<enhanced:img src={picture} alt="" sizes="30vw" decoding="async" />
 	</div>

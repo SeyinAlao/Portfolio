@@ -52,7 +52,7 @@
 					<li style="--index: {index}">
 						<a
 							href="#{link.id}"
-							aria-current={activeSection.id === link.id ? 'location' : undefined}
+							aria-current={activeSection.ariaCurrent(link.id)}
 							onclick={() => sheet.close()}
 						>
 							{link.label}

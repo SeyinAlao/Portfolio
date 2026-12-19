@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ArchiveEntry } from '$lib/data/projects';
+	import type { ArchiveEntry } from '$lib/types/content';
 
 	let { entries }: { entries: readonly ArchiveEntry[] } = $props();
 </script>

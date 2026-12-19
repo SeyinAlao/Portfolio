@@ -1,14 +1,14 @@
 <script lang="ts">
+	import type { Attachment } from 'svelte/attachments';
 	import { asset } from '$app/paths';
 	import { SOURCE_URL } from '$lib/config/site';
 	import { profile } from '$lib/data/profile';
-	import { MEDIA } from '$lib/motion/tokens';
+	import { MEDIA } from '$lib/utils/media';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
 	import type { ThemePreference } from '$lib/theme/theme';
 	import { theme } from '$lib/theme/theme.svelte';
 	import { copyText } from '$lib/utils/clipboard';
-	import type { Attachment } from 'svelte/attachments';
 
 	interface Point {
 		x: number;
@@ -70,6 +70,9 @@
 		menu.style.transformOrigin = `${flipY ? 'bottom' : 'top'} ${flipX ? 'right' : 'left'}`;
 		items(menu)[0]?.focus();
 	};
+
+	const focusOnHover = (event: PointerEvent & { currentTarget: HTMLElement }) =>
+		event.currentTarget.focus();
 
 	function items(menu: HTMLElement): HTMLElement[] {
 		return [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]')];
@@ -141,7 +144,7 @@
 				class="item"
 				href="#top"
 				onclick={() => close()}
-				onpointermove={(event) => event.currentTarget.focus()}
+				onpointermove={focusOnHover}
 			>
 				Entrance
 				{#if activeSection.id === null}<span class="here">Here</span>{/if}
@@ -152,7 +155,7 @@
 					class="item"
 					href="#{link.id}"
 					onclick={() => close()}
-					onpointermove={(event) => event.currentTarget.focus()}
+					onpointermove={focusOnHover}
 				>
 					{link.label}
 					{#if activeSection.id === link.id}<span class="here">Here</span>{/if}
@@ -170,7 +173,7 @@
 					class="theme"
 					aria-checked={theme.preference === option.value}
 					onclick={(event) => theme.set(option.value, event.currentTarget)}
-					onpointermove={(event) => event.currentTarget.focus()}
+					onpointermove={focusOnHover}
 				>
 					{option.label}
 				</button>
@@ -184,7 +187,7 @@
 			role="menuitem"
 			class="item"
 			onclick={copyEmail}
-			onpointermove={(event) => event.currentTarget.focus()}
+			onpointermove={focusOnHover}
 		>
 			{emailCopied ? 'Email copied' : 'Copy email'}
 		</button>
@@ -194,7 +197,7 @@
 			href={asset(profile.cv.file)}
 			download
 			onclick={() => close()}
-			onpointermove={(event) => event.currentTarget.focus()}
+			onpointermove={focusOnHover}
 		>
 			Download CV
 		</a>
@@ -205,7 +208,7 @@
 			target="_blank"
 			rel="external noopener noreferrer"
 			onclick={() => close()}
-			onpointermove={(event) => event.currentTarget.focus()}
+			onpointermove={focusOnHover}
 		>
 			View source <span aria-hidden="true">↗</span>
 		</a>

@@ -1,4 +1,4 @@
-import type { YearMonth } from '$lib/data/experience';
+import type { YearMonth } from '$lib/types/content';
 
 const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
 

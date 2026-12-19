@@ -4,7 +4,6 @@
 	import jetBrainsMono400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 	import favicon from '$lib/assets/favicon.svg';
 	import Grain from '$lib/components/layout/Grain.svelte';
-	import NowPlaying from '$lib/components/layout/NowPlaying.svelte';
 	import PageMenu from '$lib/components/layout/PageMenu.svelte';
 	import Rail from '$lib/components/layout/Rail.svelte';
 	import TopBar from '$lib/components/layout/TopBar.svelte';
@@ -12,7 +11,7 @@
 	import { sectionLinks } from '$lib/navigation/sections';
 	import type { LayoutProps } from './$types';
 
-	let { children, data }: LayoutProps = $props();
+	let { children }: LayoutProps = $props();
 
 	const preloadedFonts = [geist, jetBrainsMono400];
 	const trackSections = activeSection.track(sectionLinks.map((link) => link.id));
@@ -35,10 +34,6 @@
 <main {@attach trackSections}>
 	{@render children()}
 </main>
-
-{#if data.ambientTrack}
-	<NowPlaying source={data.ambientTrack} />
-{/if}
 
 <style>
 	main {
