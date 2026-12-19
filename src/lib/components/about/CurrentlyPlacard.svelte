@@ -58,7 +58,7 @@
 
 	.updated,
 	.label {
-		color: var(--soft);
+		color: var(--ink-3);
 	}
 
 	.entries {

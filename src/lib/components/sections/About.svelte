@@ -8,7 +8,7 @@
 <section
 	id="about"
 	aria-labelledby="about-heading"
-	class="relative z-10 border-t border-(--line) bg-(--bg) py-32 render-when-near"
+	class="relative z-10 border-t border-(--line) bg-(--bg) py-32"
 >
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
 		<SectionHeading id="about-heading" label="About // System & Soul" />
@@ -16,10 +16,10 @@
 		<div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="flex flex-col gap-16 pt-2 lg:col-span-4">
 				<div class="border-l-[3px] border-green pl-5">
-					<span class="mb-2 block font-mono text-[9px] tracking-[0.3em] text-soft uppercase">
+					<span class="mb-2 block font-mono text-[9px] tracking-[0.3em] text-ink-3 uppercase">
 						Operating From
 					</span>
-					<span class="font-space text-2xl font-medium tracking-tight text-ink uppercase">
+					<span class="font-sans text-2xl font-medium tracking-tight text-ink uppercase">
 						Lagos, NG
 					</span>
 				</div>
@@ -30,14 +30,14 @@
 			<div class="space-y-12 lg:col-span-8">
 				<div class="max-w-2xl">
 					<p
-						class="mb-8 font-space text-3xl leading-tight font-bold tracking-tighter uppercase md:text-5xl"
+						class="mb-8 font-sans text-3xl leading-tight font-bold tracking-tighter uppercase md:text-5xl"
 					>
 						Engineering products <br />
 						<span class="font-normal text-green italic">people actually want</span> <br />
 						to use.
 					</p>
 
-					<div class="space-y-6 font-sans text-sm leading-[1.8] text-ink-muted md:text-base">
+					<div class="space-y-6 font-sans text-sm leading-[1.8] text-ink-2 md:text-base">
 						{#each about.paragraphs as paragraph, i (i)}
 							<p>
 								{#each paragraph as segment, j (j)}

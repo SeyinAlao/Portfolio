@@ -88,7 +88,7 @@
 		content: '';
 		position: absolute;
 		inset: -0.45rem;
-		border: 2px solid var(--rec);
+		border: 2px solid var(--pencil);
 		border-radius: 1.2rem 0.8rem 1.4rem 0.9rem / 0.9rem 1.3rem 0.8rem 1.1rem;
 		rotate: -0.5deg;
 		pointer-events: none;
@@ -108,12 +108,12 @@
 		width: 0.45rem;
 		aspect-ratio: 1;
 		border-radius: 50%;
-		background-color: var(--rec);
+		background-color: var(--pencil);
 	}
 
 	.title {
 		margin-top: 0.9rem;
-		font-family: var(--font-space);
+		font-family: var(--font-sans);
 		font-size: clamp(1.125rem, 2.4vw, 1.5rem);
 		font-weight: 700;
 		line-height: 1.15;

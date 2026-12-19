@@ -183,7 +183,7 @@
 		max-width: 32rem;
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: var(--ink-muted);
+		color: var(--ink-2);
 	}
 
 	.status a {

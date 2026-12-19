@@ -12,9 +12,10 @@ export interface CapabilityRule {
 }
 
 export const CAPABLE_CLASS = 'capable';
+export const MOTION_CLASS = 'motion';
 
 export const CAPABLE_DEVICE: CapabilityRule = {
-	media: MEDIA.heroScene,
+	media: MEDIA.capable,
 	reducedMotion: MEDIA.reducedMotion,
 	minDeviceMemoryGb: 4
 };
@@ -44,7 +45,7 @@ export function capabilityProbeSource(): string {
 	return `(${isCapableDevice.toString()})(${rule}) && (${supportsPerformantWebGL.toString()})()`;
 }
 
-export function canRenderHeroScene(): boolean {
+export function isCapableSession(): boolean {
 	return document.documentElement.classList.contains(CAPABLE_CLASS);
 }
 

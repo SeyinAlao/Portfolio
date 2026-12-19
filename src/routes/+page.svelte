@@ -5,14 +5,14 @@
 	import Experience from '$lib/components/sections/Experience.svelte';
 	import Hero from '$lib/components/sections/Hero.svelte';
 	import Projects from '$lib/components/sections/Projects.svelte';
+	import ProofStrip from '$lib/components/sections/ProofStrip.svelte';
 </script>
 
 <Seo />
 
-<div class="min-h-screen bg-(--bg) selection:bg-green selection:text-ink">
-	<Hero />
-	<Projects />
-	<About />
-	<Experience />
-	<Contact />
-</div>
+<Hero />
+<ProofStrip />
+<Projects />
+<About />
+<Experience />
+<Contact />

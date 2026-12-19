@@ -1,11 +1,11 @@
 import type { Attachment } from 'svelte/attachments';
-import { canRenderHeroScene } from '$lib/utils/browser';
+import { isCapableSession } from '$lib/utils/browser';
 
 export function onCapableDevice<T extends Element>(
 	load: () => Promise<Attachment<T>>
 ): Attachment<T> {
 	return (node) => {
-		if (!canRenderHeroScene()) return;
+		if (!isCapableSession()) return;
 
 		let disposed = false;
 		let detach: ReturnType<Attachment<T>>;

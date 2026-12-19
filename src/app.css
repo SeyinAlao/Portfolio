@@ -1,40 +1,43 @@
 @import 'tailwindcss';
 
-@import '@fontsource/space-mono/latin-400.css';
-@import '@fontsource/space-mono/latin-400-italic.css';
-@import '@fontsource/space-mono/latin-700.css';
-@import '@fontsource/open-sans/latin-400.css';
-@import '@fontsource/open-sans/latin-400-italic.css';
+@import '@fontsource-variable/geist';
 @import '@fontsource/jetbrains-mono/latin-400.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant capable (&:where(html.capable *));
 
 @theme {
-	--font-sans: 'Open Sans', sans-serif;
-	--font-mono: 'JetBrains Mono', monospace;
-	--font-space: 'Space Mono', monospace;
+	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
 	--color-bg: var(--bg);
+	--color-surface: var(--surface);
 	--color-ink: var(--ink);
-	--color-ink-muted: var(--ink-muted);
-	--color-soft: var(--soft);
+	--color-ink-2: var(--ink-2);
+	--color-ink-3: var(--ink-3);
+	--color-ink-4: var(--ink-4);
 	--color-green: var(--green);
+	--color-pencil: var(--pencil);
 	--color-paper: var(--paper);
 
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-	--ease-soft: cubic-bezier(0.45, 0, 0.55, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root {
-	--bg: #f5f1e9;
+	--rail-width: 15rem;
+	--header-height: 4rem;
+
+	--bg: #f4f0e9;
+	--surface: #ebe5da;
 	--ink: #1a1a1a;
-	--ink-muted: #5f5f5f;
-	--soft: #756449;
+	--ink-2: #5e5a53;
+	--ink-3: #6b665e;
+	--ink-4: #857e73;
 	--green: #2e4b3c;
+	--pencil: #c0392b;
 	--accent: #8a6a3a;
-	--line: rgba(0, 0, 0, 0.08);
+	--line: #ddd6ca;
 	--paper: #fbf8f2;
 	--terminal-accent: #a3d9b1;
 	--wall: #ece5d9;
@@ -42,24 +45,26 @@
 	--spotlight: rgb(255 249 236 / 0.95);
 	--frame: #1b1714;
 	--film-strip: #171411;
-	--film-text: #f1e9db;
 	--brass: #c9a24a;
-	--rec: #c8452c;
 	--error: #a3321f;
 	--duration-press: 120ms;
 	--duration-fast: 200ms;
 	--duration-slow: 600ms;
-	--duration-entrance: 800ms;
 	--noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 html.dark {
-	--bg: #0c0c0c;
-	--ink: #f5f1e9;
-	--ink-muted: #999999;
-	--line: rgba(255, 255, 255, 0.1);
-	--soft: #8c8c8c;
+	color-scheme: dark;
+	--bg: #12110f;
+	--surface: #1c1a17;
+	--ink: #f4f0e9;
+	--ink-2: #b5afa5;
+	--ink-3: #a39d93;
+	--ink-4: #8a847a;
+	--line: #2c2925;
 	--green: #a3d9b1;
+	--pencil: #e0563f;
+	--paper: #1c1a17;
 	--accent: #d4af37;
 	--wall: #100e0c;
 	--wire: rgb(245 241 233 / 0.25);
@@ -82,35 +87,58 @@ html.dark {
 
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: var(--header-height);
 }
 
-@utility render-when-near {
-	content-visibility: auto;
-	contain-intrinsic-size: auto 1200px;
+@media (min-width: 64rem) {
+	:root {
+		--header-height: 0rem;
+	}
 }
 
 @layer base {
 	body {
 		background-color: var(--bg);
 		color: var(--ink);
-		@apply font-sans antialiased transition-colors duration-500;
+		@apply font-sans antialiased;
+	}
+
+	::selection {
+		background-color: var(--green);
+		color: var(--bg);
 	}
 }
 
-@keyframes up {
-	from {
-		opacity: 0;
-		transform: translate3d(0, 30px, 0);
-	}
-	to {
-		opacity: 1;
-		transform: translate3d(0, 0, 0);
+@utility page-column {
+	width: min(100% - 3rem, 40rem);
+	margin-inline: 1.5rem auto;
+
+	@media (min-width: 64rem) {
+		margin-left: 4.5rem;
 	}
 }
 
-html.intro .intro-entrance {
-	animation: up var(--duration-entrance) var(--ease-out) both;
-	animation-delay: calc(var(--intro-hold) + var(--delay, 0s));
+html.motion [data-reveal] {
+	opacity: 0;
+	translate: 0 8px;
+	filter: blur(4px);
+	transition:
+		opacity 500ms var(--ease-out),
+		translate 500ms var(--ease-out),
+		filter 500ms var(--ease-out);
+	transition-delay: calc(var(--reveal-index, 0) * 60ms);
+}
+
+html.motion [data-reveal].is-revealed {
+	opacity: 1;
+	translate: 0 0;
+	filter: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {

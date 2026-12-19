@@ -71,7 +71,7 @@
 		font-size: 0.625rem;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
-		color: var(--soft);
+		color: var(--ink-3);
 	}
 
 	.catalogue {
@@ -79,7 +79,7 @@
 	}
 
 	.title {
-		font-family: var(--font-space);
+		font-family: var(--font-sans);
 		font-size: 1.375rem;
 		font-weight: 700;
 		line-height: 1.1;
@@ -95,7 +95,7 @@
 		margin-top: 1rem;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ink-muted);
+		color: var(--ink-2);
 	}
 
 	.description {
@@ -121,7 +121,7 @@
 		gap: 0.5rem;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ink-muted);
+		color: var(--ink-2);
 	}
 
 	.notes li {

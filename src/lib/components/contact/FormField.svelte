@@ -81,7 +81,7 @@
 		font-size: 0.625rem;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
-		color: var(--soft);
+		color: var(--ink-3);
 	}
 
 	.label {

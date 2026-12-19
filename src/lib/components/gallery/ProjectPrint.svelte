@@ -104,7 +104,7 @@
 		display: grid;
 		place-items: center;
 		background-color: #e9e3d7;
-		font-family: var(--font-space);
+		font-family: var(--font-sans);
 		font-weight: 700;
 		text-transform: uppercase;
 		color: rgb(26 26 26 / 0.7);

@@ -73,11 +73,11 @@
 
 	.meta,
 	.label {
-		color: var(--soft);
+		color: var(--ink-3);
 	}
 
 	.title {
-		font-family: var(--font-space);
+		font-family: var(--font-sans);
 		font-size: 0.9375rem;
 		font-weight: 700;
 		letter-spacing: -0.01em;
@@ -99,6 +99,6 @@
 	.medium {
 		margin-top: auto;
 		font-size: 0.75rem;
-		color: var(--ink-muted);
+		color: var(--ink-2);
 	}
 </style>

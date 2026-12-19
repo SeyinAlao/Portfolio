@@ -1,79 +1,158 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import { profile } from '$lib/data/profile';
-	import { featuredProjects } from '$lib/data/projects';
-	import { revealHeading, revealTagline } from '$lib/motion/hero-reveal';
-	import { ENTRANCE, seconds } from '$lib/motion/tokens';
-	import PolaroidStack from '$lib/components/hero/PolaroidStack.svelte';
+	import GreasePencil from '$lib/components/ui/GreasePencil.svelte';
+
+	const WORD_STEP_MS = 35;
+	const WORD_DURATION_MS = 600;
+	const REST_OFFSET_MS = 120;
+
+	const { lead, rest, marked } = profile.headline;
+	const leadWordCount = lead.split(' ').length;
+
+	type Token =
+		| { kind: 'space'; text: string }
+		| {
+				kind: 'word';
+				text: string;
+				trailing: string;
+				marked: boolean;
+				tone: 'lead' | 'rest';
+				delay: number;
+		  };
+
+	let wordIndex = 0;
+	const tokens: Token[] = `${lead} ${rest}`.split(/(\s+)/).map((text) => {
+		if (/^\s+$/.test(text)) return { kind: 'space', text };
+		const index = wordIndex++;
+		const tone = index < leadWordCount ? 'lead' : 'rest';
+		const isMarked = tone === 'rest' && text.startsWith(marked);
+		return {
+			kind: 'word',
+			text: isMarked ? marked : text,
+			trailing: isMarked ? text.slice(marked.length) : '',
+			marked: isMarked,
+			tone,
+			delay: index * WORD_STEP_MS + (tone === 'rest' ? REST_OFFSET_MS : 0)
+		};
+	});
+
+	const settledMs = wordIndex * WORD_STEP_MS + REST_OFFSET_MS + WORD_DURATION_MS;
 </script>
 
-<section class="relative flex min-h-[90dvh] flex-col justify-center px-6 pt-20 md:px-[52px]">
-	<div class="flex flex-col gap-12">
-		<div
-			class="intro-entrance flex items-center justify-between"
-			style="--delay: {seconds(ENTRANCE.meta)}"
-		>
-			<div class="flex items-center gap-4">
-				<div class="h-px w-8 bg-(--line)" aria-hidden="true"></div>
-				<p class="font-mono text-[10px] tracking-[0.2em] text-soft uppercase">{profile.role}</p>
-			</div>
-			<ul class="flex gap-6">
-				{#each profile.socials as link (link.label)}
-					<li>
-						<a
-							href={link.href}
-							target="_blank"
-							rel="external noopener noreferrer"
-							class="font-mono text-[9px] uppercase transition-colors hover:text-green"
-						>
-							{link.label}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
+<section id="top" class="hero page-column" style="--word-duration: {WORD_DURATION_MS}ms">
+	<p class="eyebrow enter">I'm {profile.displayName}</p>
 
-		<div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-			<div class="py-6 md:py-10">
-				<h1
-					{@attach revealHeading}
-					class="font-space text-[clamp(44px,12vw,110px)] leading-[0.85] font-bold tracking-[-0.02em] text-ink uppercase md:text-[clamp(48px,6.4vw,104px)]"
-				>
-					{profile.name.first}<br />
-					<span class="font-normal text-green italic">{profile.name.last}.</span>
-				</h1>
-				<p
-					{@attach revealTagline}
-					class="mt-8 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.2em] text-soft uppercase"
-				>
-					{profile.tagline}
-				</p>
-			</div>
+	<h1>
+		{#each tokens as token, index (index)}{#if token.kind === 'space'}{token.text}{:else}<span
+					class="word enter {token.tone}"
+					style="--delay: {token.delay}ms"
+					>{#if token.marked}<GreasePencil delayMs={settledMs}>{token.text}</GreasePencil
+						>{token.trailing}{:else}{token.text}{/if}</span
+				>{/if}{/each}
+	</h1>
 
-			<PolaroidStack
-				projects={featuredProjects}
-				class="intro-entrance aspect-[4/3] w-full md:aspect-[5/4]"
-				style="--delay: {seconds(ENTRANCE.stack)}"
-			/>
-		</div>
+	<p class="introduction enter" style="--delay: {settledMs - 300}ms">{profile.introduction}</p>
 
-		<div
-			class="intro-entrance flex flex-col items-end justify-between gap-8 border-t border-(--line) pt-10 md:flex-row"
-			style="--delay: {seconds(ENTRANCE.footer)}"
-		>
-			<a
-				href={asset(profile.cv.file)}
-				download
-				class="group flex items-center gap-4 bg-ink px-8 py-4 font-mono text-[10px] tracking-widest text-(--bg) uppercase transition-[background-color,scale] duration-200 ease-out hover:bg-green active:scale-[0.97]"
-			>
-				{profile.cv.label}
-				<span class="transition-transform group-hover:translate-y-0.5" aria-hidden="true">↓</span>
-			</a>
-
-			<p class="text-right font-mono text-[9px] leading-loose tracking-widest text-soft uppercase">
-				<span class="block">{profile.location}</span>
-				<span class="block">{profile.availability}</span>
-			</p>
-		</div>
+	<div class="meta enter" style="--delay: {settledMs - 200}ms">
+		<a href={asset(profile.cv.file)} download class="cv">
+			Download CV <span aria-hidden="true">↓</span>
+		</a>
+		<p>{profile.location} · {profile.availability}</p>
 	</div>
 </section>
+
+<style>
+	.hero {
+		padding-top: calc(var(--header-height) + 5rem);
+	}
+
+	.eyebrow {
+		margin-bottom: 1rem;
+		color: var(--ink-3);
+		font-size: 0.9375rem;
+	}
+
+	h1 {
+		font-size: 1.875rem;
+		font-weight: 500;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	.lead {
+		color: var(--ink);
+	}
+
+	.rest {
+		color: var(--ink-4);
+	}
+
+	.word {
+		display: inline-block;
+	}
+
+	.introduction {
+		max-width: 34rem;
+		margin-top: 2rem;
+		color: var(--ink-2);
+		font-size: 1rem;
+		line-height: 1.625;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.75rem 2rem;
+		margin-top: 2rem;
+	}
+
+	.meta p {
+		color: var(--ink-3);
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.cv {
+		color: var(--ink);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-color: var(--line);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.3em;
+		transition: text-decoration-color 200ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.cv:hover {
+			text-decoration-color: currentColor;
+		}
+	}
+
+	@media (min-width: 48rem) {
+		.hero {
+			padding-top: calc(var(--header-height) + 8rem);
+		}
+
+		h1 {
+			font-size: 2.5rem;
+		}
+	}
+
+	:global(html.motion) .enter {
+		animation: enter var(--word-duration) var(--ease-out) var(--delay, 0ms) both;
+	}
+
+	@keyframes enter {
+		from {
+			opacity: 0;
+			translate: 0 0.35em;
+			filter: blur(4px);
+		}
+	}
+</style>

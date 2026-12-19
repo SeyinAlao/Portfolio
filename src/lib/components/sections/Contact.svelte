@@ -12,14 +12,14 @@
 <section
 	id="contact"
 	aria-labelledby="contact-heading"
-	class="relative z-30 border-t border-(--line) bg-(--bg) py-32 text-ink render-when-near"
+	class="relative z-30 border-t border-(--line) bg-(--bg) py-32 text-ink"
 >
 	<div class="mx-auto max-w-[1200px] px-6 md:px-[52px]">
 		<SectionHeading id="contact-heading" label="Get In Touch" />
 
 		<div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="space-y-12 lg:col-span-7">
-				<p class="font-space text-4xl font-bold tracking-tight uppercase md:text-5xl">
+				<p class="font-sans text-4xl font-bold tracking-tight uppercase md:text-5xl">
 					Let's build something <br /><span class="font-normal text-green italic">exceptional.</span
 					>
 				</p>
@@ -31,23 +31,23 @@
 				class="flex flex-col justify-between gap-12 border-(--line) lg:col-span-5 lg:border-l lg:pl-16"
 			>
 				<div>
-					<h3 class="mb-1 font-mono text-[9px] font-normal tracking-widest text-soft uppercase">
+					<h3 class="mb-1 font-mono text-[9px] font-normal tracking-widest text-ink-3 uppercase">
 						Status
 					</h3>
-					<p class="font-space text-sm text-ink-muted">{profile.status}</p>
+					<p class="font-sans text-sm text-ink-2">{profile.status}</p>
 				</div>
 
 				<ul class="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">
 					{#each links as link (link.label)}
 						<li class="border-b border-(--line) pb-4 sm:first:col-span-2">
-							<span class="mb-1 block font-mono text-[9px] tracking-[0.2em] text-soft uppercase">
+							<span class="mb-1 block font-mono text-[9px] tracking-[0.2em] text-ink-3 uppercase">
 								{link.label}
 							</span>
 							<a
 								href={link.href}
 								target={link.href.startsWith('mailto:') ? undefined : '_blank'}
 								rel="external noopener noreferrer"
-								class="font-space text-sm font-medium break-words text-ink transition-colors hover:text-green md:text-base"
+								class="font-sans text-sm font-medium break-words text-ink transition-colors hover:text-green md:text-base"
 							>
 								{link.handle}
 							</a>

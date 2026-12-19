@@ -90,7 +90,7 @@
 		font-size: 0.5625rem;
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
-		color: var(--soft);
+		color: var(--ink-3);
 	}
 
 	.track {
