@@ -15,7 +15,7 @@
 			<li style={outlineStyle(fixture.frame)}>
 				<a
 					href="#work-{exhibit.slug}"
-					aria-label="{exhibit.title}, see it in Selected work"
+					aria-label="{exhibit.title}, see it under Work"
 					onpointerenter={() => (pictureLights.hovered = exhibit.slug)}
 					onpointerleave={() => (pictureLights.hovered = null)}
 					onfocus={() => (pictureLights.hovered = exhibit.slug)}

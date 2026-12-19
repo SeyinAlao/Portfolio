@@ -18,13 +18,24 @@ const stillsBySlug = new Map(
 
 const exhibitEntries: readonly ExhibitEntry[] = [
 	{
+		slug: 'scope',
+		title: 'Scope',
+		year: '2026',
+		summary:
+			'Job hunting means juggling listings, pay and applications across tabs. Scope pulls live roles from a jobs API, compares market and company pay, and tracks every application on a drag-and-drop board.',
+		proof: "Built at FirstBank's innovation lab",
+		medium: ['React', 'TanStack Query', 'Zustand', 'TanStack Table'],
+		links: { live: 'https://scope-pi.vercel.app/', source: 'https://github.com/SeyinAlao/scope' },
+		stillAlt: 'Scope dashboard showing job listings and the application tracker'
+	},
+	{
 		slug: 'oja',
 		title: 'Oja',
 		year: '2026',
 		summary:
-			"One product photo in, a ready-to-post Instagram or WhatsApp listing out, written by Google's open-weight Gemma model for Nigerian sellers.",
-		proof: 'Hacktoberfest AI Challenge entry',
-		medium: ['Gemma 4', 'Google AI Studio', 'Render'],
+			'Small sellers on Instagram and WhatsApp spend ages writing listings. Oja turns one to three product photos into a caption, description and price guide in Clear English, Naija Pidgin or Yoruba-flavoured English, on an open-weight Gemma model.',
+		proof: 'Made-up product claims: 2 in 60 runs, then 0',
+		medium: ['Next.js', 'TypeScript', 'Gemma 4', 'Render'],
 		links: { live: 'https://oja-ng.tech/', source: 'https://github.com/SeyinAlao/oja' },
 		stillAlt: 'Oja generating a product listing from a short item description'
 	},
@@ -33,7 +44,7 @@ const exhibitEntries: readonly ExhibitEntry[] = [
 		title: 'QueryCraft',
 		year: '2026',
 		summary:
-			'A visual query builder on a recursive query tree. Groups and rules nest to any depth, and one tree compiles to SQL, MongoDB and GraphQL.',
+			'Build nested database filters without writing a query. Rules and groups nest to any depth on one recursive tree, which compiles to SQL, MongoDB and GraphQL with a live preview.',
 		proof: '98 tests running in CI',
 		medium: ['Next.js', 'TypeScript', 'Zustand', 'DnD Kit'],
 		links: {
@@ -47,43 +58,37 @@ const exhibitEntries: readonly ExhibitEntry[] = [
 		title: 'WhisperBox',
 		year: '2026',
 		summary:
-			'An end-to-end encrypted messenger. RSA-OAEP and AES-256-GCM run in the browser, and messages travel over WebSockets with delivery ticks.',
-		proof: 'Encrypted in the browser',
+			"A messenger whose server never sees a message. Keys are made in the browser and the private key never leaves it, so the server only ever stores ciphertext. Built for HNG's Stage 4B.",
+		proof: 'RSA-OAEP and AES-256-GCM in the browser',
 		medium: ['React', 'TypeScript', 'Web Crypto API'],
 		links: {
 			live: 'https://whisperbox-messaging.vercel.app/',
 			source: 'https://github.com/SeyinAlao/Whisperbox-messaging'
 		},
 		stillAlt: 'WhisperBox conversation view with encrypted messages and delivery ticks'
-	},
-	{
-		slug: 'scope',
-		title: 'Scope',
-		year: '2026',
-		summary:
-			'A job intelligence dashboard with infinite scroll over a live jobs API, a drag-and-drop application tracker and a sortable data grid.',
-		proof: "Built at FirstBank's innovation lab",
-		medium: ['React', 'TanStack Query', 'Zustand', 'TanStack Table'],
-		links: { live: 'https://scope-pi.vercel.app/', source: 'https://github.com/SeyinAlao/scope' },
-		stillAlt: 'Scope dashboard showing job listings and the application tracker'
-	},
-	{
-		slug: 'portfolio',
-		title: 'seyinalao.dev',
-		year: '2026',
-		summary:
-			'This site, built as a quiet gallery. The hero is a looping film of a Lagos gallery room I modelled and lit in Blender, and its frames link back to the work.',
-		proof: 'Hero film rendered in Blender',
-		medium: ['SvelteKit', 'Svelte 5', 'TypeScript', 'Blender'],
-		links: { live: SITE_URL, source: SOURCE_URL },
-		stillAlt: 'The seyinalao.dev hero, with the headline over a film of a gallery room'
 	}
 ];
 
-export const exhibits: readonly Exhibit[] = exhibitEntries.map(({ stillAlt, ...exhibit }) => {
+const siteEntry: ExhibitEntry = {
+	slug: 'portfolio',
+	title: 'seyinalao.dev',
+	year: '2026',
+	summary:
+		'Built with SvelteKit and Svelte 5. The room in the opening film is a scene I modelled and lit in Blender, and its frames link to the work above.',
+	proof: 'Hero film rendered in Blender',
+	medium: ['SvelteKit', 'Svelte 5', 'TypeScript', 'Blender'],
+	links: { live: SITE_URL, source: SOURCE_URL },
+	stillAlt: 'The seyinalao.dev hero, with the headline over a film of a gallery room'
+};
+
+function withStill({ stillAlt, ...exhibit }: ExhibitEntry): Exhibit {
 	const picture = stillsBySlug.get(exhibit.slug);
 	return picture ? { ...exhibit, still: { picture, alt: stillAlt } } : exhibit;
-});
+}
+
+export const exhibits: readonly Exhibit[] = exhibitEntries.map(withStill);
+
+export const thisSite: Exhibit = withStill(siteEntry);
 
 export const archive: readonly ArchiveEntry[] = [
 	{

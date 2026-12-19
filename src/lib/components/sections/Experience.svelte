@@ -13,9 +13,9 @@
 		/>
 
 		<ol>
-			{#each experience as role, index (role.organisation + role.start.year)}
+			{#each experience as role (role.organisation + role.start.year)}
 				<li>
-					<details name="experience" open={index === 0}>
+					<details name="experience" open={role.featured}>
 						<summary>
 							<span class="who">
 								<span class="organisation">{role.organisation}</span>

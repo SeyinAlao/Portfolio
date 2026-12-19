@@ -1,4 +1,4 @@
-import { exhibits } from '$lib/data/projects';
+import { exhibits, thisSite } from '$lib/data/projects';
 import type { Exhibit } from '$lib/types/content';
 import hotspots from './hotspots.json';
 
@@ -29,7 +29,7 @@ export interface HungExhibit {
 
 const fixtures: ReadonlyMap<string, Fixture> = new Map(Object.entries(hotspots));
 
-export const hung: readonly HungExhibit[] = exhibits.flatMap((exhibit) => {
+export const hung: readonly HungExhibit[] = [...exhibits, thisSite].flatMap((exhibit) => {
 	const fixture = fixtures.get(exhibit.slug);
 	return fixture ? [{ exhibit, fixture }] : [];
 });
