@@ -32,20 +32,45 @@
 
 <svelte:document onclick={sound.handleClick} />
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <Grain />
 <Rail />
 <TopBar />
 <PageMenu />
 
-<main {@attach trackSections} {@attach favicon.attach}>
+<main id="main" tabindex="-1" {@attach trackSections} {@attach favicon.attach}>
 	{@render children()}
 </main>
 
 <style>
+	.skip-link {
+		position: fixed;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 200;
+		padding: 0.625rem 1rem;
+		border-radius: 999px;
+		background-color: var(--ink);
+		color: var(--bg);
+		font-size: 0.875rem;
+		font-weight: 500;
+		translate: 0 calc(-100% - 1rem);
+		transition: translate var(--duration-fast) var(--ease-out);
+	}
+
+	.skip-link:focus {
+		translate: 0 0;
+	}
+
 	main {
 		position: relative;
 		min-height: 100dvh;
 		overflow-x: clip;
+	}
+
+	main:focus {
+		outline: none;
 	}
 
 	@media (min-width: 64rem) {
