@@ -1,15 +1,15 @@
 # Alao Oluwaseyin | Portfolio
 
-A single-page portfolio presented as an exhibition: a camcorder intro, a 3D stack of polaroids that develop like instant film, projects hung as framed prints on a gallery wall, and experience laid out as a film contact sheet.
+A single-page portfolio presented as a quiet gallery visit: a fixed rail with the gallery's opening hours in Lagos time, a two-tone hero sentence underlined in grease pencil, projects hung as framed prints on a gallery wall, and experience laid out as a contact sheet.
 
-**Live:** https://portfolio-three-mocha-sh0pemwljn.vercel.app/
+**Live:** https://seyinalao.dev
 
 ## Stack
 
 - **SvelteKit 2 with Svelte 5 runes**, prerendered and deployed on Vercel
 - **Tailwind CSS 4** for layout utilities, with component-scoped CSS for the bespoke pieces
-- **Threlte 8 and three.js** for the hero polaroid stack, including a custom film-development shader
-- **GSAP 3** (ScrollTrigger and SplitText) for the hero text reveal, the gallery wall and the contact sheet
+- **GSAP 3** (ScrollTrigger) for the gallery wall and the contact sheet; everything else is CSS and the View Transitions API
+- **Geist** for all text and **JetBrains Mono** for labels, self-hosted through Fontsource
 - **Web Audio API** for the opt-in ambient track and the synthesised shutter click
 
 There is no global store library; shared client state (the sound toggle) is a small rune-based class in `src/lib/sound/`.
@@ -47,15 +47,16 @@ Without them the endpoint answers `503` and the form shows a mailto fallback.
 
 ## How it is put together
 
-- `src/lib/motion/` holds the motion tokens (durations, easings, media queries) and the GSAP code, written as Svelte attachments. GSAP is code-split and loaded only when a section needs it: the hero line reveal at idle while the intro plays, the gallery wall at idle from 64rem up, and the contact sheet as it approaches the viewport. The gallery wall, the contact-sheet reveal and the About terminal are dynamically imported on capable devices only, so phones never download them and get the static layouts instead. Every GSAP animation runs inside `gsap.matchMedia()`, so it is reverted on unmount and respects reduced motion. CSS easing and duration tokens live in `src/app.css`, and their GSAP counterparts in `src/lib/motion/tokens.ts`.
-- Device capability is decided once, before first paint. A tiny inline script from `src/lib/intro/intro.ts`, injected by `src/hooks.server.ts`, runs the rule from `src/lib/utils/browser.ts` (fine pointer, 768px and up, enough memory, no Save-Data, motion allowed, performant WebGL) and adds `capable` to `<html>`; `canRenderHeroScene()` reads that class, and CSS uses it through the `capable:` variant, so layouts never shift. On capable devices it also checks `sessionStorage` and starts the intro. Everyone else never sees the intro. The overlay is pure CSS on two composited shutter blades, so it never flashes and never blocks the hero from painting.
-- `src/lib/components/hero/` contains the polaroid stack. The 3D scene is lazy-loaded only on devices with a fine pointer, a wide viewport, at least 4 GB of memory, no Save-Data preference and a performant WebGL2 context (`canRenderHeroScene` in `src/lib/utils/browser.ts`). Everyone else gets the static DOM stack, which stays clickable and, from 48rem up, develops with a CSS transition.
-- Sections below the fold use `content-visibility: auto`, so they cost nothing until they approach the viewport.
+- `src/lib/motion/` holds the motion tokens (durations, easings, media queries) and the GSAP code, written as Svelte attachments. GSAP is code-split and loaded only when a section needs it: the gallery wall at idle from 64rem up, and the contact sheet as it approaches the viewport. The hero's word-by-word entrance, the grease-pencil stroke and the section reveals are plain CSS, switched on by the `motion` class. The gallery wall, the contact-sheet reveal and the About terminal are dynamically imported on capable devices only, so phones never download them and get the static layouts instead. Every GSAP animation runs inside `gsap.matchMedia()`, so it is reverted on unmount and respects reduced motion. CSS easing and duration tokens live in `src/app.css`, and their GSAP counterparts in `src/lib/motion/tokens.ts`.
+- The theme, motion preference and device capability are decided once, before first paint. A tiny inline script from `src/lib/boot.ts`, injected by `src/hooks.server.ts`, applies the saved or system theme, adds `motion` when reduced motion is off, and runs the rule from `src/lib/utils/browser.ts` (fine pointer, 768px and up, enough memory, no Save-Data, motion allowed, performant WebGL) to add `capable` to `<html>`. `isCapableSession()` reads that class, and CSS uses it through the `capable:` variant, so layouts never shift.
+- Navigation lives in `src/lib/components/layout/`: a fixed rail from 64rem up and a top bar with a native `<dialog>` menu below it. Both read the same links from `src/lib/navigation/sections.ts`, and the active link follows the section in view through `src/lib/navigation/active-section.svelte.ts`.
+- The gallery-hours line is computed in `Africa/Lagos` time by `src/lib/utils/gallery-hours.ts` and rendered after mount, so the prerendered HTML never disagrees with the visitor's clock.
 - The gallery wall uses `position: sticky` for pinning, with its height computed in CSS, and ScrollTrigger only drives transforms. That keeps the layout identical before and after JavaScript loads, so there is no layout shift.
 
 ## Accessibility
 
 - Every section is semantic HTML (articles, ordered lists, headings in order); decorative layers are `aria-hidden`.
-- The intro never traps focus: any key, click or tap skips it, and it is skipped entirely under `prefers-reduced-motion`.
+- The phone menu is a modal `<dialog>`: focus moves into it, Escape closes it and focus returns to the Menu button.
+- With `prefers-reduced-motion`, every entrance, stroke and theme reveal is skipped and the content is shown as it ends up.
 - Keyboard focus inside the gallery wall scrolls the wall to the focused print.
 - The sound chip is a native toggle button with `aria-pressed`, off by default, and never plays without a user gesture.

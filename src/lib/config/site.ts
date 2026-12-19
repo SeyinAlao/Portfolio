@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://portfolio-three-mocha-sh0pemwljn.vercel.app';
+export const SITE_URL = 'https://seyinalao.dev';
 
 export const site = {
 	name: 'Alao Oluwaseyin',
