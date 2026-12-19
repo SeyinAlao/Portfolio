@@ -126,12 +126,11 @@ export function createGalleryScene(
 		disposables.push(moulding.geometry, mat.geometry, art.geometry, artMaterial, texture);
 	}
 
-	scene.add(new AmbientLight('#ffffff', 1.6));
-	const spot = new SpotLight('#fff6e8', 60, 30, 0.42, 0.85, 1.4);
+	scene.add(new AmbientLight('#ffffff', 0.55));
+	const spot = new SpotLight('#fff6e8', 14, 30, 0.42, 0.85, 1.4);
 	spot.position.set(0.6, 4.5, 7);
 	spot.castShadow = true;
 	spot.shadow.mapSize.set(1024, 1024);
-	spot.shadow.radius = 6;
 	scene.add(spot, spot.target);
 
 	const target = { x: 0, y: 0 };

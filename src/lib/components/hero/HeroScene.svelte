@@ -69,10 +69,9 @@
 		.hero-scene {
 			position: absolute;
 			top: 0;
-			right: 0;
 			left: 46rem;
 			display: block;
-			width: auto;
+			width: calc(100% - 46rem);
 			height: min(100svh, 52rem);
 			pointer-events: none;
 			opacity: 0;
