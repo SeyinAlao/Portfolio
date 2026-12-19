@@ -50,8 +50,6 @@ export interface Still {
 
 export interface Photo {
 	slug: string;
-	title: string;
-	place: string;
 	alt: string;
 	picture: Picture;
 }
