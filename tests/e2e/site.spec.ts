@@ -106,12 +106,13 @@ test('the contact form sends a challenge token and loads within the policy', asy
 	});
 
 	await page.goto('/#contact');
-	const form = page.locator('form').filter({ has: page.getByLabel('Your email') });
-	await form.getByLabel('Your email').fill('ada@example.com');
-	await form.getByLabel('Message').fill('I have a contract for you.');
-	await form.getByRole('button', { name: 'Send message' }).click();
+	await page.getByRole('button', { name: 'Write to me here' }).click();
+	const sheet = page.getByRole('dialog', { name: 'Write to me' });
+	await sheet.getByLabel('Your email').fill('ada@example.com');
+	await sheet.getByLabel('Message').fill('I have a contract for you.');
+	await sheet.getByRole('button', { name: 'Send message' }).click();
 
-	await expect(form.getByRole('status')).toContainText('Thank you');
+	await expect(sheet.getByRole('status')).toContainText('Thank you');
 	expect(sent?.challengeToken).toEqual(expect.any(String));
 	expect(errors).toEqual([]);
 });
