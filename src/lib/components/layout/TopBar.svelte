@@ -21,16 +21,24 @@
 	}
 </script>
 
+{#snippet lines()}
+	<svg viewBox="0 0 20 20" aria-hidden="true">
+		<path class="line top" d="M3.5 10h13" />
+		<path class="line bottom" d="M3.5 10h13" />
+	</svg>
+{/snippet}
+
 <header class="top-bar">
 	<Monogram />
 	<button
 		type="button"
 		class="menu-button"
+		aria-label="Open menu"
 		aria-expanded={open}
 		aria-controls="site-menu"
 		onclick={toggleMenu}
 	>
-		Menu
+		{@render lines()}
 	</button>
 </header>
 
@@ -44,7 +52,14 @@
 	<div class="sheet">
 		<div class="sheet-header">
 			<Monogram />
-			<button type="button" class="menu-button" onclick={() => sheet.close()}>Close</button>
+			<button
+				type="button"
+				class="menu-button close"
+				aria-label="Close menu"
+				onclick={() => sheet.close()}
+			>
+				{@render lines()}
+			</button>
 		</div>
 
 		<nav aria-label="Main">
@@ -67,8 +82,8 @@
 			<a class="email" href="mailto:{profile.email}">{profile.email}</a>
 			<GalleryHours />
 			<div class="switches">
-				<ThemeToggle />
 				<SoundToggle />
+				<ThemeToggle />
 			</div>
 		</div>
 	</div>
@@ -96,17 +111,65 @@
 	}
 
 	.menu-button {
-		padding: 0.5rem 0;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		aspect-ratio: 1;
+		margin-right: -0.75rem;
 		color: var(--ink);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		transition: scale 100ms var(--ease-out);
 	}
 
 	.menu-button:active {
-		scale: 0.97;
+		scale: 0.94;
+	}
+
+	svg {
+		width: 1.25rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+	}
+
+	.line {
+		transform-box: view-box;
+		transform-origin: 10px 10px;
+		transition:
+			translate 300ms var(--ease-drawer),
+			rotate 300ms var(--ease-drawer);
+	}
+
+	.top {
+		translate: 0 -2.75px;
+	}
+
+	.bottom {
+		translate: 0 2.75px;
+	}
+
+	.close .line {
+		translate: 0 0;
+	}
+
+	.close .top {
+		rotate: 45deg;
+	}
+
+	.close .bottom {
+		rotate: -45deg;
+	}
+
+	@starting-style {
+		dialog[open] .close .top {
+			translate: 0 -2.75px;
+			rotate: 0deg;
+		}
+
+		dialog[open] .close .bottom {
+			translate: 0 2.75px;
+			rotate: 0deg;
+		}
 	}
 
 	dialog {
@@ -205,8 +268,7 @@
 
 	.switches {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem 1.5rem;
+		gap: 0.5rem;
 	}
 
 	.email {

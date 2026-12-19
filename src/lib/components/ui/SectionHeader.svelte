@@ -1,23 +1,36 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
+
 	interface Props {
 		id: string;
 		title: string;
 		note?: string;
+		actions?: Snippet;
 	}
 
-	let { id, title, note }: Props = $props();
+	let { id, title, note, actions }: Props = $props();
 </script>
 
 <header>
-	<h2 {id}>{title}</h2>
-	{#if note}<p>{note}</p>{/if}
+	<div class="text">
+		<h2 {id}>{title}</h2>
+		{#if note}<p>{note}</p>{/if}
+	</div>
+	{@render actions?.()}
 </header>
 
 <style>
 	header {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.text {
 		display: grid;
 		gap: 0.375rem;
-		margin-bottom: 2.5rem;
 	}
 
 	h2 {

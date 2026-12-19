@@ -1,61 +1,58 @@
 <script lang="ts">
 	import { theme } from '$lib/theme/theme.svelte';
+	import IconSwitch from './IconSwitch.svelte';
+
+	const rays = Array.from({ length: 8 }, (_, index) => index * 45);
 </script>
 
-<button
-	type="button"
-	aria-pressed={theme.current === 'dark'}
+<IconSwitch
+	label="Dark theme"
+	pressed={theme.current === 'dark'}
 	onclick={(event) => theme.toggle(event.currentTarget)}
 	{@attach () => theme.sync()}
-	class="theme-toggle"
 >
-	<svg viewBox="0 0 16 16" aria-hidden="true">
-		<circle cx="8" cy="8" r="6.25" />
-		<path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" />
+	<svg class="moon" viewBox="0 0 16 16" aria-hidden="true">
+		<path d="M13.25 9.9A5.75 5.75 0 0 1 6.1 2.75a5.75 5.75 0 1 0 7.15 7.15z" />
 	</svg>
-	<span>Dark theme</span>
-</button>
+	<svg class="sun" viewBox="0 0 16 16" aria-hidden="true">
+		<circle cx="8" cy="8" r="2.75" />
+		{#each rays as angle (angle)}
+			<path d="M8 1.25v1.5" transform="rotate({angle} 8 8)" />
+		{/each}
+	</svg>
+</IconSwitch>
 
 <style>
-	.theme-toggle {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		color: var(--ink-3);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		transition:
-			color 200ms ease,
-			scale 100ms var(--ease-out);
-	}
-
-	.theme-toggle:active {
-		scale: 0.97;
-	}
-
 	svg {
-		width: 0.875rem;
+		transition:
+			opacity 200ms ease,
+			scale 300ms var(--ease-out),
+			rotate 300ms var(--ease-out);
+	}
+
+	.moon {
+		fill: currentColor;
+	}
+
+	.sun {
 		fill: none;
 		stroke: currentColor;
-		stroke-width: 1.25;
+		stroke-width: 1.4;
+		stroke-linecap: round;
+		opacity: 0;
+		scale: 0.6;
+		rotate: -45deg;
 	}
 
-	path {
-		fill: currentColor;
-		stroke: none;
-		transform-origin: center;
-		transition: rotate 300ms var(--ease-out);
+	:global([aria-pressed='true']) > .moon {
+		opacity: 0;
+		scale: 0.6;
+		rotate: 45deg;
 	}
 
-	[aria-pressed='true'] path {
-		rotate: 180deg;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.theme-toggle:hover {
-			color: var(--ink);
-		}
+	:global([aria-pressed='true']) > .sun {
+		opacity: 1;
+		scale: 1;
+		rotate: 0deg;
 	}
 </style>

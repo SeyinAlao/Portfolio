@@ -1,28 +1,12 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
-	import type { Attachment } from 'svelte/attachments';
 	import type { Study } from '$lib/types/content';
 
-	let { study }: { study: Study } = $props();
-
-	let Demo = $state.raw<Component>();
-
-	const loadWhenNear: Attachment = (node) => {
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry.isIntersecting) return;
-				observer.disconnect();
-				study.load().then((module) => (Demo = module.default));
-			},
-			{ rootMargin: '50% 0px' }
-		);
-		observer.observe(node);
-		return () => observer.disconnect();
-	};
+	let { study, demo: Demo }: { study: Study; demo?: Component } = $props();
 </script>
 
 <article class="study" aria-labelledby="study-{study.id}">
-	<div class="stage" {@attach loadWhenNear}>
+	<div class="stage">
 		{#if Demo}<Demo />{/if}
 	</div>
 	<h3 id="study-{study.id}">{study.title}</h3>
