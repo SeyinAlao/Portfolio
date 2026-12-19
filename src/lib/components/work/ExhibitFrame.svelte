@@ -78,7 +78,7 @@
 		left: 1.375rem;
 		padding: 0.3125rem 0.625rem;
 		border-radius: 999px;
-		background-color: color-mix(in srgb, var(--paper) 62%, transparent);
+		background-color: color-mix(in srgb, var(--paper) 74%, transparent);
 		backdrop-filter: blur(14px) saturate(1.6);
 		color: var(--ink);
 		font-size: 0.75rem;

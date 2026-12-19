@@ -26,7 +26,7 @@ const exhibitEntries: readonly ExhibitEntry[] = [
 		proof: "Built at FirstBank's innovation lab",
 		medium: ['React', 'TanStack Query', 'Zustand', 'TanStack Table'],
 		links: { live: 'https://scope-pi.vercel.app/', source: 'https://github.com/SeyinAlao/scope' },
-		stillAlt: 'Scope dashboard showing job listings and the application tracker'
+		stillAlt: 'Scope search page with live React job listings'
 	},
 	{
 		slug: 'oja',
