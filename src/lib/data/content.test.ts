@@ -4,7 +4,7 @@ import hotspots from '$lib/components/hero/hotspots.json';
 import { sectionLinks } from '$lib/navigation/sections';
 import type { YearMonth } from '$lib/types/content';
 import { experience } from './experience';
-import { photos } from './photos';
+import { albums } from './photos';
 import { archive, exhibits } from './projects';
 import { studies } from './studies';
 import { writing } from './writing';
@@ -19,7 +19,10 @@ describe('content', () => {
 		expect(duplicates(exhibits.map((exhibit) => exhibit.slug))).toEqual([]);
 		expect(duplicates(studies.map((study) => study.id))).toEqual([]);
 		expect(duplicates(archive.map((entry) => entry.title))).toEqual([]);
-		expect(duplicates(photos.map((photo) => photo.slug))).toEqual([]);
+		expect(duplicates(albums.map((album) => album.slug))).toEqual([]);
+		expect(duplicates(albums.flatMap((album) => album.photos.map((photo) => photo.slug)))).toEqual(
+			[]
+		);
 		expect(duplicates(sectionLinks.map((link) => link.id))).toEqual([]);
 	});
 

@@ -54,6 +54,15 @@ export interface Photo {
 	picture: Picture;
 }
 
+export type AlbumIcon = 'photos' | 'person';
+
+export interface Album {
+	slug: string;
+	label: string;
+	icon: AlbumIcon;
+	photos: readonly Photo[];
+}
+
 export interface Exhibit {
 	slug: string;
 	title: string;

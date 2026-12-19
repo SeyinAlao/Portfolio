@@ -1,23 +1,23 @@
 <script lang="ts">
-	import type { Photo } from '$lib/types/content';
+	import type { Album } from '$lib/types/content';
 
 	interface Props {
-		photos: readonly Photo[];
+		album: Album;
 		onopen: () => void;
 	}
 
 	const PEEKING = 3;
 
-	let { photos, onopen }: Props = $props();
+	let { album, onopen }: Props = $props();
 
-	const peeking = $derived(photos.slice(0, PEEKING));
+	const peeking = $derived(album.photos.slice(0, PEEKING));
 </script>
 
 <button
 	type="button"
 	class="folder"
 	aria-haspopup="dialog"
-	aria-label="Open the folder of {photos.length} photos"
+	aria-label="Open {album.label}, {album.photos.length} photos"
 	data-cursor="Open"
 	onclick={onopen}
 >
@@ -30,21 +30,51 @@
 		{/each}
 	</span>
 	<span class="front" aria-hidden="true">
-		<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor">
-			<rect x="3.5" y="6.5" width="13" height="11" rx="2" stroke-width="1.5" />
-			<path d="M7.5 3.5h11a2 2 0 0 1 2 2v9" stroke-width="1.5" stroke-linecap="round" />
+		<svg
+			viewBox="0 0 24 24"
+			width="28"
+			height="28"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"
+			stroke-linecap="round"
+		>
+			{#if album.icon === 'person'}
+				<circle cx="12" cy="8" r="3.5" />
+				<path d="M5 20a7 7 0 0 1 14 0" />
+			{:else}
+				<rect x="3.5" y="6.5" width="13" height="11" rx="2" />
+				<path d="M7.5 3.5h11a2 2 0 0 1 2 2v9" />
+			{/if}
 		</svg>
 	</span>
+	<span class="label">{album.label}</span>
 </button>
 
 <style>
 	.folder {
 		position: relative;
 		display: block;
-		width: min(100%, 17rem);
+		width: 100%;
 		aspect-ratio: 17 / 12;
+		margin-bottom: 2.25rem;
 		perspective: 800px;
 		border-radius: 1rem;
+	}
+
+	.label {
+		position: absolute;
+		top: calc(100% + 0.875rem);
+		inset-inline: 0;
+		color: var(--ink-3);
+		font-size: 0.875rem;
+		text-align: center;
+		transition: color var(--duration-fast) ease;
+	}
+
+	.folder:hover .label,
+	.folder:focus-visible .label {
+		color: var(--ink);
 	}
 
 	.back,
