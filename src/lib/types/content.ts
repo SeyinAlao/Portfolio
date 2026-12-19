@@ -48,6 +48,14 @@ export interface Still {
 	alt: string;
 }
 
+export interface Photo {
+	slug: string;
+	title: string;
+	place: string;
+	alt: string;
+	picture: Picture;
+}
+
 export interface Exhibit {
 	slug: string;
 	title: string;
