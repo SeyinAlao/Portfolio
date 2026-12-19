@@ -1,0 +1,98 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const PAGES = ['/', '/work/oja', '/work/querycraft'];
+
+async function expectNoAxeViolations(page: Page) {
+	const { violations } = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+	expect(
+		violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(', ')}`)
+	).toEqual([]);
+}
+
+function watchPolicyErrors(page: Page): string[] {
+	const errors: string[] = [];
+	page.on('console', (message) => {
+		if (message.type() === 'error' && /content security policy/i.test(message.text())) {
+			errors.push(message.text());
+		}
+	});
+	return errors;
+}
+
+for (const path of PAGES) {
+	for (const colorScheme of ['light', 'dark'] as const) {
+		test(`${path} meets WCAG 2.2 AA in ${colorScheme} mode`, async ({ page }) => {
+			await page.emulateMedia({ colorScheme });
+			await page.goto(path);
+			await expectNoAxeViolations(page);
+		});
+	}
+
+	test(`${path} loads without breaking the Content Security Policy`, async ({ page }) => {
+		const errors = watchPolicyErrors(page);
+		await page.goto(path);
+		await page.waitForLoadState('networkidle');
+		expect(errors).toEqual([]);
+	});
+}
+
+test('the skip link moves focus past the navigation', async ({ page }) => {
+	await page.goto('/');
+	await page.keyboard.press('Tab');
+	const skipLink = page.getByRole('link', { name: 'Skip to content' });
+	await expect(skipLink).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page.locator('main')).toBeFocused();
+});
+
+test('every role shows its highlights without a click', async ({ page }) => {
+	await page.goto('/');
+	const experience = page.getByRole('region', { name: 'Experience' });
+	await expect(experience.getByText(/Clinsight/)).toBeVisible();
+	await expect(experience.getByText(/config-driven architecture/)).toBeVisible();
+});
+
+test('a case study opens from its card and links back to the work', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Case study for Oja' }).click();
+	await expect(page).toHaveURL(/\/work\/oja$/);
+	await expect(page.getByRole('heading', { level: 1, name: 'Oja' })).toBeVisible();
+	await page.getByRole('link', { name: 'Back to the work' }).first().click();
+	await expect(page).toHaveURL(/\/#work-oja$/);
+});
+
+test('the photo viewer says which photo is showing and closes on Escape', async ({ page }) => {
+	await page.goto('/');
+	const folder = page.getByRole('button', { name: /^Open Lagos and around/ });
+	await folder.click();
+	const viewer = page.getByRole('dialog', { name: 'Lagos and around' });
+	await expect(viewer).toBeVisible();
+	await expect(viewer.getByText(/^Photo 1 of \d+$/)).toBeAttached();
+	await page.keyboard.press('ArrowRight');
+	await expect(viewer.getByText(/^Photo 2 of \d+$/)).toBeAttached();
+	await page.keyboard.press('Escape');
+	await expect(viewer).toBeHidden();
+	await expect(folder).toBeFocused();
+});
+
+test('the phone menu offers the CV and closes back to its button', async ({ page, isMobile }) => {
+	test.skip(!isMobile, 'The menu only exists below the desktop rail');
+	await page.goto('/');
+	const menuButton = page.getByRole('button', { name: 'Open menu' });
+	await menuButton.click();
+	const menu = page.getByRole('dialog', { name: 'Menu' });
+	await expect(menu.getByRole('link', { name: 'Download CV (PDF)' })).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(menu).toBeHidden();
+	await expect(menuButton).toBeFocused();
+});
+
+test('the desktop rail offers the CV', async ({ page, isMobile }) => {
+	test.skip(isMobile, 'The rail only shows on wide screens');
+	await page.goto('/');
+	await expect(
+		page.getByRole('banner').getByRole('link', { name: 'Download CV (PDF)' })
+	).toBeVisible();
+});
