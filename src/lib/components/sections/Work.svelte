@@ -13,7 +13,7 @@
 		<SectionHeader
 			id="work-heading"
 			title="Selected work"
-			note="The projects I'd show you first, including one that only runs inside FirstBank. Older experiments are further down."
+			note="The projects I'd show you first, including one I built for FirstBank that hasn't launched yet. Older experiments are further down."
 		/>
 
 		<ol class="exhibits" {@attach cursorLabel}>
