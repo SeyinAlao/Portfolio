@@ -30,7 +30,7 @@
 	const errorId = $derived(`${id}-error`);
 </script>
 
-<div class="field" class:invalid={error}>
+<div class={['field', { invalid: error }]}>
 	<label for={id} class="label">
 		{label}
 		{#if !required}<span class="optional">(optional)</span>{/if}

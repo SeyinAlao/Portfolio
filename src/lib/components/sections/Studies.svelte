@@ -47,8 +47,7 @@
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<ul
 			id="studies-track"
-			class="track"
-			class:fade-end={!track.atEnd}
+			class={['track', { 'fade-end': !track.atEnd }]}
 			aria-label="Studies"
 			tabindex="0"
 			{@attach track.attach}
