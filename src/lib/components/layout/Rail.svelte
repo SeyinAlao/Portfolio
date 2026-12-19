@@ -5,15 +5,13 @@
 	import GalleryHours from './GalleryHours.svelte';
 	import Monogram from './Monogram.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
-
-	const activeIndex = $derived(sectionLinks.findIndex((link) => link.id === activeSection.id));
 </script>
 
 <header class="rail">
 	<Monogram />
 
 	<nav aria-label="Main">
-		<ul style="--active-index: {activeIndex}" class:has-active={activeIndex >= 0}>
+		<ul>
 			{#each sectionLinks as link (link.id)}
 				<li>
 					<a href="#{link.id}" aria-current={activeSection.id === link.id ? 'location' : undefined}>
@@ -62,29 +60,8 @@
 	}
 
 	ul {
-		position: relative;
 		display: grid;
 		grid-auto-rows: 2rem;
-	}
-
-	nav ul::before {
-		content: '';
-		position: absolute;
-		top: 1rem;
-		left: -0.875rem;
-		width: 0.3125rem;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background-color: var(--ink);
-		opacity: 0;
-		translate: 0 calc(var(--active-index) * 2rem - 50%);
-		transition:
-			translate 400ms var(--ease-out),
-			opacity 200ms ease;
-	}
-
-	nav ul.has-active::before {
-		opacity: 1;
 	}
 
 	nav a {
