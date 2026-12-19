@@ -9,6 +9,7 @@ A single-page portfolio presented as a quiet gallery visit: a fixed rail with th
 - **SvelteKit 2 with Svelte 5 runes**, prerendered and deployed on Vercel
 - **Tailwind CSS 4** for layout utilities, with component-scoped CSS for the bespoke pieces
 - **No animation library:** motion is CSS transitions, `@starting-style`, IntersectionObserver and the View Transitions API
+- **three.js** for the hero's gallery scene, loaded after first paint on wide desktop screens only
 - **Geist** for all text and **JetBrains Mono** for labels, self-hosted through Fontsource
 - **Web Audio API** for the opt-in ambient track and the synthesised shutter click
 
@@ -54,6 +55,9 @@ Without them the endpoint answers `503` and the form shows a mailto fallback.
 - Navigation lives in `src/lib/components/layout/`: a fixed rail from 64rem up and a top bar with a native `<dialog>` menu below it. Both read the same links from `src/lib/navigation/sections.ts`, and the active link follows the section in view through `src/lib/navigation/active-section.svelte.ts`.
 - The gallery-hours line is computed in `Africa/Lagos` time by `src/lib/utils/gallery-hours.ts` and rendered after mount, so the prerendered HTML never disagrees with the visitor's clock.
 - Right-clicking anywhere but a link, a field or selected text opens the gallery map from `src/lib/components/layout/PageMenu.svelte`: the rooms, a light, dark or system theme switch, copy email, the CV and the source. Shift + right-click always gives the browser's own menu, and touch devices never see it.
+
+- The hero scene (`src/lib/hero/`) hangs three framed artworks under a spotlight that follows the pointer. It loads at idle only from 80rem up, with a fine pointer, motion allowed, no Save-Data and at least 4 GB of memory, renders only while something moves, and pauses offscreen. Set `HERO_SCENE_ENABLED` in `src/lib/config/site.ts` to `false` to switch it off.
+- The Studies wall lists its pieces in `src/lib/data/studies.ts`; each one is code-split and mounted as it nears the viewport.
 
 ## Accessibility
 

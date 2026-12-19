@@ -32,13 +32,6 @@ const pieces: readonly Piece[] = [
 		url: 'https://medium.com/@seyinalao/from-this-is-just-50-to-we-did-that-my-journey-building-a-siwes-portal-99fc2c42f9c2'
 	},
 	{
-		title: 'Why I Want to Be a Front-End Developer and How HNG Will Help Me Achieve My Goals',
-		published: '2025-01-29',
-		topic: 'Career',
-		outlet: 'Medium',
-		url: 'https://medium.com/@seyinalao/why-i-want-to-be-a-front-end-developer-and-how-hng-will-help-me-achieve-my-goals-eb14b46e0c7b'
-	},
-	{
 		title: 'Understanding the Internet and Its Key Components',
 		published: '2024-10-17',
 		topic: 'Engineering',
