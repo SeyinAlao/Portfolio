@@ -36,7 +36,6 @@
 		gap: 0.5rem;
 		padding: 1.5rem;
 		border: 1px dashed var(--line);
-		background-color: color-mix(in srgb, var(--surface) 45%, transparent);
 	}
 
 	.meta {
@@ -44,7 +43,7 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 0.5rem;
-		color: var(--ink-4);
+		color: var(--ink-3);
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 		letter-spacing: 0.04em;
@@ -78,7 +77,7 @@
 	}
 
 	.medium {
-		color: var(--ink-4);
+		color: var(--ink-3);
 		font-size: 0.8125rem;
 	}
 </style>
