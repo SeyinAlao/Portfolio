@@ -1,21 +1,6 @@
 <script lang="ts">
-	import { exhibits } from '$lib/data/projects';
-	import { fixtures, pictureLights, type Outline } from './picture-lights.svelte';
-
-	const CONTROLS_MEDIA = '(min-width: 64rem) and (hover: hover) and (pointer: fine)';
-
-	const hung = exhibits.filter((exhibit) => exhibit.slug in fixtures);
-
-	const place = ({ left, top, width, height }: Outline) =>
-		`left: ${left}%; top: ${top}%; width: ${width}%; height: ${height}%`;
-
-	const enable = () => {
-		const media = matchMedia(CONTROLS_MEDIA);
-		const sync = () => (pictureLights.enabled = media.matches);
-		sync();
-		media.addEventListener('change', sync);
-		return () => media.removeEventListener('change', sync);
-	};
+	import { hung, outlineStyle } from './fixtures';
+	import { pictureLights } from './picture-lights.svelte';
 
 	function lightBeforeLeaving(event: MouseEvent, slug: string) {
 		if (pictureLights.isLit(slug)) return;
@@ -24,11 +9,10 @@
 	}
 </script>
 
-<div class="frame-links hero-viewport" {@attach enable}>
+<div class="frame-links hero-viewport">
 	<ul class="hero-stage">
-		{#each hung as exhibit (exhibit.slug)}
-			{@const fixture = fixtures[exhibit.slug]}
-			<li style={place(fixture.frame)}>
+		{#each hung as { exhibit, fixture } (exhibit.slug)}
+			<li style={outlineStyle(fixture.frame)}>
 				<a
 					href="#work-{exhibit.slug}"
 					aria-label="{exhibit.title}, see it in Selected work"
@@ -39,7 +23,7 @@
 					onclick={(event) => lightBeforeLeaving(event, exhibit.slug)}
 				></a>
 			</li>
-			<li style={place(fixture.cord)}>
+			<li style={outlineStyle(fixture.cord)}>
 				<button
 					type="button"
 					class="cord"
