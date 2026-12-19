@@ -22,6 +22,12 @@ export function formatPeriod(start: YearMonth, end?: YearMonth): string {
 	return `${monthName(start)} ${start.year} – ${monthName(end)} ${end.year}`;
 }
 
-export function formatTimecode(date?: YearMonth): string {
-	return date ? `${date.year}:${pad(date.month)}` : 'NOW';
+const publishedFormat = new Intl.DateTimeFormat('en-GB', {
+	month: 'short',
+	year: 'numeric',
+	timeZone: 'UTC'
+});
+
+export function formatPublished(isoDate: string): string {
+	return publishedFormat.format(new Date(`${isoDate}T00:00:00Z`));
 }

@@ -31,9 +31,9 @@ export const experience: readonly Role[] = [
 		end: { year: 2026, month: 7 },
 		location: 'Lagos',
 		highlights: [
-			"Built React and TypeScript interfaces with senior web engineers on FirstHoldco's consumer products, including First Online, using Zustand for client state and React Query for server state.",
-			'Built the full frontend of CompliResolve, a mobile-first complaint tracker with OTP sign-in, complaint logging, four-stage status tracking and in-app support chat.',
-			'Built complex forms with React Hook Form and full validation logic.'
+			"Built React and TypeScript interfaces alongside the lab's senior web engineers, with Zustand for client state and React Query for server state.",
+			'Built the full frontend of an internal complaint tracker, from OTP sign-in to status tracking and in-app support.',
+			'Built complex forms with React Hook Form and full validation.'
 		]
 	},
 	{
@@ -55,9 +55,8 @@ export const experience: readonly Role[] = [
 		end: { year: 2026, month: 4 },
 		location: 'Remote',
 		highlights: [
-			'Rebuilt the artisan admin experience in React for a Lagos platform that connects artisans and service providers with clients.',
-			'Restructured the codebase into a scalable architecture, including replacing a sidebar with per-dropdown state and handlers with one config-driven component.',
-			'Added webcam document capture to artisan onboarding and connected the admin screens to the backend.'
+			'Rebuilt the admin experience in React for a Lagos marketplace that connects artisans and service providers with clients.',
+			'Restructured the frontend into a config-driven architecture that new admin screens could slot into.'
 		]
 	},
 	{

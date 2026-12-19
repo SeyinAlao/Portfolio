@@ -75,38 +75,31 @@
 		gap: 0.5rem;
 	}
 
-	.label,
-	.optional {
-		font-family: var(--font-mono);
-		font-size: 0.625rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--soft);
-	}
-
 	.label {
-		font-weight: 700;
+		color: var(--ink-2);
+		font-size: 0.875rem;
+		font-weight: 500;
 	}
 
 	.optional {
-		margin-left: 0.35rem;
+		margin-left: 0.25rem;
+		color: var(--ink-4);
 		font-weight: 400;
 	}
 
 	input,
 	textarea {
 		width: 100%;
-		padding: 0.875rem 1rem;
-		border: 0;
-		border-bottom: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
-		border-radius: 0.25rem 0.25rem 0 0;
-		background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+		padding: 0.75rem 0.875rem;
+		border: 1px solid var(--line);
+		border-radius: 0.5rem;
+		background-color: var(--surface);
 		color: var(--ink);
 		font-family: var(--font-sans);
-		font-size: 0.9375rem;
+		font-size: 1rem;
 		line-height: 1.5;
 		outline: none;
-		transition: border-color var(--duration-fast) var(--ease-out);
+		transition: border-color 200ms ease;
 	}
 
 	textarea {
@@ -121,12 +114,12 @@
 
 	input:focus-visible,
 	textarea:focus-visible {
-		border-bottom-color: var(--green);
+		border-color: var(--ink-3);
 	}
 
 	.invalid input,
 	.invalid textarea {
-		border-bottom-color: var(--error);
+		border-color: var(--error);
 	}
 
 	.error {

@@ -1,5 +1,5 @@
 import type { Handle } from '@sveltejs/kit';
-import { bootScript } from '$lib/intro/intro';
+import { bootScript } from '$lib/boot';
 
 const BOOT_PLACEHOLDER = '%boot.script%';
 

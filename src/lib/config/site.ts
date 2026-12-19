@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://portfolio-three-mocha-sh0pemwljn.vercel.app';
+export const SITE_URL = 'https://seyinalao.dev';
 
 export const site = {
 	name: 'Alao Oluwaseyin',
@@ -19,3 +19,7 @@ export function absoluteUrl(path: string): string {
 }
 
 export const AMBIENT_TRACK_PATH = '/audio/ambient.mp3';
+
+export const SOURCE_URL = 'https://github.com/SeyinAlao/Portfolio';
+
+export const HERO_LOOP_ENABLED = true;

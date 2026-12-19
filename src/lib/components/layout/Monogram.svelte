@@ -1,0 +1,27 @@
+<script lang="ts">
+	import { profile } from '$lib/data/profile';
+</script>
+
+<a href="#top" class="monogram" aria-label="{profile.displayName}, back to top">
+	<span aria-hidden="true">AO</span>
+</a>
+
+<style>
+	.monogram {
+		display: inline-grid;
+		place-items: center;
+		width: 2.25rem;
+		aspect-ratio: 1;
+		border: 1px solid var(--ink);
+		border-radius: 50%;
+		color: var(--ink);
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.04em;
+		transition: scale 100ms var(--ease-out);
+	}
+
+	.monogram:active {
+		scale: 0.97;
+	}
+</style>

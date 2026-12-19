@@ -1,15 +1,15 @@
 # Alao Oluwaseyin | Portfolio
 
-A single-page portfolio presented as an exhibition: a camcorder intro, a 3D stack of polaroids that develop like instant film, projects hung as framed prints on a gallery wall, and experience laid out as a film contact sheet.
+A single-page portfolio presented as a quiet gallery visit: a fixed rail with the gallery's opening hours in Lagos time, a hero sentence underlined in grease pencil over a looping film of a Lagos gallery room, five projects hung as framed pieces with wall labels, an archive, experience as an accordion, a reading room of articles, and a right-click gallery map.
 
-**Live:** https://portfolio-three-mocha-sh0pemwljn.vercel.app/
+**Live:** https://seyinalao.dev
 
 ## Stack
 
 - **SvelteKit 2 with Svelte 5 runes**, prerendered and deployed on Vercel
 - **Tailwind CSS 4** for layout utilities, with component-scoped CSS for the bespoke pieces
-- **Threlte 8 and three.js** for the hero polaroid stack, including a custom film-development shader
-- **GSAP 3** (ScrollTrigger and SplitText) for the hero text reveal, the gallery wall and the contact sheet
+- **No animation library:** motion is CSS transitions, `@starting-style`, IntersectionObserver and the View Transitions API
+- **Geist** for all text and **JetBrains Mono** for labels, self-hosted through Fontsource
 - **Web Audio API** for the opt-in ambient track and the synthesised shutter click
 
 There is no global store library; shared client state (the sound toggle) is a small rune-based class in `src/lib/sound/`.
@@ -28,6 +28,8 @@ npm run lint      # Prettier and ESLint
 ## Updating content
 
 - **Copy:** typed modules in `src/lib/data/` (`profile.ts`, `projects.ts`, `experience.ts`, `about.ts`).
+- **Writing:** add an entry to `src/lib/data/writing.ts` (title, date, topic, outlet, link). The list sorts itself newest first. Mark an entry `draft: true` to keep it off the site, and edit `writingInProgress` to change the "on the desk next" line.
+- **Project loops:** export a short muted MP4 to `static/loops/<slug>.mp4` and set `loop: '/loops/<slug>.mp4'` on the exhibit in `projects.ts`. It plays only while in view and never with reduced motion; the screenshot is its poster.
 - **Currently placard:** edit `src/lib/data/currently.ts` (what you are building, reading and listening to) and bump its `updated` month.
 - **CV:** replace `static/seyin-alao-cv.pdf`. The download link reads its path from `profile.cv` in `src/lib/data/profile.ts`.
 - **Project screenshots:** add `src/lib/assets/projects/<slug>.webp` (1200×900, 4:3). It is picked up by slug and resized at build time into AVIF and WebP variants; projects without one show a placeholder.
@@ -47,15 +49,21 @@ Without them the endpoint answers `503` and the form shows a mailto fallback.
 
 ## How it is put together
 
-- `src/lib/motion/` holds the motion tokens (durations, easings, media queries) and the GSAP code, written as Svelte attachments. GSAP is code-split and loaded only when a section needs it: the hero line reveal at idle while the intro plays, the gallery wall at idle from 64rem up, and the contact sheet as it approaches the viewport. The gallery wall, the contact-sheet reveal and the About terminal are dynamically imported on capable devices only, so phones never download them and get the static layouts instead. Every GSAP animation runs inside `gsap.matchMedia()`, so it is reverted on unmount and respects reduced motion. CSS easing and duration tokens live in `src/app.css`, and their GSAP counterparts in `src/lib/motion/tokens.ts`.
-- Device capability is decided once, before first paint. A tiny inline script from `src/lib/intro/intro.ts`, injected by `src/hooks.server.ts`, runs the rule from `src/lib/utils/browser.ts` (fine pointer, 768px and up, enough memory, no Save-Data, motion allowed, performant WebGL) and adds `capable` to `<html>`; `canRenderHeroScene()` reads that class, and CSS uses it through the `capable:` variant, so layouts never shift. On capable devices it also checks `sessionStorage` and starts the intro. Everyone else never sees the intro. The overlay is pure CSS on two composited shutter blades, so it never flashes and never blocks the hero from painting.
-- `src/lib/components/hero/` contains the polaroid stack. The 3D scene is lazy-loaded only on devices with a fine pointer, a wide viewport, at least 4 GB of memory, no Save-Data preference and a performant WebGL2 context (`canRenderHeroScene` in `src/lib/utils/browser.ts`). Everyone else gets the static DOM stack, which stays clickable and, from 48rem up, develops with a CSS transition.
-- Sections below the fold use `content-visibility: auto`, so they cost nothing until they approach the viewport.
-- The gallery wall uses `position: sticky` for pinning, with its height computed in CSS, and ScrollTrigger only drives transforms. That keeps the layout identical before and after JavaScript loads, so there is no layout shift.
+- `src/lib/motion/` holds the motion tokens and small Svelte attachments: section reveals, the cursor label over the exhibits, and play-in-view for project loops. The hero's word-by-word entrance, the grease-pencil stroke and the reveals are plain CSS, switched on by the `motion` class.
+- The theme and motion preference are decided once, before first paint. A tiny inline script from `src/lib/boot.ts`, injected by `src/hooks.server.ts`, applies the saved theme (or the system one) and adds `motion` when reduced motion is off, so layouts never shift.
+- Navigation lives in `src/lib/components/layout/`: a fixed rail from 64rem up and a top bar with a native `<dialog>` menu below it. Both read the same links from `src/lib/navigation/sections.ts`, and the active link follows the section in view through `src/lib/navigation/active-section.svelte.ts`.
+- The gallery-hours line is computed in `Africa/Lagos` time by `src/lib/utils/gallery-hours.ts` and rendered after mount, so the prerendered HTML never disagrees with the visitor's clock.
+- Right-clicking anywhere but a link, a field or selected text opens the gallery map from `src/lib/components/layout/PageMenu.svelte`: the rooms, a light, dark or system theme switch, copy email, the CV and the source. Shift + right-click always gives the browser's own menu, and touch devices never see it.
+
+- The hero sits on an eight-second loop of a Lagos gallery room: late light falls through a breeze-block screen and a linen curtain onto three frames, with Oja and this site either side of an adire cloth, a bench, a carved stool and a terrazzo floor (`static/hero/`, poster in `src/lib/assets/hero/`). Each project frame has a brass picture light with a pull cord. On desktop, hovering or focusing a frame warms its light, pulling the cord switches it on, and clicking a lit frame scrolls to that exhibit. The project pictures are not in the film: it hangs blank paper in their place, and `src/lib/components/hero/HeroArt.svelte` lays each project still onto that paper with a CSS perspective transform, so the work stays sharp at any size. Unlit, the still is multiplied with the film and takes the room's light; lit, a clean copy fades in above the page's shade. The lamps' glow on the frame and wall is rendered as separate layers (`static/hero/light-*.webp`) that the page screens over the film. The homography for each picture and the frame and cord outlines come from `src/lib/components/hero/hotspots.json`. The poster is the first paint everywhere; the film only loads from 48rem up with motion allowed and no Save-Data, plays while on screen, and fades and lifts away as you scroll where the browser supports scroll-driven animations. In light mode the film is warmed and washed toward the paper so it sits in the page. Set `HERO_LOOP_ENABLED` in `src/lib/config/site.ts` to `false` to go back to the plain hero.
+- The loop is rendered in Blender, not drawn live. `scripts/hero-loop/render.py` builds the room, renders 64 frames at 8 fps and rewrites `hotspots.json` (`pip install bpy==4.2.0` on Python 3.11, then `python scripts/hero-loop/render.py --out /tmp/hero-frames`, plus `--light portfolio` and `--light oja` for the lamp layers); `scripts/hero-loop/encode.sh /tmp/hero-frames` interpolates it to 24 fps and writes the WebM, MP4, poster and light layers. A new project still shows up without a re-render; re-render when a frame moves.
+- The Studies wall lists its pieces in `src/lib/data/studies.ts`; each one is code-split and mounted as it nears the viewport.
 
 ## Accessibility
 
 - Every section is semantic HTML (articles, ordered lists, headings in order); decorative layers are `aria-hidden`.
-- The intro never traps focus: any key, click or tap skips it, and it is skipped entirely under `prefers-reduced-motion`.
-- Keyboard focus inside the gallery wall scrolls the wall to the focused print.
+- The phone menu is a modal `<dialog>`: focus moves into it, Escape closes it and focus returns to the Menu button.
+- With `prefers-reduced-motion`, every entrance, stroke and theme reveal is skipped and the content is shown as it ends up.
+- The gallery map is a `role="menu"` with arrow-key, Home, End and Escape handling, and it also opens from the keyboard's context-menu key.
+- Experience rows are native `<details>` elements, so they open with Enter or Space without any script.
 - The sound chip is a native toggle button with `aria-pressed`, off by default, and never plays without a user gesture.

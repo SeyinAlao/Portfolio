@@ -1,19 +1,21 @@
 <script lang="ts">
 	import '../app.css';
+	import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 	import jetBrainsMono400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
-	import openSans400 from '@fontsource/open-sans/files/open-sans-latin-400-normal.woff2?url';
-	import spaceMono400Italic from '@fontsource/space-mono/files/space-mono-latin-400-italic.woff2?url';
-	import spaceMono700 from '@fontsource/space-mono/files/space-mono-latin-700-normal.woff2?url';
 	import favicon from '$lib/assets/favicon.svg';
 	import Grain from '$lib/components/layout/Grain.svelte';
-	import Intro from '$lib/components/layout/Intro.svelte';
-	import Nav from '$lib/components/layout/Nav.svelte';
 	import NowPlaying from '$lib/components/layout/NowPlaying.svelte';
+	import PageMenu from '$lib/components/layout/PageMenu.svelte';
+	import Rail from '$lib/components/layout/Rail.svelte';
+	import TopBar from '$lib/components/layout/TopBar.svelte';
+	import { activeSection } from '$lib/navigation/active-section.svelte';
+	import { sectionLinks } from '$lib/navigation/sections';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
 
-	const preloadedFonts = [spaceMono700, spaceMono400Italic, jetBrainsMono400, openSans400];
+	const preloadedFonts = [geist, jetBrainsMono400];
+	const trackSections = activeSection.track(sectionLinks.map((link) => link.id));
 </script>
 
 <svelte:head>
@@ -21,35 +23,33 @@
 	{#each preloadedFonts as href (href)}
 		<link rel="preload" {href} as="font" type="font/woff2" crossorigin="anonymous" />
 	{/each}
-	<meta name="theme-color" content="#f5f1e9" />
+	<meta name="theme-color" content="#f4f0e9" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
 </svelte:head>
 
-<div class="app">
-	<Grain />
-	<Nav />
+<Grain />
+<Rail />
+<TopBar />
+<PageMenu />
 
-	<main>
-		{@render children()}
-	</main>
+<main {@attach trackSections}>
+	{@render children()}
+</main>
 
-	{#if data.ambientTrack}
-		<NowPlaying source={data.ambientTrack} />
-	{/if}
-	<Intro />
-</div>
+{#if data.ambientTrack}
+	<NowPlaying source={data.ambientTrack} />
+{/if}
 
 <style>
-	:global(html) {
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-	.app {
-		display: flex;
-		flex-direction: column;
-		min-height: 100dvh;
-		background-color: var(--bg);
-	}
 	main {
-		flex: 1;
+		position: relative;
+		min-height: 100dvh;
+		overflow-x: clip;
+	}
+
+	@media (min-width: 64rem) {
+		main {
+			margin-left: var(--rail-width);
+		}
 	}
 </style>
