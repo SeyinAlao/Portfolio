@@ -6,10 +6,15 @@
 	import { playInView } from '$lib/motion/play-in-view';
 	import HeroArt from './HeroArt.svelte';
 	import { hung } from './fixtures';
+	import { LOOP_SOURCES, pickLoopSource } from './loop-source';
 	import { pictureLights } from './picture-lights.svelte';
 
 	interface NetworkInformation {
 		saveData?: boolean;
+	}
+
+	function canPlay(type: string): CanPlayTypeResult {
+		return document.createElement('video').canPlayType(type);
 	}
 
 	const loopMedia = new MediaQuery(
@@ -19,6 +24,7 @@
 	const saveData =
 		browser &&
 		(navigator as Navigator & { connection?: NetworkInformation }).connection?.saveData === true;
+	const loopSource = browser ? pickLoopSource(LOOP_SOURCES, canPlay) : undefined;
 	const loopAllowed = $derived(loopMedia.current && !saveData);
 
 	let playing = $state(false);
@@ -28,7 +34,7 @@
 	<div class="hero-stage">
 		<enhanced:img class="frame" src={poster} alt="" sizes="100vw" fetchpriority="high" />
 
-		{#if loopAllowed}
+		{#if loopAllowed && loopSource}
 			<video
 				class="frame"
 				class:playing
@@ -36,13 +42,11 @@
 				loop
 				playsinline
 				preload="none"
+				src={asset(loopSource.path)}
 				tabindex="-1"
 				onplaying={() => (playing = true)}
 				{@attach playInView}
-			>
-				<source src={asset('/hero/gallery-room.webm')} type="video/webm" />
-				<source src={asset('/hero/gallery-room.mp4')} type="video/mp4" />
-			</video>
+			></video>
 		{/if}
 
 		<HeroArt />
