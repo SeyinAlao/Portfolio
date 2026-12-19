@@ -8,8 +8,9 @@
 	const clock: Attachment = () => {
 		let timer: ReturnType<typeof setTimeout>;
 		const update = () => {
-			now = new Date();
-			timer = setTimeout(update, msUntilNextMinute(now));
+			const current = new Date();
+			now = current;
+			timer = setTimeout(update, msUntilNextMinute(current));
 		};
 		update();
 		return () => clearTimeout(timer);
