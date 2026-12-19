@@ -43,7 +43,7 @@
 	}
 
 	header p {
-		color: var(--ink-4);
+		color: var(--ink-3);
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 	}
