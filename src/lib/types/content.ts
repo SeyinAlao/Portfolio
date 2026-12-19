@@ -11,6 +11,7 @@ export interface YearMonth {
 export type IsoDate = `${number}-${number}-${number}`;
 
 export interface SocialLink {
+	network: 'github' | 'linkedin';
 	label: string;
 	handle: string;
 	href: string;

@@ -2,6 +2,8 @@
 	import type { Attachment } from 'svelte/attachments';
 	import { GALLERY_CITY, galleryHours, msUntilNextMinute } from '$lib/utils/gallery-hours';
 
+	let { compact = false }: { compact?: boolean } = $props();
+
 	let now = $state<Date | null>(null);
 	const hours = $derived(now && galleryHours(now));
 
@@ -20,10 +22,17 @@
 <p class="gallery-hours" {@attach clock}>
 	{#if hours}
 		<span class="dot" class:open={hours.open} aria-hidden="true"></span>
-		<span>
-			Gallery {hours.open ? 'open' : 'closed'} · {hours.time} in {GALLERY_CITY}{#if !hours.open}.
-				<a href="#contact">Leave a note at the desk</a>{/if}
-		</span>
+		{#if compact}
+			<span>
+				<span class="sr-only">Gallery {hours.open ? 'open' : 'closed'} ·</span>
+				{hours.time} in {GALLERY_CITY}
+			</span>
+		{:else}
+			<span>
+				Gallery {hours.open ? 'open' : 'closed'} · {hours.time} in {GALLERY_CITY}{#if !hours.open}.
+					<a href="#contact">Leave a note at the desk</a>{/if}
+			</span>
+		{/if}
 	{/if}
 </p>
 

@@ -31,14 +31,3 @@ const publishedFormat = new Intl.DateTimeFormat('en-GB', {
 export function formatPublished(isoDate: string): string {
 	return publishedFormat.format(new Date(`${isoDate}T00:00:00Z`));
 }
-
-const signedFormat = new Intl.DateTimeFormat('en-GB', {
-	day: 'numeric',
-	month: 'short',
-	year: 'numeric',
-	timeZone: 'Africa/Lagos'
-});
-
-export function formatSigned(isoTimestamp: string): string {
-	return signedFormat.format(new Date(isoTimestamp));
-}

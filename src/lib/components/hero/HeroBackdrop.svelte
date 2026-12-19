@@ -84,12 +84,7 @@
 		position: absolute;
 		inset: 0;
 		background:
-			linear-gradient(
-				to right,
-				rgb(14 12 10 / 0.8),
-				rgb(14 12 10 / 0.4) 50%,
-				rgb(14 12 10 / 0.05) 75%
-			),
+			linear-gradient(to right, var(--bg), rgb(14 12 10 / 0.4) 50%, rgb(14 12 10 / 0.05) 75%),
 			linear-gradient(to top, rgb(14 12 10 / 0.5), transparent 40%);
 	}
 
@@ -101,7 +96,7 @@
 		background:
 			linear-gradient(
 				to right,
-				rgb(244 240 233 / 0.94),
+				var(--bg),
 				rgb(244 240 233 / 0.82) 30%,
 				rgb(244 240 233 / 0.25) 55%,
 				rgb(244 240 233 / 0) 72%

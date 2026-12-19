@@ -48,15 +48,6 @@ The form posts to `src/routes/api/contact/+server.ts`, which validates the reque
 
 Without them the endpoint answers `503` and the form shows a mailto fallback.
 
-## Visitors' book
-
-The footer holds a visitors' book: visitors leave a name, where they're from and a short note, and the newest 30 show under the form. Notes are kept in [Upstash Redis](https://upstash.com) through the Vercel Marketplace integration (free plan), which adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` to the project. `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` work too. Without them the book shows as closed, and `npm run dev` uses an in-memory book instead.
-
-- **What is stored:** the name, the place, the note and when it was signed. No email or IP address is kept.
-- **Spam:** a hidden field and a minimum fill time catch bots, links are refused, each field has a length limit, and signing is rate limited per visitor (by a keyed hash of the address, which expires with its window) and for the whole book per day. The limits live in `src/lib/guestbook/limits.ts` and `src/lib/server/guestbook/rate-limits.ts`.
-- **Taking a note down:** each new note is emailed to `CONTACT_TO_EMAIL` through Resend with a signed link. The link opens `/guestbook/hide`, which shows the note and a button that takes it off the site. The note stays in the store, so nothing is lost by mistake.
-- **Layout:** the shared shapes and validation are in `src/lib/guestbook/`, the store, rate limits and link signing in `src/lib/server/guestbook/`, the endpoint in `src/routes/api/guestbook/+server.ts`, and the UI in `src/lib/components/guestbook/`. Notes load only when the book comes near the screen, so the prerendered page makes no extra request on load.
-
 ## How it is put together
 
 - `src/lib/motion/` holds the motion tokens and small Svelte attachments: section reveals, the cursor label over the exhibits, and play-in-view for project loops. The hero's word-by-word entrance, the grease-pencil stroke and the reveals are plain CSS, switched on by the `motion` class.

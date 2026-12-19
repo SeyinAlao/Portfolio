@@ -18,7 +18,17 @@ export const profile: Profile = {
 	email: 'seyinalao@gmail.com',
 	cv: { file: '/seyin-alao-cv.pdf', label: 'Download CV (PDF)' },
 	socials: [
-		{ label: 'GitHub', handle: 'SeyinAlao', href: 'https://github.com/SeyinAlao' },
-		{ label: 'LinkedIn', handle: 'seyinalao', href: 'https://www.linkedin.com/in/seyinalao' }
+		{
+			network: 'github',
+			label: 'GitHub',
+			handle: 'SeyinAlao',
+			href: 'https://github.com/SeyinAlao'
+		},
+		{
+			network: 'linkedin',
+			label: 'LinkedIn',
+			handle: 'seyinalao',
+			href: 'https://www.linkedin.com/in/seyinalao'
+		}
 	]
 };
