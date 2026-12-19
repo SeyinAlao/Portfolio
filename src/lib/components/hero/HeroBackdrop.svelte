@@ -2,6 +2,7 @@
 	import { asset } from '$app/paths';
 	import poster from '$lib/assets/hero/gallery-room.jpg?enhanced';
 	import { playInView } from '$lib/motion/play-in-view';
+	import HeroArt from './HeroArt.svelte';
 	import { fixtures, pictureLights } from './picture-lights.svelte';
 
 	const LOOP_MEDIA = '(min-width: 48rem) and (prefers-reduced-motion: no-preference)';
@@ -44,6 +45,8 @@
 			</video>
 		{/if}
 
+		<HeroArt />
+
 		{#if pictureLights.enabled}
 			{#each Object.keys(fixtures) as slug (slug)}
 				<img
@@ -56,6 +59,14 @@
 			{/each}
 		{/if}
 	</div>
+
+	<div class="scrim"></div>
+
+	{#if pictureLights.enabled}
+		<div class="hero-stage">
+			<HeroArt lit />
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -65,8 +76,7 @@
 		mask-image: linear-gradient(to bottom, black 82%, transparent);
 	}
 
-	.backdrop::after {
-		content: '';
+	.scrim {
 		position: absolute;
 		inset: 0;
 		background:
@@ -83,7 +93,7 @@
 		background: var(--bg);
 	}
 
-	:global(html:not(.dark)) .backdrop::after {
+	:global(html:not(.dark)) .scrim {
 		background:
 			linear-gradient(
 				to right,
@@ -97,13 +107,13 @@
 	}
 
 	@media (width < 64rem) {
-		.backdrop::after {
+		.scrim {
 			background:
 				linear-gradient(rgb(14 12 10 / 0.6), rgb(14 12 10 / 0.6)),
 				linear-gradient(to top, rgb(14 12 10 / 0.5), transparent 40%);
 		}
 
-		:global(html:not(.dark)) .backdrop::after {
+		:global(html:not(.dark)) .scrim {
 			background:
 				linear-gradient(rgb(244 240 233 / 0.78), rgb(244 240 233 / 0.78)),
 				linear-gradient(to top, rgb(244 240 233 / 0.6), transparent 35%);

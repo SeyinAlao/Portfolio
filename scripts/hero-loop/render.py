@@ -6,8 +6,10 @@ Run with Blender's Python module (pip install bpy==4.2.0, Python 3.11):
     python scripts/hero-loop/render.py --out /tmp/hero-frames --light oja
 Every animated value is periodic over LOOP_FRAMES, so the last frame meets the first. Each project frame
 has a picture light with a pull cord; --light renders only that lamp's light, for the page to add over
-the film when the cord is pulled. The projected outlines of the frames and cords are written to
-src/lib/components/hero/hotspots.json.
+the film when the cord is pulled. The project pictures themselves are drawn by the page, sharp at any
+size: the film hangs blank paper in their place, which records how the room's light falls on them, and
+hotspots.json (src/lib/components/hero/) holds the homography that lays each picture onto its paper,
+with the outlines of the frames and cords.
 """
 
 import argparse
@@ -22,7 +24,6 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
-PROJECT_STILLS = ROOT / "src/lib/assets/projects"
 HOTSPOTS = ROOT / "src/lib/components/hero/hotspots.json"
 
 LOOP_FRAMES = 64
@@ -201,15 +202,19 @@ def adire_cloth(size=768):
     return image
 
 
-def hang(name, image, art_size, mat_border, center, mats):
+ART_DEPTH = WALL_Y - 0.054
+
+
+def hang(name, art, art_size, mat_border, center, mats):
+    """A walnut frame with a paper mat. art is a material, or None to leave blank paper for the page to fill."""
     width, height = art_size
     x, z = center
     outer = (width + 2 * mat_border + 0.08, height + 2 * mat_border + 0.08)
     frame = add_box(f"{name}-frame", (outer[0], 0.05, outer[1]), (x, WALL_Y - 0.026, z), mats["walnut"])
     add_plane(f"{name}-mat", (outer[0] - 0.08, outer[1] - 0.08), (x, WALL_Y - 0.0525, z), (math.pi / 2, 0, 0), mats["paper"])
-    add_plane(f"{name}-art", art_size, (x, WALL_Y - 0.054, z), (math.pi / 2, 0, 0), textured(f"{name}-art", image))
+    picture = add_plane(f"{name}-art", art_size, (x, ART_DEPTH, z), (math.pi / 2, 0, 0), art or mats["paper"])
     add_box(f"{name}-label", (0.11, 0.004, 0.07), (x + outer[0] / 2 + 0.16, WALL_Y - 0.003, z - outer[1] / 2 + 0.08), mats["paper"])
-    return frame
+    return frame, picture
 
 
 def picture_light(name, frame, mats):
@@ -217,7 +222,7 @@ def picture_light(name, frame, mats):
     corners = [frame.matrix_world @ Vector(corner) for corner in frame.bound_box]
     x = sum(c.x for c in corners) / len(corners)
     z = max(c.z for c in corners)
-    bar = frame.dimensions.x * 0.55
+    bar = frame.dimensions.x + 0.08
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.022, depth=bar, location=(x, WALL_Y - 0.17, z + 0.12))
     hood = bpy.context.active_object
     hood.name = f"{name}-hood"
@@ -229,7 +234,7 @@ def picture_light(name, frame, mats):
         arm.rotation_euler = (math.pi / 2, 0, 0)
     add_cylinder(f"{name}-plate", 0.03, 0.01, (x, WALL_Y - 0.005, z + 0.12), mats["brass"]).rotation_euler = (math.pi / 2, 0, 0)
 
-    cord_x, cord_top, length = x + bar / 2 - 0.02, z + 0.1, 0.62
+    cord_x, cord_top, length = x + bar / 2 - 0.012, z + 0.1, 0.62
     cord = add_cylinder(f"{name}-cord", 0.0035, length, (cord_x, WALL_Y - 0.17, cord_top - length / 2), mats["cord"], vertices=8)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=0.016, location=(cord_x, WALL_Y - 0.17, cord_top - length - 0.012))
     bead = bpy.context.active_object
@@ -238,15 +243,15 @@ def picture_light(name, frame, mats):
     bead.data.materials.append(mats["iroko"])
     bpy.ops.object.shade_smooth()
 
-    bpy.ops.object.light_add(type="AREA", location=(x, WALL_Y - 0.2, z + 0.1))
+    bpy.ops.object.light_add(type="AREA", location=(x, WALL_Y - 0.24, z + 0.12))
     lamp = bpy.context.active_object
     lamp.name = f"{name}-lamp"
     lamp.data.shape = "RECTANGLE"
-    lamp.data.size, lamp.data.size_y = bar * 0.9, 0.02
-    lamp.data.energy = 10
-    lamp.data.color = (1.0, 0.82, 0.62)
-    lamp.data.spread = math.radians(70)
-    lamp.rotation_euler = (math.radians(24), 0, 0)
+    lamp.data.size, lamp.data.size_y = frame.dimensions.x * 0.85, 0.03
+    lamp.data.energy = 7
+    lamp.data.color = (1.0, 0.85, 0.68)
+    lamp.data.spread = math.radians(100)
+    lamp.rotation_euler = (math.radians(28), 0, 0)
     return lamp, (cord, bead)
 
 
@@ -420,11 +425,40 @@ def outline(scene, camera, objects):
     }
 
 
-def write_hotspots(scene, camera, frames, cords):
-    """Saves where each project frame and its cord sit in the picture, for the links over the film."""
+def homography(source, target):
+    """The 3x3 projective map, last entry 1, taking four source points onto four target points."""
+    rows, rhs = [], []
+    for (x, y), (u, v) in zip(source, target):
+        rows.append([x, y, 1, 0, 0, 0, -u * x, -u * y])
+        rows.append([0, 0, 0, x, y, 1, -v * x, -v * y])
+        rhs += [u, v]
+    return np.append(np.linalg.solve(np.array(rows), np.array(rhs)), 1).reshape(3, 3)
+
+
+def placement(scene, camera, picture):
+    """Where the picture lands, in units of the frame's width: a box size and the map from that box to the screen."""
+    points = [picture.matrix_world @ Vector(corner) for corner in picture.bound_box]
+    left, right = min(p.x for p in points), max(p.x for p in points)
+    bottom, top = min(p.z for p in points), max(p.z for p in points)
+    box = (0.25, 0.25 * (top - bottom) / (right - left))
+    aspect = scene.render.resolution_y / scene.render.resolution_x
+    target = []
+    for cx, cz in ((left, top), (right, top), (right, bottom), (left, bottom)):
+        p = world_to_camera_view(scene, camera, Vector((cx, ART_DEPTH, cz)))
+        target.append((p.x, (1 - p.y) * aspect))
+    source = [(0, 0), (box[0], 0), box, (0, box[1])]
+    return {"box": [round(v, 5) for v in box], "homography": [round(float(v), 6) for v in homography(source, target).ravel()[:8]]}
+
+
+def write_hotspots(scene, camera, frames, pictures, cords):
+    """Saves where each project frame, picture and cord sit in the film, for the page's layers and controls."""
     scene.frame_set(0)
     hotspots = {
-        slug: {"frame": outline(scene, camera, [frame]), "cord": outline(scene, camera, cords[slug])}
+        slug: {
+            "frame": outline(scene, camera, [frame]),
+            "cord": outline(scene, camera, cords[slug]),
+            "art": placement(scene, camera, pictures[slug]),
+        }
         for slug, frame in frames.items()
     }
     HOTSPOTS.write_text(json.dumps(hotspots, indent="\t") + "\n")
@@ -472,14 +506,15 @@ def main():
         "linen": linen(),
         "brass": flat("brass", BRASS, 0.35),
         "cord": flat("cord", (0.75, 0.7, 0.6), 0.9),
+        "unlit": flat("unlit", (0, 0, 0), 1.0),
     }
 
     build_room(mats)
-    project_frames = {
-        "portfolio": hang("portfolio", bpy.data.images.load(str(PROJECT_STILLS / "portfolio.webp")), (1.12, 0.84), 0.1, (0.75, 1.75), mats),
-        "oja": hang("oja", bpy.data.images.load(str(PROJECT_STILLS / "oja.webp")), (0.88, 0.66), 0.09, (3.55, 1.72), mats),
-    }
-    hang("adire", adire_cloth(), (0.6, 0.8), 0.07, (2.2, 1.8), mats)
+    blank = mats["unlit"] if args.light else None
+    project_frames, pictures = {}, {}
+    for slug, size, border, center in (("portfolio", (1.12, 0.84), 0.1, (0.75, 1.75)), ("oja", (0.88, 0.66), 0.09, (3.55, 1.72))):
+        project_frames[slug], pictures[slug] = hang(slug, blank, size, border, center, mats)
+    hang("adire", textured("adire", adire_cloth()), (0.6, 0.8), 0.07, (2.2, 1.8), mats)
     lamps, cords = {}, {}
     for slug, frame in project_frames.items():
         lamps[slug], cords[slug] = picture_light(slug, frame, mats)
@@ -491,7 +526,7 @@ def main():
     camera = build_camera(scene)
     animate(sun, camera, Vector((0.4, WALL_Y, 1.55)), curtain, motes)
     configure(scene, args.out, args.preview)
-    write_hotspots(scene, camera, project_frames, cords)
+    write_hotspots(scene, camera, project_frames, pictures, cords)
 
     if args.light:
         for slug, lamp in lamps.items():
