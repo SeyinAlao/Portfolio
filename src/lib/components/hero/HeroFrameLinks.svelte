@@ -79,7 +79,7 @@
 
 	.card {
 		position: absolute;
-		top: calc(100% + 0.75rem);
+		bottom: calc(100% + 0.75rem);
 		left: 50%;
 		display: grid;
 		gap: 0.25rem;
@@ -95,7 +95,7 @@
 		color: #1a1a1a;
 		text-align: left;
 		opacity: 0;
-		translate: -50% 0.375rem;
+		translate: -50% -0.375rem;
 		transition:
 			opacity 200ms var(--ease-out),
 			translate 300ms var(--ease-out);
