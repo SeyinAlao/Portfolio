@@ -1,6 +1,6 @@
 # Alao Oluwaseyin | Portfolio
 
-A single-page portfolio presented as a quiet gallery visit: a fixed rail with the gallery's opening hours in Lagos time, a hero sentence underlined in grease pencil over a looping film of a gallery room, four projects hung as framed pieces with wall labels, an archive, experience as an accordion, a reading room of articles, and a right-click gallery map.
+A single-page portfolio presented as a quiet gallery visit: a fixed rail with the gallery's opening hours in Lagos time, a hero sentence underlined in grease pencil over a looping film of a Lagos gallery room, five projects hung as framed pieces with wall labels, an archive, experience as an accordion, a reading room of articles, and a right-click gallery map.
 
 **Live:** https://seyinalao.dev
 
@@ -55,8 +55,8 @@ Without them the endpoint answers `503` and the form shows a mailto fallback.
 - The gallery-hours line is computed in `Africa/Lagos` time by `src/lib/utils/gallery-hours.ts` and rendered after mount, so the prerendered HTML never disagrees with the visitor's clock.
 - Right-clicking anywhere but a link, a field or selected text opens the gallery map from `src/lib/components/layout/PageMenu.svelte`: the rooms, a light, dark or system theme switch, copy email, the CV and the source. Shift + right-click always gives the browser's own menu, and touch devices never see it.
 
-- The hero sits on a ten-second loop of a gallery room with late light drifting across three framed pieces (`static/hero/`, poster in `src/lib/assets/hero/`). The poster is the first paint everywhere; the film only loads from 48rem up with motion allowed and no Save-Data, plays while on screen, and fades and lifts away as you scroll where the browser supports scroll-driven animations. Set `HERO_LOOP_ENABLED` in `src/lib/config/site.ts` to `false` to go back to the plain hero.
-- The loop is rendered in Blender, not drawn live. `scripts/hero-loop/render.py` builds the room and renders 80 frames at 8 fps (`pip install bpy==4.2.0` on Python 3.11, then `python scripts/hero-loop/render.py --out /tmp/hero-frames`); `scripts/hero-loop/encode.sh /tmp/hero-frames` mirrors it, interpolates to 24 fps and writes the WebM, MP4 and poster.
+- The hero sits on an eight-second loop of a Lagos gallery room: late light falls through a breeze-block screen and a linen curtain onto three frames, with Oja and this site either side of an adire cloth, a carved stool and a terrazzo floor (`static/hero/`, poster in `src/lib/assets/hero/`). On desktop, hovering or focusing a project frame lights it and shows its wall label, and clicking scrolls to that exhibit; the outlines come from `src/lib/components/hero/hotspots.json`. The poster is the first paint everywhere; the film only loads from 48rem up with motion allowed and no Save-Data, plays while on screen, and fades and lifts away as you scroll where the browser supports scroll-driven animations. In light mode the film is warmed and washed toward the paper so it sits in the page. Set `HERO_LOOP_ENABLED` in `src/lib/config/site.ts` to `false` to go back to the plain hero.
+- The loop is rendered in Blender, not drawn live. `scripts/hero-loop/render.py` builds the room, renders 64 frames at 8 fps and rewrites `hotspots.json` (`pip install bpy==4.2.0` on Python 3.11, then `python scripts/hero-loop/render.py --out /tmp/hero-frames`); `scripts/hero-loop/encode.sh /tmp/hero-frames` interpolates it to 24 fps and writes the WebM, MP4 and poster. Re-render after changing a project still that hangs in the room.
 - The Studies wall lists its pieces in `src/lib/data/studies.ts`; each one is code-split and mounted as it nears the viewport.
 
 ## Accessibility

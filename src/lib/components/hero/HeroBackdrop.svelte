@@ -22,33 +22,32 @@
 	};
 </script>
 
-<div class="backdrop" aria-hidden="true" {@attach decideLoop}>
-	<enhanced:img class="frame" src={poster} alt="" sizes="100vw" fetchpriority="high" />
+<div class="backdrop hero-viewport" aria-hidden="true" {@attach decideLoop}>
+	<div class="hero-stage">
+		<enhanced:img class="frame" src={poster} alt="" sizes="100vw" fetchpriority="high" />
 
-	{#if loopAllowed}
-		<video
-			class="frame"
-			class:playing
-			muted
-			loop
-			playsinline
-			preload="none"
-			tabindex="-1"
-			onplaying={() => (playing = true)}
-			{@attach playInView}
-		>
-			<source src={asset('/hero/gallery-room.webm')} type="video/webm" />
-			<source src={asset('/hero/gallery-room.mp4')} type="video/mp4" />
-		</video>
-	{/if}
+		{#if loopAllowed}
+			<video
+				class="frame"
+				class:playing
+				muted
+				loop
+				playsinline
+				preload="none"
+				tabindex="-1"
+				onplaying={() => (playing = true)}
+				{@attach playInView}
+			>
+				<source src={asset('/hero/gallery-room.webm')} type="video/webm" />
+				<source src={asset('/hero/gallery-room.mp4')} type="video/mp4" />
+			</video>
+		{/if}
+	</div>
 </div>
 
 <style>
 	.backdrop {
-		position: absolute;
-		inset: 0;
 		z-index: -1;
-		overflow: hidden;
 		background: #1b1815;
 		mask-image: linear-gradient(to bottom, black 82%, transparent);
 	}
@@ -60,11 +59,32 @@
 		background:
 			linear-gradient(
 				to right,
-				rgb(14 12 10 / 0.78),
-				rgb(14 12 10 / 0.35) 55%,
-				rgb(14 12 10 / 0.1)
+				rgb(14 12 10 / 0.8),
+				rgb(14 12 10 / 0.4) 50%,
+				rgb(14 12 10 / 0.05) 75%
 			),
-			linear-gradient(to top, rgb(14 12 10 / 0.55), transparent 45%);
+			linear-gradient(to top, rgb(14 12 10 / 0.5), transparent 40%);
+	}
+
+	:global(html:not(.dark)) .backdrop {
+		background: var(--bg);
+	}
+
+	:global(html:not(.dark)) .backdrop::after {
+		background:
+			linear-gradient(
+				to right,
+				rgb(244 240 233 / 0.94),
+				rgb(244 240 233 / 0.82) 30%,
+				rgb(244 240 233 / 0.25) 55%,
+				rgb(244 240 233 / 0) 72%
+			),
+			linear-gradient(to top, rgb(244 240 233 / 0.6), transparent 35%),
+			linear-gradient(to bottom, rgb(244 240 233 / 0.35), transparent 20%);
+	}
+
+	:global(html:not(.dark)) .frame {
+		filter: sepia(0.12) brightness(1.12) contrast(0.92);
 	}
 
 	.frame {
@@ -72,8 +92,6 @@
 		inset: 0;
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
-		object-position: 62% 50%;
 	}
 
 	video {

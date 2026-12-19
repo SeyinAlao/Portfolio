@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import HeroBackdrop from '$lib/components/hero/HeroBackdrop.svelte';
+	import HeroFrameLinks from '$lib/components/hero/HeroFrameLinks.svelte';
 	import GreasePencil from '$lib/components/ui/GreasePencil.svelte';
 	import { HERO_LOOP_ENABLED } from '$lib/config/site';
 	import { profile } from '$lib/data/profile';
@@ -48,10 +49,6 @@
 	class:staged={HERO_LOOP_ENABLED}
 	style="--word-duration: {WORD_DURATION_MS}ms"
 >
-	{#if HERO_LOOP_ENABLED}
-		<HeroBackdrop />
-	{/if}
-
 	<div class="content page-column">
 		<p class="eyebrow enter">I'm {profile.displayName}</p>
 
@@ -73,6 +70,11 @@
 			<p>{profile.location} · {profile.availability}</p>
 		</div>
 	</div>
+
+	{#if HERO_LOOP_ENABLED}
+		<HeroBackdrop />
+		<HeroFrameLinks />
+	{/if}
 </section>
 
 <style>
@@ -83,14 +85,32 @@
 		padding-top: calc(var(--header-height) + 5rem);
 	}
 
-	.staged {
+	:global(html.dark) .staged {
 		--ink: #f6f2ea;
 		--ink-2: rgb(246 242 234 / 0.84);
 		--ink-3: rgb(246 242 234 / 0.72);
 		--ink-4: rgb(246 242 234 / 0.56);
 		--line: rgb(246 242 234 / 0.4);
-		--green: #a3d9b1;
-		--pencil: #e0563f;
+	}
+
+	.staged :global(.hero-viewport) {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		container-type: size;
+	}
+
+	.staged :global(.hero-stage) {
+		--stage-width: max(100cqw, 100cqh * 16 / 9);
+		--stage-height: max(100cqh, 100cqw * 9 / 16);
+		position: absolute;
+		top: calc((100cqh - var(--stage-height)) / 2);
+		left: calc((100cqw - var(--stage-width)) * 0.62);
+		width: var(--stage-width);
+		height: var(--stage-height);
+	}
+
+	.staged {
 		display: grid;
 		align-content: end;
 		min-height: 92svh;

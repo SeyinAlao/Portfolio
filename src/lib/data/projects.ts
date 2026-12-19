@@ -1,4 +1,5 @@
 import type { Picture } from '@sveltejs/enhanced-img';
+import { SITE_URL, SOURCE_URL } from '$lib/config/site';
 
 export interface ProjectLinks {
 	live?: string;
@@ -95,6 +96,17 @@ const exhibitEntries: readonly ExhibitEntry[] = [
 		medium: ['React', 'TanStack Query', 'Zustand', 'TanStack Table'],
 		links: { live: 'https://scope-pi.vercel.app/', source: 'https://github.com/SeyinAlao/scope' },
 		stillAlt: 'Scope dashboard showing job listings and the application tracker'
+	},
+	{
+		slug: 'portfolio',
+		title: 'seyinalao.dev',
+		year: '2026',
+		summary:
+			'This site, built as a quiet gallery. The hero is a looping film of a Lagos gallery room I modelled and lit in Blender, and its frames link back to the work.',
+		proof: 'Hero film rendered in Blender',
+		medium: ['SvelteKit', 'Svelte 5', 'TypeScript', 'Blender'],
+		links: { live: SITE_URL, source: SOURCE_URL },
+		stillAlt: 'The seyinalao.dev hero, with the headline over a film of a gallery room'
 	}
 ];
 

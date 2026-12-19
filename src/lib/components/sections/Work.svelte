@@ -11,7 +11,7 @@
 		<SectionHeader
 			id="work-heading"
 			title="Selected work"
-			note="Four pieces on the wall, each one live. Older experiments are in the archive below."
+			note="Five pieces on the wall, this site among them. Older experiments are in the archive below."
 		/>
 
 		<ol class="exhibits" {@attach cursorLabel}>
@@ -34,6 +34,12 @@
 		.exhibits {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 5rem 2.5rem;
+		}
+
+		.exhibits > li:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: calc(50% - 1.25rem);
 		}
 	}
 </style>

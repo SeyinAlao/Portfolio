@@ -18,6 +18,7 @@
 </script>
 
 <article
+	id="work-{exhibit.slug}"
 	class="exhibit"
 	aria-labelledby={titleId}
 	style="--reveal-index: {index % 2}"
@@ -48,6 +49,7 @@
 
 <style>
 	.exhibit {
+		scroll-margin-top: calc(var(--header-height) + 2rem);
 		display: grid;
 		gap: 1.25rem;
 	}
