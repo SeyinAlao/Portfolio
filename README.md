@@ -34,7 +34,7 @@ npm test          # Vitest unit and content tests
 - **Currently placard:** edit `src/lib/data/currently.ts` (what you are building, reading and listening to) and bump its `updated` month.
 - **CV:** replace `static/seyin-alao-cv.pdf`. The download link reads its path from `profile.cv` in `src/lib/data/profile.ts`.
 - **Project screenshots:** add `src/lib/assets/projects/<slug>.webp` (1200×900, 4:3). It is picked up by slug and resized at build time into AVIF and WebP variants; projects without one show a placeholder.
-- **Domain:** `SITE_URL` in `src/lib/config/site.ts` drives the canonical URL, the Open Graph tags, the JSON-LD person record and `/sitemap.xml`.
+- **Domain:** `SITE_URL` in `src/lib/config/site.ts` drives the canonical URL, the Open Graph tags, the JSON-LD person record and `/sitemap.xml`. The first project address on Vercel redirects permanently to it through `redirects` in `vercel.json`.
 - **Link preview:** replace `static/og.jpg` (1200×630). Its alt text and size are in `site.ogImage`.
 
 ## Contact form
