@@ -2,13 +2,12 @@
 	import { onMount, tick } from 'svelte';
 	import { submitContact } from '$lib/contact/client';
 	import { CONTACT_LIMITS } from '$lib/contact/limits';
-	import type { ContactField, ContactFieldErrors } from '$lib/contact/types';
+	import { CONTACT_FIELDS, type ContactFieldErrors } from '$lib/contact/types';
 	import { profile } from '$lib/data/profile';
 	import FormField from './FormField.svelte';
 
 	type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-	const FIELD_ORDER: readonly ContactField[] = ['name', 'email', 'message'];
 	const emptyValues = () => ({ name: '', email: '', message: '' });
 
 	let form: HTMLFormElement;
@@ -48,7 +47,7 @@
 		fieldErrors = errors;
 		status = 'idle';
 		await tick();
-		const first = FIELD_ORDER.find((field) => errors[field]);
+		const first = CONTACT_FIELDS.find((field) => errors[field]);
 		if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
 	}
 </script>

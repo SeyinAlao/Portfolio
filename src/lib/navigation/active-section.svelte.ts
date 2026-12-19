@@ -5,6 +5,10 @@ const VIEWPORT_BAND = '-40% 0px -55% 0px';
 class ActiveSection {
 	id = $state<string | null>(null);
 
+	ariaCurrent(id: string): 'location' | undefined {
+		return this.id === id ? 'location' : undefined;
+	}
+
 	track(ids: readonly string[]): Attachment {
 		return () => {
 			const sections = ids

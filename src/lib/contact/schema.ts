@@ -1,6 +1,6 @@
 import * as v from 'valibot';
 import { CONTACT_LIMITS } from './limits';
-import type { ContactField, ContactFieldErrors } from './types';
+import { CONTACT_FIELDS, type ContactFieldErrors } from './types';
 
 const fieldsSchema = v.object({
 	name: v.optional(
@@ -48,8 +48,6 @@ export type ParsedContactRequest = v.InferOutput<typeof requestSchema>;
 type ParseResult<T> =
 	| { success: true; data: T }
 	| { success: false; fieldErrors: ContactFieldErrors };
-
-const CONTACT_FIELDS: readonly ContactField[] = ['name', 'email', 'message'];
 
 function toFieldErrors(
 	issues: [v.BaseIssue<unknown>, ...v.BaseIssue<unknown>[]]

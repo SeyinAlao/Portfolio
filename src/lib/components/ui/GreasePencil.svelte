@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { reveal } from '$lib/motion/reveal';
+	import { PENCIL_STROKE } from './pencil-stroke';
 
 	let { children, delayMs = 200 }: { children: Snippet; delayMs?: number } = $props();
 </script>
@@ -8,7 +9,7 @@
 <span class="pencil" style="--pencil-delay: {delayMs}ms" {@attach reveal}>
 	{@render children()}
 	<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
-		<path d="M3 6.5C25 4 55 3.6 96 5C70 6.4 40 8 14 9.6" pathLength="1" />
+		<path d={PENCIL_STROKE} pathLength="1" />
 	</svg>
 </span>
 

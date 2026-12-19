@@ -1,6 +1,8 @@
 export const CONTACT_ENDPOINT = '/api/contact';
 
-export type ContactField = 'name' | 'email' | 'message';
+export const CONTACT_FIELDS = ['name', 'email', 'message'] as const;
+
+export type ContactField = (typeof CONTACT_FIELDS)[number];
 
 export type ContactFieldErrors = Partial<Record<ContactField, string>>;
 

@@ -1,5 +1,5 @@
 import type { Attachment } from 'svelte/attachments';
-import { MEDIA } from './tokens';
+import { MEDIA } from '$lib/utils/media';
 
 const VISIBLE_CLASS = 'is-visible';
 
