@@ -39,7 +39,7 @@
 
 				<ul class="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">
 					{#each links as link (link.label)}
-						<li class="border-b border-(--line) pb-4">
+						<li class="border-b border-(--line) pb-4 sm:first:col-span-2">
 							<span class="mb-1 block font-mono text-[9px] tracking-[0.2em] text-soft uppercase">
 								{link.label}
 							</span>
