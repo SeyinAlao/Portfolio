@@ -100,7 +100,7 @@ export const privateWork: readonly PrivateProject[] = [
 		year: '2026',
 		organisation: 'FirstBank Digital Innovation Lab',
 		summary:
-			'An internal tool for logging a complaint and following it through to resolution. I built the whole frontend: OTP sign-in, complaint logging, status tracking and in-app support.',
+			"Built for all of FirstBank's customers to log a complaint and follow it through to resolution. I built the whole frontend: OTP sign-in, complaint logging, status tracking and in-app support. It hasn't launched yet.",
 		medium: ['React', 'TypeScript']
 	}
 ];
