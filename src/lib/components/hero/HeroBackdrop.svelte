@@ -83,6 +83,20 @@
 			linear-gradient(to bottom, rgb(244 240 233 / 0.35), transparent 20%);
 	}
 
+	@media (width < 64rem) {
+		.backdrop::after {
+			background:
+				linear-gradient(rgb(14 12 10 / 0.6), rgb(14 12 10 / 0.6)),
+				linear-gradient(to top, rgb(14 12 10 / 0.5), transparent 40%);
+		}
+
+		:global(html:not(.dark)) .backdrop::after {
+			background:
+				linear-gradient(rgb(244 240 233 / 0.78), rgb(244 240 233 / 0.78)),
+				linear-gradient(to top, rgb(244 240 233 / 0.6), transparent 35%);
+		}
+	}
+
 	:global(html:not(.dark)) .frame {
 		filter: sepia(0.12) brightness(1.12) contrast(0.92);
 	}
