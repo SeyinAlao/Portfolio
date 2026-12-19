@@ -22,9 +22,9 @@ export const profile: Profile = {
 	name: { first: 'Alao', last: 'Oluwaseyin' },
 	role: 'Frontend Engineer',
 	location: 'Lagos, Nigeria',
-	availability: 'Open to remote work and relocation',
+	availability: 'Open to internships and contract work',
 	tagline: 'React, TypeScript and Next.js on the web. React Native on mobile.',
-	status: 'Open to frontend engineering roles, remote or on-site.',
+	status: 'Open to frontend internships and contract work, remote or in Lagos.',
 	email: 'seyinalao@gmail.com',
 	cv: { file: '/seyin-alao-cv.pdf', label: 'Download CV (PDF)' },
 	socials: [

@@ -4,7 +4,7 @@ export const site = {
 	name: 'Alao Oluwaseyin',
 	title: 'Alao Oluwaseyin | Frontend Engineer',
 	description:
-		'Alao Oluwaseyin is a frontend engineer in Lagos building web and mobile products with React, TypeScript and Next.js. Open to frontend engineering roles.',
+		'Alao Oluwaseyin is a frontend engineer in Lagos building web and mobile products with React, TypeScript and Next.js. Open to frontend internships and contract work.',
 	ogImage: {
 		path: '/og.png',
 		width: 1200,
