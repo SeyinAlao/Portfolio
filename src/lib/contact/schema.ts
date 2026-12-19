@@ -1,4 +1,5 @@
 import * as v from 'valibot';
+import { looksAutomated } from '$lib/forms/bot-check';
 import { CONTACT_LIMITS } from './limits';
 import { CONTACT_FIELDS, type ContactFieldErrors } from './types';
 
@@ -83,5 +84,5 @@ export function isLikelySpam(
 	{ company, startedAt }: Pick<ParsedContactRequest, 'company' | 'startedAt'>,
 	now = Date.now()
 ): boolean {
-	return company.length > 0 || now - startedAt < CONTACT_LIMITS.minFillMs;
+	return looksAutomated({ honeypot: company, startedAt }, CONTACT_LIMITS.minFillMs, now);
 }
