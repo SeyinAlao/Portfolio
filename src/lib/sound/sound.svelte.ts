@@ -1,13 +1,13 @@
 import { readStorage, writeStorage } from '$lib/utils/storage';
 import { renderClick } from './click';
-import { CLICKABLE_SELECTOR, SOUND_STORAGE_KEY, isSoundPreference } from './sound';
+import { CLICKABLE_SELECTOR, DEFAULT_SOUND, SOUND_STORAGE_KEY, isSoundPreference } from './sound';
 
 const VOLUME = 0.22;
 const PITCH_SPREAD = 0.08;
 const MIN_GAP_MS = 45;
 
 class SoundController {
-	enabled = $state(true);
+	enabled = $state(DEFAULT_SOUND === 'on');
 	#context: AudioContext | null = null;
 	#output: GainNode | null = null;
 	#click: AudioBuffer | null = null;
@@ -15,7 +15,7 @@ class SoundController {
 
 	sync(): void {
 		const saved = readStorage(SOUND_STORAGE_KEY);
-		this.enabled = isSoundPreference(saved) ? saved === 'on' : true;
+		this.enabled = (isSoundPreference(saved) ? saved : DEFAULT_SOUND) === 'on';
 	}
 
 	toggle(): void {
