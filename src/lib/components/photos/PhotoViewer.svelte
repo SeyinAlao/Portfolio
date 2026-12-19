@@ -1,18 +1,21 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import type { Photo } from '$lib/types/content';
+	import type { Album } from '$lib/types/content';
 
 	const SWIPE_DISTANCE_PX = 48;
 
-	let { photos }: { photos: readonly Photo[] } = $props();
-
 	let dialog: HTMLDialogElement;
+	let album = $state.raw<Album>();
 	let index = $state(0);
 
-	const photo = $derived(photos[index]);
+	const photos = $derived(album?.photos ?? []);
+	const photo = $derived(photos.at(index));
 
-	export function show(at = 0) {
-		index = at;
+	export async function show(next: Album) {
+		album = next;
+		index = 0;
+		await tick();
 		dialog.showModal();
 	}
 
@@ -52,7 +55,7 @@
 	};
 </script>
 
-<dialog bind:this={dialog} aria-label="Photos" {@attach handleKeys}>
+<dialog bind:this={dialog} aria-label={album?.label} {@attach handleKeys}>
 	<button type="button" class="glass close" aria-label="Close" onclick={() => dialog.close()}>
 		<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.75">
 			<path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
@@ -66,16 +69,18 @@
 			</svg>
 		</button>
 
-		{#key photo.slug}
-			<enhanced:img
-				class="shown"
-				src={photo.picture}
-				alt={photo.alt}
-				sizes="(min-width: 64rem) 48rem, 100vw"
-				decoding="async"
-				draggable="false"
-			/>
-		{/key}
+		{#if photo}
+			{#key photo.slug}
+				<enhanced:img
+					class="shown"
+					src={photo.picture}
+					alt={photo.alt}
+					sizes="(min-width: 64rem) 48rem, 100vw"
+					decoding="async"
+					draggable="false"
+				/>
+			{/key}
+		{/if}
 
 		<button type="button" class="glass step" aria-label="Next photo" onclick={() => step(1)}>
 			<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor">
