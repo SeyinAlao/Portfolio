@@ -1,6 +1,6 @@
 import type { Picture } from '@sveltejs/enhanced-img';
 import { SITE_URL, SOURCE_URL } from '$lib/config/site';
-import type { ArchiveEntry, Exhibit } from '$lib/types/content';
+import type { ArchiveEntry, Exhibit, PrivateProject } from '$lib/types/content';
 
 type ExhibitEntry = Omit<Exhibit, 'still'> & { stillAlt: string };
 
@@ -89,6 +89,17 @@ function withStill({ stillAlt, ...exhibit }: ExhibitEntry): Exhibit {
 export const exhibits: readonly Exhibit[] = exhibitEntries.map(withStill);
 
 export const thisSite: Exhibit = withStill(siteEntry);
+
+export const privateWork: readonly PrivateProject[] = [
+	{
+		title: 'Complaint tracker',
+		year: '2026',
+		organisation: 'FirstBank Digital Innovation Lab',
+		summary:
+			'An internal tool for logging a complaint and following it through to resolution. I built the whole frontend: OTP sign-in, complaint logging, status tracking and in-app support.',
+		medium: ['React', 'TypeScript']
+	}
+];
 
 export const archive: readonly ArchiveEntry[] = [
 	{

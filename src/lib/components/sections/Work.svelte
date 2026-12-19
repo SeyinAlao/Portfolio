@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { archive, exhibits, thisSite } from '$lib/data/projects';
+	import { archive, exhibits, privateWork, thisSite } from '$lib/data/projects';
 	import { cursorLabel } from '$lib/motion/cursor-label';
 	import SectionHeader from '$lib/components/ui/SectionHeader.svelte';
 	import Archive from '$lib/components/work/Archive.svelte';
 	import Colophon from '$lib/components/work/Colophon.svelte';
 	import ExhibitFrame from '$lib/components/work/ExhibitFrame.svelte';
+	import PrivateWork from '$lib/components/work/PrivateWork.svelte';
 </script>
 
 <section id="projects" class="section-space" aria-labelledby="work-heading">
@@ -12,7 +13,7 @@
 		<SectionHeader
 			id="work-heading"
 			title="Selected work"
-			note="Four projects I'd show you first. Older experiments are further down."
+			note="The projects I'd show you first, including one that only runs inside FirstBank. Older experiments are further down."
 		/>
 
 		<ol class="exhibits" {@attach cursorLabel}>
@@ -21,6 +22,7 @@
 			{/each}
 		</ol>
 
+		<PrivateWork projects={privateWork} />
 		<Archive entries={archive} />
 		<Colophon site={thisSite} />
 	</div>
