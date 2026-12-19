@@ -4,6 +4,7 @@
 	import { sectionLinks } from '$lib/navigation/sections';
 	import GalleryHours from './GalleryHours.svelte';
 	import Monogram from './Monogram.svelte';
+	import SoundToggle from './SoundToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 </script>
 
@@ -37,7 +38,10 @@
 			{/each}
 		</ul>
 		<GalleryHours />
-		<ThemeToggle />
+		<div class="switches">
+			<ThemeToggle />
+			<SoundToggle />
+		</div>
 	</div>
 </header>
 
@@ -82,6 +86,13 @@
 		flex-direction: column;
 		gap: 1.5rem;
 		margin-top: auto;
+	}
+
+	.switches {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
 	}
 
 	.label {

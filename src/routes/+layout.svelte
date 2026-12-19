@@ -9,6 +9,7 @@
 	import TopBar from '$lib/components/layout/TopBar.svelte';
 	import { activeSection } from '$lib/navigation/active-section.svelte';
 	import { sectionLinks } from '$lib/navigation/sections';
+	import { sound } from '$lib/sound/sound.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -25,6 +26,8 @@
 	<meta name="theme-color" content="#f4f0e9" media="(prefers-color-scheme: light)" />
 	<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
 </svelte:head>
+
+<svelte:document onclick={sound.handleClick} />
 
 <Grain />
 <Rail />

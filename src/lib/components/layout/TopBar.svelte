@@ -4,6 +4,7 @@
 	import { sectionLinks } from '$lib/navigation/sections';
 	import GalleryHours from './GalleryHours.svelte';
 	import Monogram from './Monogram.svelte';
+	import SoundToggle from './SoundToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 
 	let sheet: HTMLDialogElement;
@@ -65,7 +66,10 @@
 		<div class="sheet-footer">
 			<a class="email" href="mailto:{profile.email}">{profile.email}</a>
 			<GalleryHours />
-			<ThemeToggle />
+			<div class="switches">
+				<ThemeToggle />
+				<SoundToggle />
+			</div>
 		</div>
 	</div>
 </dialog>
@@ -197,6 +201,12 @@
 		gap: 1rem;
 		padding-top: 1.5rem;
 		border-top: 1px solid var(--line);
+	}
+
+	.switches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
 	}
 
 	.email {
