@@ -6,10 +6,11 @@ export const site = {
 	description:
 		'Alao Oluwaseyin is a frontend engineer in Lagos building web and mobile products with React, TypeScript and Next.js. Open to frontend internships and contract work.',
 	ogImage: {
-		path: '/og.png',
+		path: '/og.jpg',
+		type: 'image/jpeg',
 		width: 1200,
 		height: 630,
-		alt: 'Alao Oluwaseyin, Frontend Engineer'
+		alt: 'The seyinalao.dev hero: the headline over a lit Lagos gallery room hung with Oja and this site'
 	},
 	locale: 'en_GB'
 } as const;
