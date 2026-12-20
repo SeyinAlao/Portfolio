@@ -3,7 +3,7 @@ import { env } from '$env/dynamic/private';
 import { CONTACT_LIMITS } from '$lib/contact/limits';
 import { isLikelySpam, parseContactRequest } from '$lib/contact/schema';
 import type { ContactResponse } from '$lib/contact/types';
-import { sendContactEmail } from '$lib/server/contact-mailer';
+import { DEFAULT_FROM, sendContactEmail } from '$lib/server/contact-mailer';
 import { isJsonRequest, readJson } from '$lib/server/read-json';
 import { verifyChallenge } from '$lib/server/turnstile';
 import type { RequestHandler } from './$types';
@@ -48,7 +48,8 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	if (!isPerson) return respond({ ok: false, error: 'challenge_failed' }, 403);
 
 	try {
-		const sent = await sendContactEmail(fields, { apiKey, to });
+		const from = env.CONTACT_FROM_EMAIL || DEFAULT_FROM;
+		const sent = await sendContactEmail(fields, { apiKey, to, from });
 		return sent ? respond({ ok: true }) : respond({ ok: false, error: 'send_failed' }, 502);
 	} catch (error) {
 		console.error('Contact email failed', error instanceof Error ? error.name : 'unknown');

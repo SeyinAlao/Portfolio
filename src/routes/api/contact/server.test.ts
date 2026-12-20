@@ -11,7 +11,10 @@ vi.mock('$env/dynamic/private', () => ({
 		TURNSTILE_SECRET_KEY: 'secret'
 	}
 }));
-vi.mock('$lib/server/contact-mailer', () => ({ sendContactEmail: vi.fn(async () => true) }));
+vi.mock('$lib/server/contact-mailer', () => ({
+	DEFAULT_FROM: 'Portfolio <contact@send.seyinalao.dev>',
+	sendContactEmail: vi.fn(async () => true)
+}));
 vi.mock('$lib/server/turnstile', () => ({ verifyChallenge: vi.fn(async () => true) }));
 
 const FILLED_FOR_MS = 10_000;
@@ -49,7 +52,11 @@ describe('POST /api/contact', () => {
 			secret: 'secret',
 			remoteIp: '203.0.113.7'
 		});
-		expect(sendContactEmail).toHaveBeenCalledOnce();
+		expect(sendContactEmail).toHaveBeenCalledWith(expect.anything(), {
+			apiKey: 're_test',
+			to: 'inbox@example.com',
+			from: 'Portfolio <contact@send.seyinalao.dev>'
+		});
 	});
 
 	it('refuses a request without a challenge token, however it is timed', async () => {

@@ -43,12 +43,13 @@ The form posts to `src/routes/api/contact/+server.ts`, which only accepts JSON u
 
 Copy `.env.example` to `.env` for local work (it holds Cloudflare's public test keys) and set these in the Vercel project settings:
 
-| Variable                    | Purpose                                                                                                                                                  |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key. Read at build time, so the build fails without it.                                                                                   |
-| `TURNSTILE_SECRET_KEY`      | Turnstile secret key                                                                                                                                     |
-| `RESEND_API_KEY`            | Resend API key with sending access only                                                                                                                  |
-| `CONTACT_TO_EMAIL`          | Inbox that receives enquiries. With the default `onboarding@resend.dev` sender, this must be the email on your Resend account until you verify a domain. |
+| Variable                    | Purpose                                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key. Read at build time, so the build fails without it.                                   |
+| `TURNSTILE_SECRET_KEY`      | Turnstile secret key                                                                                     |
+| `RESEND_API_KEY`            | Resend API key with sending access only                                                                  |
+| `CONTACT_TO_EMAIL`          | Inbox that receives enquiries.                                                                           |
+| `CONTACT_FROM_EMAIL`        | Optional sender. Defaults to `Portfolio <contact@send.seyinalao.dev>`, on the domain verified in Resend. |
 
 Without the server-side ones the endpoint answers `503` and the form shows a mailto fallback. A Vercel Firewall rate-limit rule on `/api/contact` (5 requests per IP per 10 minutes, then `429`) stops a single address from burning through the Turnstile checks or the Resend quota; it lives in the Vercel dashboard rather than this repository.
 
