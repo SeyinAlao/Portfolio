@@ -65,9 +65,9 @@ test('a case study opens from its card and links back to the work', async ({ pag
 
 test('the photo viewer says which photo is showing and closes on Escape', async ({ page }) => {
 	await page.goto('/');
-	const folder = page.getByRole('button', { name: /^Open Lagos and around/ });
+	const folder = page.getByRole('button', { name: /^Open Pictures/ });
 	await folder.click();
-	const viewer = page.getByRole('dialog', { name: 'Lagos and around' });
+	const viewer = page.getByRole('dialog', { name: 'Pictures' });
 	await expect(viewer).toBeVisible();
 	await expect(viewer.getByText(/^Photo 1 of \d+$/)).toBeAttached();
 	await page.keyboard.press('ArrowRight');
