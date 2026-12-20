@@ -179,8 +179,8 @@
 		white-space: nowrap;
 	}
 
-	.challenge:empty {
-		display: none;
+	.challenge {
+		display: contents;
 	}
 
 	.actions {
