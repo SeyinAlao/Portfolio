@@ -18,8 +18,8 @@
 <span class="copy-email">
 	<a href="mailto:{profile.email}">{profile.email}</a>
 	<button type="button" onclick={copy}>
-		<span class="label" class:hidden={copied}>Copy</span>
-		<span class="label" class:hidden={!copied} aria-live="polite">
+		<span class={['label', { hidden: copied }]}>Copy</span>
+		<span class={['label', { hidden: !copied }]} aria-live="polite">
 			{#if copied}Copied{/if}
 		</span>
 	</button>

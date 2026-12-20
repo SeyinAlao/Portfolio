@@ -38,7 +38,7 @@
 
 <fieldset>
 	<legend>Enter any 6 digits, or paste them</legend>
-	<div class="boxes" class:complete>
+	<div class={['boxes', { complete }]}>
 		{#each digits as digit, index (index)}
 			<input
 				bind:this={boxes[index]}

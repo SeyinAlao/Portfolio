@@ -33,9 +33,17 @@ describe('parseContactFields', () => {
 });
 
 describe('parseContactRequest', () => {
-	it('requires the timing field the form adds', () => {
-		expect(parseContactRequest({ ...valid, company: '' }).success).toBe(false);
-		expect(parseContactRequest({ ...valid, company: '', startedAt: 1 }).success).toBe(true);
+	const signals = { company: '', startedAt: 1, challengeToken: 'token' };
+
+	it('requires the timing field and challenge token the form adds', () => {
+		expect(parseContactRequest({ ...valid, ...signals }).success).toBe(true);
+		expect(parseContactRequest({ ...valid, ...signals, startedAt: undefined }).success).toBe(false);
+		expect(parseContactRequest({ ...valid, ...signals, challengeToken: '' }).success).toBe(false);
+	});
+
+	it('rejects a challenge token longer than Cloudflare issues', () => {
+		const challengeToken = 'x'.repeat(CONTACT_LIMITS.challengeTokenMax + 1);
+		expect(parseContactRequest({ ...valid, ...signals, challengeToken }).success).toBe(false);
 	});
 });
 

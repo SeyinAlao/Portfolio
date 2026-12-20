@@ -10,7 +10,7 @@
 </script>
 
 {#each pictures as { slug, picture, style } (slug)}
-	<div class="art" class:lit {style} style:opacity={lit ? pictureLights.level(slug) : undefined}>
+	<div class={['art', { lit }]} {style} style:opacity={lit ? pictureLights.level(slug) : undefined}>
 		<enhanced:img src={picture} alt="" sizes="30vw" decoding="async" />
 	</div>
 {/each}

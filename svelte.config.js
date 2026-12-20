@@ -1,6 +1,8 @@
 import adapter from '@sveltejs/adapter-auto';
 import bootScriptHash from './src/lib/csp/boot-script-hash.json' with { type: 'json' };
 
+const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
+
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	compilerOptions: {
@@ -12,7 +14,8 @@ const config = {
 			mode: 'hash',
 			directives: {
 				'default-src': ['self'],
-				'script-src': ['self', `sha256-${bootScriptHash.sha256}`],
+				'script-src': ['self', `sha256-${bootScriptHash.sha256}`, TURNSTILE_ORIGIN],
+				'frame-src': [TURNSTILE_ORIGIN],
 				'style-src': ['self', 'unsafe-inline'],
 				'img-src': ['self', 'data:'],
 				'font-src': ['self'],

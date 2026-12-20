@@ -12,9 +12,15 @@ export interface ContactRequest {
 	message: string;
 	company: string;
 	startedAt: number;
+	challengeToken: string;
 }
 
-export type ContactErrorCode = 'invalid' | 'bad_request' | 'unavailable' | 'send_failed';
+export type ContactErrorCode =
+	| 'invalid'
+	| 'bad_request'
+	| 'challenge_failed'
+	| 'unavailable'
+	| 'send_failed';
 
 export type ContactResponse =
 	| { ok: true }

@@ -36,8 +36,7 @@
 
 		{#if loopAllowed && loopSource}
 			<video
-				class="frame"
-				class:playing
+				class={['frame', { playing }]}
 				muted
 				loop
 				playsinline

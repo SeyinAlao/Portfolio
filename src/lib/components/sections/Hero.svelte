@@ -23,8 +23,7 @@
 
 <section
 	id="top"
-	class="hero"
-	class:staged={HERO_LOOP_ENABLED}
+	class={['hero', { staged: HERO_LOOP_ENABLED }]}
 	style="--word-duration: {WORD_DURATION_MS}ms"
 >
 	<div class="content page-column">

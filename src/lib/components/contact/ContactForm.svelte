@@ -1,9 +1,17 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { PUBLIC_TURNSTILE_SITE_KEY } from '$env/static/public';
+	import { mountChallenge, type Challenge } from '$lib/contact/challenge';
 	import { submitContact } from '$lib/contact/client';
 	import { CONTACT_LIMITS } from '$lib/contact/limits';
-	import { CONTACT_FIELDS, type ContactFieldErrors } from '$lib/contact/types';
+	import type { ContactFields } from '$lib/contact/schema';
+	import {
+		CONTACT_FIELDS,
+		type ContactFieldErrors,
+		type ContactResponse
+	} from '$lib/contact/types';
 	import { profile } from '$lib/data/profile';
+	import { nearView } from '$lib/utils/near-view';
 	import FormField from './FormField.svelte';
 
 	type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -11,6 +19,8 @@
 	const emptyValues = () => ({ name: '', email: '', message: '' });
 
 	let form: HTMLFormElement;
+	let challengeHost: HTMLDivElement;
+	let challenge: Promise<Challenge> | undefined;
 	let values = $state(emptyValues());
 	let company = $state('');
 	let status = $state<Status>('idle');
@@ -19,7 +29,28 @@
 
 	onMount(() => {
 		startedAt = Date.now();
+		return () => void challenge?.then((widget) => widget.destroy()).catch(() => {});
 	});
+
+	function ensureChallenge(): Promise<Challenge> {
+		challenge ??= mountChallenge(challengeHost, PUBLIC_TURNSTILE_SITE_KEY).catch((error) => {
+			challenge = undefined;
+			throw error;
+		});
+		return challenge;
+	}
+
+	async function send(fields: ContactFields): Promise<ContactResponse> {
+		try {
+			const widget = await ensureChallenge();
+			const challengeToken = await widget.token();
+			const response = await submitContact({ ...fields, company, startedAt, challengeToken });
+			widget.reset();
+			return response;
+		} catch {
+			return { ok: false, error: 'challenge_failed' };
+		}
+	}
 
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
@@ -31,7 +62,7 @@
 
 		fieldErrors = {};
 		status = 'submitting';
-		const response = await submitContact({ ...parsed.data, company, startedAt });
+		const response = await send(parsed.data);
 
 		if (response.ok) {
 			values = emptyValues();
@@ -52,7 +83,13 @@
 	}
 </script>
 
-<form bind:this={form} class="form" novalidate onsubmit={handleSubmit}>
+<form
+	bind:this={form}
+	class="form"
+	novalidate
+	onsubmit={handleSubmit}
+	{@attach nearView(() => void ensureChallenge().catch(() => {}))}
+>
 	<div class="fields">
 		<FormField
 			id="contact-name"
@@ -100,6 +137,8 @@
 		/>
 	</div>
 
+	<div bind:this={challengeHost} class="challenge"></div>
+
 	<div class="actions">
 		<button type="submit" class="submit" aria-disabled={status === 'submitting'}>
 			{status === 'submitting' ? 'Sending…' : 'Send message'}
@@ -138,6 +177,10 @@
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
+	}
+
+	.challenge {
+		display: contents;
 	}
 
 	.actions {
