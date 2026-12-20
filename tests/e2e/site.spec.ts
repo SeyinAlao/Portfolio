@@ -116,3 +116,19 @@ test('the contact form sends a challenge token and loads within the policy', asy
 	expect(sent?.challengeToken).toEqual(expect.any(String));
 	expect(errors).toEqual([]);
 });
+
+test('the picture lights start on and each cord switches its own off', async ({
+	page,
+	isMobile
+}) => {
+	test.skip(isMobile, 'The pull cords only exist with a fine pointer on wide screens');
+	await page.goto('/');
+	const ojaCord = page.getByRole('button', { name: 'Light over Oja' });
+	const siteCord = page.getByRole('button', { name: 'Light over seyinalao.dev' });
+	await expect(ojaCord).toHaveAttribute('aria-pressed', 'true');
+	await expect(siteCord).toHaveAttribute('aria-pressed', 'true');
+
+	await ojaCord.click();
+	await expect(ojaCord).toHaveAttribute('aria-pressed', 'false');
+	await expect(siteCord).toHaveAttribute('aria-pressed', 'true');
+});
